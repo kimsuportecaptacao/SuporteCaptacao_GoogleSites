@@ -133,3 +133,65 @@ def test_rbac_scope_editor_maria_simone_and_access_requests_e2e():
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
+
+
+def test_rbac_maria_simone_per_list_write_reflection():
+    assert PORTAL_HTML.exists(), f"Arquivo não encontrado: {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri(), wait_until="domcontentloaded")
+        page.wait_for_timeout(500)
+
+        # 1. Admin abre Permissões e edita Maria Simone dando Escrita apenas em listas específicas
+        page.evaluate("() => showPane('permissoes', 'Permissões')")
+        page.wait_for_timeout(200)
+        page.evaluate("() => openEditPermModal('maria.matos@ibope.com')")
+        page.wait_for_timeout(200)
+
+        for item_id in ["redmine", "backup", "links_parceiros"]:
+            sel = page.locator(f"#perm-scope-matrix-body [data-scope-item='{item_id}'] select")
+            sel.select_option("write")
+        page.locator("#btn-save-perm-submit").click()
+        page.wait_for_timeout(250)
+
+        # 2. Troca para Maria Simone e verifica que Redmine tem escrita real (Novo, Modo Grade, Excluir, Modal Editável)
+        page.select_option("#user-role-select", "perm:maria.matos@ibope.com")
+        page.wait_for_timeout(200)
+        page.evaluate("() => showPane('redmine', 'Redmine')")
+        page.wait_for_timeout(250)
+
+        assert page.locator("#pane-list-viewer.active").count() == 1
+        assert not page.locator("#global-readonly-banner").is_visible(), "Lista com Escrita não deve mostrar banner somente leitura"
+        assert page.locator("#pane-list-viewer .sp-btn-new").is_visible(), "+ Novo deve aparecer em lista com Escrita"
+        assert page.locator("#btn-grid-generic").is_visible(), "Modo Grade deve aparecer em lista com Escrita"
+
+        page.locator("#list-viewer-tbody .check-item-generic").first.check()
+        page.wait_for_timeout(150)
+        assert page.locator("#btn-delete-generic").is_visible(), "Botão Excluir deve aparecer em lista com Escrita ao marcar item"
+
+        # Clicar no item deve abrir modal editável (botão Salvar visível)
+        page.locator("#list-viewer-tbody tr").first.locator("td").nth(1).click()
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-new-list-item").is_visible()
+        assert page.locator("#modal-new-list-item button[type='submit']").is_visible(), "Modal de item deve permitir Salvar em lista com Escrita"
+        page.evaluate("() => closeNewListItemModal()")
+        page.wait_for_timeout(150)
+
+        # 3. Abrir Drive Documentos (somente Leitura) e filtrar — Modo Grade e lixeira devem continuar ocultos
+        page.evaluate("() => showPane('documentos', 'Documentos')")
+        page.wait_for_timeout(250)
+        assert page.locator("#pane-drive-viewer.active").count() == 1
+        assert page.locator("#global-readonly-banner").is_visible(), "Drive somente leitura deve mostrar banner somente leitura"
+        assert not page.locator("#pane-drive-viewer .btn-grid-edit").is_visible(), "Modo Grade deve ficar oculto no Drive somente leitura"
+        page.fill("#drive-viewer-search", "a")
+        page.wait_for_timeout(200)
+        visible_deletes = page.evaluate("""() => Array.from(document.querySelectorAll('#drive-viewer-tbody .btn-doc-delete')).filter(el => el.offsetParent !== null).length""")
+        assert visible_deletes == 0, "Botões de lixeira no Drive devem permanecer ocultos após filtrar em modo Leitura"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()

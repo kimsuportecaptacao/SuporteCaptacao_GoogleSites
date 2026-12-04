@@ -3487,7 +3487,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="sp-command-left">
           <button class="sp-btn-new" onclick="openNewDriveFileModal()"><span>+</span> Novo</button>
           <button class="sp-btn-cmd" id="btn-refresh-drive-live" onclick="refreshLiveReportsFromRepo(currentDriveKey, false)" title="Buscar relatórios mais recentes publicados pelo Monitor_Esportes"><span>🔄</span> Atualizar Lista</button>
-          <button class="sp-btn-cmd" onclick="toggleDriveGridMode()"><span>田</span> Modo Grade</button>
+          <button class="sp-btn-cmd btn-grid-edit" onclick="toggleDriveGridMode()"><span>田</span> Modo Grade</button>
           <button class="sp-btn-cmd" onclick="exportCurrentDriveCSV()"><span>📥</span> Exportar CSV</button>
           <button class="sp-btn-cmd" id="btn-delete-drive-selected" style="display:none; color:#EF4444; border-color:#FCA5A5;" onclick="deleteSelectedDriveItems()"><span>🗑️</span> Excluir Selecionados</button>
           <button class="sp-btn-cmd" onclick="handleMenuClick('home', 'Página Inicial')"><span>🏠</span> Voltar ao Início</button>
@@ -5359,6 +5359,22 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         if (activePane && activePane.id === 'pane-access-denied' && currentActivePaneId && getPaneAccessLevel(currentActivePaneId) !== 'none') {
           showPane(currentActivePaneId, currentActivePaneTitle);
         } else {
+          if (getPaneAccessLevel(currentActivePaneId) === 'read' && typeof isGenericListGridEditMode !== 'undefined' && isGenericListGridEditMode) {
+            isGenericListGridEditMode = false;
+            const gBtn = document.getElementById("btn-grid-generic");
+            const gIcon = document.getElementById("btn-grid-generic-icon");
+            const gTxt = document.getElementById("btn-grid-generic-text");
+            const gAlert = document.getElementById("generic-grid-mode-alert");
+            if (gBtn) gBtn.classList.remove("btn-grid-active");
+            if (gIcon) gIcon.innerText = "田";
+            if (gTxt) gTxt.innerText = "Editar no modo de exibição de grade";
+            if (gAlert) gAlert.style.display = "none";
+          }
+          if (activePane && activePane.id === 'pane-list-viewer' && typeof filterRealListTable === 'function') {
+            filterRealListTable();
+          } else if (activePane && activePane.id === 'pane-drive-viewer' && typeof filterDriveTable === 'function') {
+            filterDriveTable();
+          }
           applyActivePanePermissions(currentActivePaneId || 'home');
         }
       }
@@ -6030,8 +6046,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     function updateDriveSelectionUI() {
       const cbs = document.querySelectorAll('.check-item-drive:checked');
       const btnDel = document.getElementById('btn-delete-drive-selected');
+      const canDelete = canUserDelete(currentActivePaneId);
       if (btnDel) {
-        if (cbs.length > 0) {
+        if (cbs.length > 0 && canDelete) {
           btnDel.style.display = 'inline-block';
           btnDel.innerHTML = `<span>🗑️</span> Excluir Selecionados (${cbs.length})`;
         } else {
@@ -6301,6 +6318,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const tbody = document.getElementById('drive-viewer-tbody');
       const footer = document.getElementById('drive-viewer-footer');
       if (!tbody) return;
+      const canDelDrive = canUserDelete(currentActivePaneId);
 
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding: 30px; color: #94A3B8;">${(q || fData || fCamp || fPartida || fPlat || fCanal || fNome) ? 'Nenhum item encontrado para os filtros aplicados.' : 'Esta biblioteca está vazia no SharePoint.'}</td></tr>`;
@@ -6340,7 +6358,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <td class="td-center">
                 <div style="display:inline-flex;gap:4px;align-items:center;">
                   <button type="button" class="btn-doc-download" onclick="openReportDocument('${it.id}', '${encodeURIComponent(it.name)}')">Abrir PDF 📕</button>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir este relatório" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir este relatório" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -6379,7 +6397,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <td class="td-center">
                 <div style="display:inline-flex;gap:4px;align-items:center;">
                   <button type="button" class="btn-doc-download" onclick="openReportDocument('${it.id}', '${encodeURIComponent(it.name)}')">Abrir PDF 📕</button>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir este relatório" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir este relatório" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -6425,7 +6443,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <td class="td-center">
                 <div style="display:inline-flex;gap:4px;align-items:center;">
                   <button type="button" class="btn-doc-download" onclick="openReportDocument('${it.id}', '${encodeURIComponent(it.name)}')">Abrir PDF 📕</button>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir este relatório" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir este relatório" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -6461,7 +6479,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   <button type="button" class="btn-doc-download" style="background:#107C41;color:#fff;border:none;" onclick="openOnlineSheetEditor('${encKey}', '${encName}')" title="Visualizar/Editar fiel ao Excel">📊 Abrir</button>
                   <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Sheets na nuvem">📈 Sheets</button>
                   <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar arquivo original">📥</a>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
                 </div>
               `;
             } else {
@@ -6469,7 +6487,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               actionHtml = `
                 <div style="display:inline-flex;gap:4px;align-items:center;">
                   <button type="button" class="btn-doc-download" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">Visualizar 📄</button>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                 </div>
               `;
             }
@@ -6497,6 +6515,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           : '';
         footer.innerHTML = `Mostrando <b>${filtered.length}</b> de <b>${rawItems.length}</b> itens nesta pasta &bull; Sincronizado com Repositório Corporativo Google${restoreSnippet}`;
       }
+      updateDriveSelectionUI();
     }
 
     function exportCurrentDriveCSV() {
@@ -6619,7 +6638,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <td class="td-center">
                 <div style="display:inline-flex;gap:4px;align-items:center;">
                   <button type="button" class="btn-doc-download" onclick="openReportDocument('${it.id}', '${encodeURIComponent(it.name)}')">Abrir Relatório 📕</button>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir relatório" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir relatório" style="display:${canUserDelete(currentActivePaneId) ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                 </div>
               </td>
             </tr>
@@ -7618,6 +7637,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (footer) {
         footer.innerHTML = `Mostrando <b>${filtered.length}</b> de <b>${items.length}</b> registros &bull; Sincronizado com Microsoft SharePoint Online`;
       }
+      updateGenericSelectionUI();
     }
 
     
@@ -7764,6 +7784,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function updateGenericListField(itemIdx, colName, value) {
+      if (!requireWriteAccess(currentActivePaneId, 'Editar Célula')) return;
       if (!currentRealListName) return;
       const listData = SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[currentRealListName];
       if (!listData || !listData.items || !listData.items[itemIdx]) return;
@@ -10784,6 +10805,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function toggleDriveGridMode() {
+      if (!requireWriteAccess(currentActivePaneId, 'Modo Grade da Biblioteca')) return;
       showToast("Visualização detalhada em grade da biblioteca ativada.", "info");
     }
 
