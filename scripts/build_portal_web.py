@@ -4867,6 +4867,106 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       allAccessRequests = [];
     }
 
+    const PORTAL_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxzWKi1dNiGUiF15Ysl_69Pe2dt2vUpe1UBQ9xadPenmnsH68VOk6W1ZMwhRQkRpkBX/exec";
+
+    function pushPermToCloud(item) {
+      if (!item || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+      try {
+        fetch(PORTAL_GAS_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'permissions', item: item })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function pushAccessRequestToCloud(req) {
+      if (!req || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+      try {
+        fetch(PORTAL_GAS_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'access_requests', item: req })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    async function syncRbacFromCloud() {
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+      try {
+        const [permResp, reqResp] = await Promise.all([
+          fetch(PORTAL_GAS_API_URL + "?resource=permissions&t=" + Date.now()).catch(() => null),
+          fetch(PORTAL_GAS_API_URL + "?resource=access_requests&t=" + Date.now()).catch(() => null)
+        ]);
+        let changed = false;
+        if (permResp && permResp.ok) {
+          const pData = await permResp.json().catch(() => null);
+          if (pData && pData.status === 'success' && Array.isArray(pData.items) && pData.items.length > 0) {
+            pData.items.forEach(cp => {
+              const existing = findPermByIdOrEmail(cp.id || cp.email || cp.name);
+              if (existing) {
+                Object.assign(existing, cp);
+              } else {
+                allPermissions.unshift(cp);
+              }
+            });
+            changed = true;
+          }
+        }
+        if (reqResp && reqResp.ok) {
+          const rData = await reqResp.json().catch(() => null);
+          if (rData && rData.status === 'success' && Array.isArray(rData.items) && rData.items.length > 0) {
+            rData.items.forEach(cr => {
+              const idx = allAccessRequests.findIndex(r => r.id === cr.id);
+              if (idx >= 0) allAccessRequests[idx] = cr;
+              else allAccessRequests.push(cr);
+            });
+            saveAccessRequestsToStorage();
+            changed = true;
+          }
+        }
+        if (changed) {
+          populateUserRoleSwitcher();
+          initBoundUserIdentity();
+          renderPermsTable();
+          onRoleChange();
+        }
+      } catch (e) {}
+    }
+
+    function initBoundUserIdentity() {
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const urlUser = params.get('user');
+        if (urlUser === 'reset') {
+          localStorage.removeItem('sp_logged_user_email');
+        } else if (urlUser && urlUser.trim()) {
+          localStorage.setItem('sp_logged_user_email', urlUser.trim().toLowerCase());
+        }
+        const boundEmail = localStorage.getItem('sp_logged_user_email');
+        const sel = document.getElementById("user-role-select");
+        if (boundEmail && sel) {
+          const rec = findPermByIdOrEmail(boundEmail);
+          if (rec) {
+            const targetVal = "perm:" + (rec.id || rec.email || rec.name);
+            if (Array.from(sel.options).some(o => o.value === targetVal)) {
+              sel.value = targetVal;
+              currentRole = targetVal;
+            }
+          }
+          const isOwner = isCurrentUserOwner();
+          sel.disabled = !isOwner;
+          sel.title = isOwner
+            ? "Simulador de Perfil de Acesso & Permissões"
+            : `🔒 Acesso vinculado a ${rec ? rec.name : boundEmail}`;
+        } else if (sel) {
+          sel.disabled = false;
+        }
+      } catch (e) {}
+    }
+
     function saveAccessRequestsToStorage() {
       try {
         localStorage.setItem('sp_access_requests', JSON.stringify(allAccessRequests));
@@ -10196,6 +10296,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       } catch (e) {
         console.warn("Erro ao salvar edição de permissão:", e);
       }
+      pushPermToCloud(item);
     }
 
     function saveNewPerm(event) {
@@ -10255,6 +10356,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         } catch (e) {
           console.warn("Erro ao salvar permissão local:", e);
         }
+        pushPermToCloud(newPerm);
       }
 
       if (reqId) {
@@ -10265,6 +10367,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           req.reviewedBy = reviewer.name;
           req.reviewedAt = new Date().toISOString();
           saveAccessRequestsToStorage();
+          pushAccessRequestToCloud(req);
         }
       }
 
@@ -10410,6 +10513,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       };
       allAccessRequests.unshift(req);
       saveAccessRequestsToStorage();
+      pushAccessRequestToCloud(req);
 
       // Espelhar na lista 'Solicitações de Acesso' em memória para auditoria
       if (SP_MASTER_DATA && SP_MASTER_DATA.lists && SP_MASTER_DATA.lists['Solicitações de Acesso']) {
@@ -10488,6 +10592,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       req.reviewedBy = reviewer.name;
       req.reviewedAt = new Date().toISOString();
       saveAccessRequestsToStorage();
+      pushAccessRequestToCloud(req);
 
       populateUserRoleSwitcher();
       renderOwnerAccessAlerts();
@@ -10505,6 +10610,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       req.reviewedBy = reviewer.name;
       req.reviewedAt = new Date().toISOString();
       saveAccessRequestsToStorage();
+      pushAccessRequestToCloud(req);
 
       renderOwnerAccessAlerts();
       showToast(`❌ Solicitação de '${req.requesterName}' recusada.`, "info");
@@ -11064,7 +11170,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     renderAntenistasTable();
     renderHostsTable();
     renderPermsTable();
+    initBoundUserIdentity();
     onRoleChange();
+    syncRbacFromCloud();
   
     // =========================================================================
     // NOC ACCESS HUB & SMART LIST PROPERTIES (1:1 SHAREPOINT EXTENSION)

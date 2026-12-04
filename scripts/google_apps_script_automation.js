@@ -258,6 +258,31 @@ function getOrCreateRedmineSheet(ss) {
   return sheetRed;
 }
 
+const PERMISSIONS_HEADERS = ["id", "name", "type", "email", "sp_role", "google_role", "scope", "cargo", "scope_map_json", "updated_at"];
+const ACCESS_REQ_HEADERS = ["id", "requesterName", "requesterEmail", "requesterCurrentRole", "scopeId", "scopeLabel", "requestedLevel", "reason", "status", "createdAt", "reviewedBy", "reviewedAt"];
+
+function getOrCreatePermissionsSheet(ss) {
+  let sheet = ss.getSheetByName("Permissoes_RBAC");
+  if (!sheet) {
+    sheet = ss.insertSheet("Permissoes_RBAC");
+    sheet.getRange(1, 1, 1, PERMISSIONS_HEADERS.length).setValues([PERMISSIONS_HEADERS]);
+    sheet.getRange(1, 1, 1, PERMISSIONS_HEADERS.length).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getOrCreateAccessRequestsSheet(ss) {
+  let sheet = ss.getSheetByName("Solicitacoes_Acesso");
+  if (!sheet) {
+    sheet = ss.insertSheet("Solicitacoes_Acesso");
+    sheet.getRange(1, 1, 1, ACCESS_REQ_HEADERS.length).setValues([ACCESS_REQ_HEADERS]);
+    sheet.getRange(1, 1, 1, ACCESS_REQ_HEADERS.length).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
 function buildRedmineRowArray(item) {
   return REDMINE_HEADERS_47.map(col => {
     if (col === "Indicadores de Prazos e Etapa") return item["Indicadores de Prazos e Etapa"] || item.IndicadoresDePrazosEEtapa || item.Title || "Timeline de Tarefas";
@@ -273,6 +298,87 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // -1. Manipulação de Permissões RBAC na Nuvem (Portal Web)
+    if (data.resource === "permissions") {
+      const sheetPerm = getOrCreatePermissionsSheet(ss);
+      const itemsList = Array.isArray(data.items) ? data.items : [data.item || data];
+      const lastR = sheetPerm.getLastRow();
+      const rowByKey = {};
+      if (lastR > 1) {
+        const existingRows = sheetPerm.getRange(2, 1, lastR - 1, 4).getValues();
+        for (let r = 0; r < existingRows.length; r++) {
+          const idKey = String(existingRows[r][0] || "").toLowerCase().trim();
+          const emailKey = String(existingRows[r][3] || "").toLowerCase().trim();
+          if (idKey) rowByKey[idKey] = r + 2;
+          if (emailKey && emailKey !== "-") rowByKey[emailKey] = r + 2;
+        }
+      }
+      const nowIso = new Date().toISOString();
+      itemsList.forEach(item => {
+        const keyId = String(item.id || item.email || item.name || "").trim();
+        const emailVal = String(item.email || "-").trim();
+        const rowArr = [
+          keyId,
+          String(item.name || ""),
+          String(item.type || "Usuário"),
+          emailVal,
+          String(item.sp_role || "Visitante (read)"),
+          String(item.google_role || "Leitor"),
+          String(item.scope || ""),
+          String(item.cargo || item.scope || ""),
+          JSON.stringify(item.scope_map || {}),
+          nowIso
+        ];
+        const targetRow = rowByKey[keyId.toLowerCase()] || rowByKey[emailVal.toLowerCase()];
+        if (targetRow) {
+          sheetPerm.getRange(targetRow, 1, 1, PERMISSIONS_HEADERS.length).setValues([rowArr]);
+        } else {
+          sheetPerm.appendRow(rowArr);
+          rowByKey[keyId.toLowerCase()] = sheetPerm.getLastRow();
+        }
+      });
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "permissions", total: itemsList.length })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.5. Manipulação de Solicitações de Acesso na Nuvem (Portal Web)
+    if (data.resource === "access_requests") {
+      const sheetReq = getOrCreateAccessRequestsSheet(ss);
+      const itemsList = Array.isArray(data.items) ? data.items : [data.item || data];
+      const lastR = sheetReq.getLastRow();
+      const rowById = {};
+      if (lastR > 1) {
+        const existingIds = sheetReq.getRange(2, 1, lastR - 1, 1).getValues();
+        for (let r = 0; r < existingIds.length; r++) {
+          const idKey = String(existingIds[r][0] || "").trim();
+          if (idKey) rowById[idKey] = r + 2;
+        }
+      }
+      itemsList.forEach(req => {
+        const reqId = String(req.id || ("req_" + Date.now())).trim();
+        const rowArr = [
+          reqId,
+          String(req.requesterName || ""),
+          String(req.requesterEmail || ""),
+          String(req.requesterCurrentRole || ""),
+          String(req.scopeId || ""),
+          String(req.scopeLabel || ""),
+          String(req.requestedLevel || "write"),
+          String(req.reason || ""),
+          String(req.status || "pending"),
+          String(req.createdAt || new Date().toISOString()),
+          String(req.reviewedBy || ""),
+          String(req.reviewedAt || "")
+        ];
+        if (rowById[reqId]) {
+          sheetReq.getRange(rowById[reqId], 1, 1, ACCESS_REQ_HEADERS.length).setValues([rowArr]);
+        } else {
+          sheetReq.appendRow(rowArr);
+          rowById[reqId] = sheetReq.getLastRow();
+        }
+      });
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "access_requests", total: itemsList.length })).setMimeType(ContentService.MimeType.JSON);
+    }
 
     // 0. Manipulação da Lista Redmine (API REST PascalCase para PowerShell / Cássio)
     if (data.resource === "redmine") {
@@ -728,6 +834,58 @@ function montarCardAgendaGoogleChat(hojeStr, jogosHoje, amanhaStr, jogosAmanha) 
 
 function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  // 0.5. Consulta de Permissões RBAC na Nuvem
+  if (e && e.parameter && e.parameter.resource === "permissions") {
+    const sheetPerm = getOrCreatePermissionsSheet(ss);
+    const lastPermRow = sheetPerm.getLastRow();
+    if (lastPermRow < 2) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", items: [] })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const valsPerm = sheetPerm.getRange(2, 1, lastPermRow - 1, PERMISSIONS_HEADERS.length).getValues();
+    const permItems = valsPerm.map(r => {
+      let parsedMap = {};
+      try { parsedMap = JSON.parse(r[8] || "{}"); } catch (err) {}
+      return {
+        id: String(r[0] || ""),
+        name: String(r[1] || ""),
+        type: String(r[2] || "Usuário"),
+        email: String(r[3] || "-"),
+        sp_role: String(r[4] || "Visitante (read)"),
+        google_role: String(r[5] || "Leitor"),
+        scope: String(r[6] || ""),
+        cargo: String(r[7] || ""),
+        scope_map: parsedMap,
+        updated_at: String(r[9] || "")
+      };
+    }).filter(p => p.id || p.name);
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", items: permItems })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 0.6. Consulta de Solicitações de Acesso na Nuvem
+  if (e && e.parameter && e.parameter.resource === "access_requests") {
+    const sheetReq = getOrCreateAccessRequestsSheet(ss);
+    const lastReqRow = sheetReq.getLastRow();
+    if (lastReqRow < 2) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", items: [] })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const valsReq = sheetReq.getRange(2, 1, lastReqRow - 1, ACCESS_REQ_HEADERS.length).getValues();
+    const reqItems = valsReq.map(r => ({
+      id: String(r[0] || ""),
+      requesterName: String(r[1] || ""),
+      requesterEmail: String(r[2] || ""),
+      requesterCurrentRole: String(r[3] || ""),
+      scopeId: String(r[4] || ""),
+      scopeLabel: String(r[5] || ""),
+      requestedLevel: String(r[6] || "write"),
+      reason: String(r[7] || ""),
+      status: String(r[8] || "pending"),
+      createdAt: String(r[9] || ""),
+      reviewedBy: String(r[10] || ""),
+      reviewedAt: String(r[11] || "")
+    })).filter(r => r.id);
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", items: reqItems })).setMimeType(ContentService.MimeType.JSON);
+  }
 
   // 1. Ação Especial: Disparo ou consulta da Agenda do Google Chat via GET
   if (e && e.parameter && e.parameter.action === "send_chat_agenda") {

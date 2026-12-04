@@ -193,5 +193,11 @@ def test_rbac_maria_simone_per_list_write_reflection():
         visible_deletes = page.evaluate("""() => Array.from(document.querySelectorAll('#drive-viewer-tbody .btn-doc-delete')).filter(el => el.offsetParent !== null).length""")
         assert visible_deletes == 0, "Botões de lixeira no Drive devem permanecer ocultos após filtrar em modo Leitura"
 
+        # 4. Abrir com ?user=maria.matos@ibope.com trava o seletor de perfil para quem sofre a regra
+        page.goto(PORTAL_HTML.as_uri() + "?user=maria.matos@ibope.com", wait_until="domcontentloaded")
+        page.wait_for_timeout(400)
+        assert page.locator("#user-role-select").is_disabled(), "Usuário não-administrador vinculado não pode trocar seu próprio perfil"
+        assert "maria.matos@ibope.com" in page.locator("#user-role-select").input_value().lower()
+
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
