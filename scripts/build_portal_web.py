@@ -1894,6 +1894,193 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-color: #0b5c30;
       box-shadow: 0 2px 6px rgba(16, 124, 65, 0.25);
     }
+
+    /* RBAC AVANÇADO, ESCOPO POR ÁREA E ALERTAS PARA PROPRIETÁRIOS */
+    .sp-menu-item.sp-menu-locked > .sp-menu-btn,
+    .sp-dropdown-link.sp-link-locked {
+      opacity: 0.72;
+    }
+    .sp-lock-tag {
+      font-size: 11px;
+      margin-left: 4px;
+      opacity: 0.9;
+    }
+    .owner-bell-btn {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      border: 1px solid #FBBF24;
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+      animation: pulseOwnerAlert 2.2s infinite;
+    }
+    .owner-bell-btn:hover {
+      filter: brightness(1.06);
+    }
+    @keyframes pulseOwnerAlert {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    }
+    .req-access-top-btn {
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .req-access-top-btn:hover {
+      background: rgba(59, 130, 246, 0.38);
+    }
+    .owner-alert-banner {
+      background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1px solid #F59E0B;
+      border-left: 5px solid #D97706;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.12);
+    }
+    .readonly-area-banner {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #64748B;
+      border-radius: 6px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .rbac-preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .rbac-preset-btn {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #1E293B;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .rbac-preset-btn:hover {
+      background: #EFF6FF;
+      border-color: #0078D4;
+      color: #004578;
+    }
+    .rbac-scope-matrix {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .rbac-scope-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      flex-wrap: wrap;
+    }
+    .rbac-scope-row:last-child {
+      border-bottom: none;
+    }
+    .rbac-scope-row:hover {
+      background: #F8FAFC;
+    }
+    .rbac-scope-info {
+      flex: 1;
+      min-width: 200px;
+    }
+    .rbac-scope-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .rbac-scope-desc {
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 1px;
+    }
+    .rbac-level-pills {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .rbac-level-pill {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .rbac-level-pill:hover {
+      border-color: #94A3B8;
+    }
+    .rbac-level-pill.active-none {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .rbac-level-pill.active-read {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      color: #1E40AF;
+    }
+    .rbac-level-pill.active-write {
+      background: #DCFCE7;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .rbac-level-pill.active-owner {
+      background: #EDE9FE;
+      border-color: #8B5CF6;
+      color: #5B21B6;
+    }
+    .scope-chip-mini {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin: 1px 3px 1px 0;
+      border: 1px solid transparent;
+    }
+    .scope-chip-owner { background: #EDE9FE; color: #5B21B6; border-color: #DDD6FE; }
+    .scope-chip-write { background: #DCFCE7; color: #065F46; border-color: #A7F3D0; }
+    .scope-chip-read  { background: #DBEAFE; color: #1E40AF; border-color: #BFDBFE; }
+    .scope-chip-none  { background: #FEE2E2; color: #991B1B; border-color: #FECACA; }
   </style>
 </head>
 <body>
@@ -1916,6 +2103,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
 
     <div class="suite-nav-right">
+      <button type="button" id="owner-access-requests-bell" class="owner-bell-btn" style="display: none;" onclick="openOwnerRequestsFocus()" title="Solicitações de acesso pendentes para aprovação do Proprietário">
+        🔔 Solicitações (<span id="owner-requests-count">0</span>)
+      </button>
+      <button type="button" id="btn-topbar-request-access" class="req-access-top-btn" style="display: none;" onclick="openRequestAccessModal()" title="Solicitar acesso ou permissão de escrita aos proprietários">
+        🔑 Solicitar Acesso
+      </button>
       <select id="user-role-select" class="role-switcher-select" onchange="onRoleChange()" title="Simulador de Perfil de Acesso & Permissões">
         <option value="admin">👤 Cleber Gonçalves (Gestor/Proprietário)</option>
         <option value="admin_cassio">👤 Cássio Esteves (Administrador)</option>
@@ -1923,6 +2116,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <option value="admin_luiz">👤 Luiz De Sa Lemos (Gestão / Diretoria)</option>
         <option value="operador">🛠️ Operador Suporte N1/N2 (Escrita Operacional)</option>
         <option value="leitor">👁️ Visitante (NOC / SAC / Consulta — Somente Leitura)</option>
+        <optgroup id="user-role-rbac-group" label="👥 Usuários & Grupos (RBAC)"></optgroup>
       </select>
 
       <button class="nav-pill-btn" onclick="toggleDarkMode()" title="Alternar Modo Escuro / Claro">
@@ -2051,6 +2245,28 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <!-- 3. CONTEÚDO PRINCIPAL (MAIN BODY) -->
   <main class="main-body">
+
+    <!-- ALERTA EXCLUSIVO PARA PROPRIETÁRIOS: SOLICITAÇÕES DE ACESSO PENDENTES -->
+    <div id="owner-pending-alert-bar" class="owner-alert-banner" style="display: none;">
+      <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 260px;">
+        <span style="font-size: 20px;">🔔</span>
+        <div id="owner-pending-alert-text" style="font-size: 13px; color: #78350F; line-height: 1.4;">
+          Solicitações de acesso pendentes.
+        </div>
+      </div>
+      <div id="owner-pending-alert-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      </div>
+    </div>
+
+    <!-- AVISO DE MODO SOMENTE LEITURA NA ÁREA ATIVA -->
+    <div id="global-readonly-banner" class="readonly-area-banner" style="display: none;">
+      <div id="global-readonly-text">
+        <b>👁️ Modo Somente Leitura nesta área:</b> Você pode consultar e exportar informações, mas edição e exclusão estão bloqueadas para o seu perfil.
+      </div>
+      <button type="button" id="btn-readonly-request-write" class="btn-action btn-action-primary" style="padding: 5px 12px; font-size: 12px;" onclick="requestWriteForCurrentPane()">
+        🔑 Solicitar Permissão de Escrita
+      </button>
+    </div>
 
     <!-- ABA 1: HOME PAGE NATIVA (BANNER 1:1 COM SHAREPOINT) -->
     <div id="pane-home" class="pane-container active">
@@ -3346,6 +3562,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     <!-- ABA 13: PERMISSÕES & RBAC -->
     <div id="pane-permissoes" class="pane-container">
+      <!-- PAINEL EXCLUSIVO PROPRIETÁRIOS: SOLICITAÇÕES DE ACESSO PENDENTES -->
+      <div id="owner-requests-panel" class="action-admin-only" style="display: none; background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+          <div>
+            <h3 style="margin: 0; font-size: 15px; color: #92400E; display: flex; align-items: center; gap: 6px;">
+              <span>🔔</span> Solicitações de Acesso & Permissões (Visível apenas para Proprietários)
+            </h3>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #B45309;">Aprove ou recuse solicitações enviadas por usuários sem acesso ou com permissão somente leitura.</p>
+          </div>
+          <span id="owner-requests-panel-badge" class="badge" style="background: #D97706; color: #FFFFFF;">0 pendentes</span>
+        </div>
+        <div id="owner-requests-list"></div>
+      </div>
+
       <!-- BARRA DE COMANDOS DO SHAREPOINT -->
       <div class="sp-command-bar">
         <div class="sp-command-left">
@@ -3369,7 +3599,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       <div class="sp-list-header-row">
         <h2 class="sp-list-main-title">
-          Controle de Acessos & Mapeamento RBAC (__PERMS_COUNT__ Registros) <span class="star-icon">☆</span>
+          Controle de Acessos & Mapeamento RBAC (<span id="perms-total-count">__PERMS_COUNT__</span> Registros) <span class="star-icon">☆</span>
         </h2>
       </div>
 
@@ -3383,12 +3613,49 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="sp-table-wrap">
         <table class="sp-list-table">
           <thead>
-            <tr><th>#</th><th>Nome / Grupo</th><th>Tipo</th><th>E-mail</th><th>Nível SharePoint</th><th>Perfil Google</th><th>Escopo</th></tr>
+            <tr><th>#</th><th>Nome / Grupo</th><th>Tipo</th><th>E-mail</th><th>Nível SharePoint</th><th>Perfil Google</th><th>Escopo (Áreas & Níveis)</th><th class="td-center action-admin-only">Ações</th></tr>
           </thead>
           <tbody id="perms-table-body">
             <!-- Renderizado via JS -->
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- PANE DE ACESSO RESTRITO + SOLICITAÇÃO DE PERMISSÃO -->
+    <div id="pane-access-denied" class="pane-container">
+      <div style="max-width: 680px; margin: 28px auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 5px solid #DC2626; border-radius: 10px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 24px;">🔒</div>
+          <div>
+            <h2 style="margin: 0; font-size: 20px; color: #0F172A;">Acesso Restrito à Área Selecionada</h2>
+            <p id="access-denied-area-name" style="margin: 4px 0 0 0; font-size: 13.5px; color: #64748B; font-weight: 600;">Seção protegida por RBAC</p>
+          </div>
+        </div>
+        <div id="access-denied-user-info" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px 14px; font-size: 13px; color: #334155; margin-bottom: 18px;">
+          Seu usuário atual não possui permissão para visualizar este escopo.
+        </div>
+        <form id="form-inline-access-request" onsubmit="submitInlineAccessRequest(event)">
+          <input type="hidden" id="inline-req-scope-id" value="">
+          <div class="sp-form-grid">
+            <div class="sp-form-group">
+              <label class="sp-form-label">Nível de Acesso Desejado *</label>
+              <select id="inline-req-level" class="sp-form-select">
+                <option value="read">👁️ Leitura (Visualizar & Consultar)</option>
+                <option value="write" selected>✏️ Escrita (Editar & Criar Registros)</option>
+                <option value="owner">👑 Proprietário (Controle Total)</option>
+              </select>
+            </div>
+            <div class="sp-form-group full-width">
+              <label class="sp-form-label">Motivo / Justificativa para os Proprietários</label>
+              <textarea id="inline-req-reason" class="sp-form-input" rows="2" placeholder="Ex: Preciso acessar esta área para acompanhar ocorrências e relatórios do turno..."></textarea>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+            <button type="button" class="btn-action btn-action-secondary" onclick="showPane('home', 'Página Inicial')">🏠 Voltar à Página Inicial</button>
+            <button type="submit" class="btn-action btn-action-primary" style="background: #0078D4;">🔑 Solicitar Permissão aos Proprietários</button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -4011,18 +4278,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- MODAL DE NOVA PERMISSÃO -->
+  <!-- MODAL DE NOVA PERMISSÃO / EDIÇÃO DE ACESSOS & ESCOPO -->
   <div class="modal-overlay" id="modal-new-perm">
-    <div class="modal-card" style="max-width: 680px;">
+    <div class="modal-card" style="max-width: 820px;">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 18px;">🔐</span>
-          <h3>Nova Permissão / Acesso RBAC</h3>
+          <h3 id="modal-perm-title">Nova Permissão / Acesso RBAC</h3>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeNewPermModal()">&times;</button>
       </div>
       <form id="form-new-perm" onsubmit="saveNewPerm(event)">
-        <div class="modal-body" style="max-height: 72vh; overflow-y: auto;">
+        <input type="hidden" id="edit-perm-id" value="">
+        <input type="hidden" id="edit-perm-req-id" value="">
+        <div class="modal-body" style="max-height: 76vh; overflow-y: auto;">
           <div class="sp-form-grid">
             <div class="sp-form-group full-width">
               <label class="sp-form-label">Nome do Usuário ou Grupo *</label>
@@ -4037,11 +4306,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
             <div class="sp-form-group">
               <label class="sp-form-label">E-mail Corporativo *</label>
-              <input type="email" id="new-perm-email" class="sp-form-input" placeholder="Ex: joao.diego@ibope.com" required>
+              <input type="text" id="new-perm-email" class="sp-form-input" placeholder="Ex: joao.diego@ibope.com (ou '-' para grupo)" required>
             </div>
             <div class="sp-form-group">
               <label class="sp-form-label">Nível SharePoint</label>
-              <select id="new-perm-sp" class="sp-form-select">
+              <select id="new-perm-sp" class="sp-form-select" onchange="syncPermModalFromRoleSelects()">
                 <option value="Proprietário">Proprietário (Full Control)</option>
                 <option value="Membro" selected>Membro (Edit / Contribute)</option>
                 <option value="Visitante">Visitante (Read)</option>
@@ -4049,23 +4318,78 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
             <div class="sp-form-group">
               <label class="sp-form-label">Perfil Google Workspace</label>
-              <select id="new-perm-google" class="sp-form-select">
-                <option value="Gestor/Admin">Gestor / Admin</option>
-                <option value="Operador" selected>Operador (Write)</option>
-                <option value="Leitor">Leitor (Read-Only)</option>
+              <select id="new-perm-google" class="sp-form-select" onchange="syncPermModalFromGoogleSelect()">
+                <option value="Administrador">Proprietário / Administrador (Owner)</option>
+                <option value="Operador" selected>Operador / Escrita (Write)</option>
+                <option value="Leitor">Leitor / Somente Leitura (Read)</option>
               </select>
             </div>
             <div class="sp-form-group full-width">
-              <label class="sp-form-label">Escopo / Setor</label>
-              <input type="text" id="new-perm-escopo" class="sp-form-input" placeholder="Ex: Suporte Captação / Coleta">
+              <label class="sp-form-label">Escopo — Escolha simples por área e nível (Sem Acesso / Leitura / Escrita / Proprietário)</label>
+              <div class="rbac-preset-bar">
+                <button type="button" class="rbac-preset-btn" onclick="applyPermPreset('owner')">👑 Proprietário Total</button>
+                <button type="button" class="rbac-preset-btn" onclick="applyPermPreset('operacional')">🛠️ Área Operacional (Escrita)</button>
+                <button type="button" class="rbac-preset-btn" onclick="applyPermPreset('dados')">📊 Qualidade & Dados (Leitura)</button>
+                <button type="button" class="rbac-preset-btn" onclick="applyPermPreset('read_all')">👁️ Leitura em Tudo</button>
+                <button type="button" class="rbac-preset-btn" onclick="applyPermPreset('none_all')">🚫 Bloquear Tudo</button>
+              </div>
+              <div id="perm-scope-matrix-body" class="rbac-scope-matrix">
+                <!-- Preenchido via JS com cada área e botões Sem Acesso / Leitura / Escrita / Proprietário -->
+              </div>
+            </div>
+            <div class="sp-form-group full-width">
+              <label class="sp-form-label">Resumo / Descrição do Escopo</label>
+              <input type="text" id="new-perm-escopo" class="sp-form-input" placeholder="Gerado automaticamente conforme as áreas marcadas acima">
             </div>
           </div>
         </div>
         <div class="sp-modal-footer">
           <button type="button" class="btn-action btn-action-secondary" onclick="closeNewPermModal()">Cancelar</button>
-          <button type="submit" class="btn-action btn-action-primary" style="display: flex; align-items: center; gap: 6px;">
+          <button type="submit" id="btn-save-perm-submit" class="btn-action btn-action-primary" style="display: flex; align-items: center; gap: 6px;">
             <span>💾</span> Salvar Permissão
           </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA SOLICITAR PERMISSÃO DE ACESSO -->
+  <div class="modal-overlay" id="modal-request-access">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 18px;">🔑</span>
+          <h3>Solicitar Permissão de Acesso</h3>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeRequestAccessModal()">&times;</button>
+      </div>
+      <form id="form-request-access" onsubmit="submitModalAccessRequest(event)">
+        <div class="modal-body">
+          <div id="req-modal-user-summary" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 10px 12px; font-size: 12.5px; color: #334155; margin-bottom: 14px;">
+            Solicitante atual
+          </div>
+          <div class="sp-form-grid">
+            <div class="sp-form-group full-width">
+              <label class="sp-form-label">Área / Escopo Desejado *</label>
+              <select id="req-modal-scope" class="sp-form-select"></select>
+            </div>
+            <div class="sp-form-group full-width">
+              <label class="sp-form-label">Nível de Permissão *</label>
+              <select id="req-modal-level" class="sp-form-select">
+                <option value="read">👁️ Leitura (Visualizar & Consultar)</option>
+                <option value="write" selected>✏️ Escrita (Editar & Criar)</option>
+                <option value="owner">👑 Proprietário (Controle Total)</option>
+              </select>
+            </div>
+            <div class="sp-form-group full-width">
+              <label class="sp-form-label">Justificativa para os Proprietários</label>
+              <textarea id="req-modal-reason" class="sp-form-input" rows="3" placeholder="Explique brevemente por que precisa deste acesso..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="sp-modal-footer">
+          <button type="button" class="btn-action btn-action-secondary" onclick="closeRequestAccessModal()">Cancelar</button>
+          <button type="submit" class="btn-action btn-action-primary">📨 Enviar Solicitação</button>
         </div>
       </form>
     </div>
@@ -4152,90 +4476,633 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           }
         });
       }
+      const savedCustomPerms = JSON.parse(localStorage.getItem('sp_custom_permissions') || '[]');
+      if (Array.isArray(savedCustomPerms) && savedCustomPerms.length > 0) {
+        savedCustomPerms.forEach(cp => {
+          const exists = allPermissions.some(p => (p.id && cp.id && String(p.id) === String(cp.id)) || (p.email && cp.email && p.email !== '-' && p.email.toLowerCase() === cp.email.toLowerCase()));
+          if (!exists) allPermissions.unshift(cp);
+        });
+      }
+      const savedPermEdits = JSON.parse(localStorage.getItem('sp_custom_perms_edits') || '{}');
+      if (savedPermEdits && typeof savedPermEdits === 'object') {
+        allPermissions.forEach(p => {
+          const editObj = savedPermEdits[p.id] || savedPermEdits[p.email] || savedPermEdits[p.name];
+          if (editObj && typeof editObj === 'object') {
+            Object.assign(p, editObj);
+          }
+        });
+      }
     } catch (e) {
       console.warn("Erro ao carregar dados locais persistidos:", e);
     }
 
+    const RBAC_SCOPES = [
+      { id: 'documentos',    label: '📁 Documentos',                  desc: 'Procedimentos N1, Documentos Compartilhados, Capacitação, Tratativa, PayTV', panes: ['procedimentos', 'documentos', 'capacitacao', 'tratativa', 'doctecnicos'] },
+      { id: 'administracao', label: '💼 Administração',               desc: 'Escala 2026, Arquivos da Escala, Metas, Contratos, Fornecedores, Solicitações, Projetos', panes: ['escala', 'drive_escala', 'metas', 'contratos', 'fornecedores', 'solicitacoes', 'projetos'] },
+      { id: 'qualidade',     label: '📊 Qualidade & Análise de Dados', desc: 'Redmine, SLA, Dashboard, Notificações, Backup, Análise de Dados, Confirmação de Falhas', panes: ['redmine', 'sla', 'dashboard', 'notificacoes', 'backup', 'analisedados', 'falhas'] },
+      { id: 'contato',       label: '📞 Contato & Equipe',            desc: 'Hospedeiros, Antenistas, Contatos Captação, Equipe', panes: ['hospedeiros', 'antenistas', 'contatos_captacao', 'equipe'] },
+      { id: 'dev',           label: '💻 DEV & Engenharia',            desc: 'Automações, Redmine Demandas/JSON, Hosts, Cidades, PVs, Emissoras, Relatório NOC', panes: ['automacoes', 'redmine_json', 'hosts', 'cidades', 'pvs_unificado', 'emissoras_base'] },
+      { id: 'operacional',   label: '🛠️ Área Operacional (Suporte)', desc: 'Ocorrências, Streaming, Serviços CS, Monitoramento Canais, CGD, Rede CS/CPD, Acesso Remoto, Relatórios de Jogos, Mapa Campeonatos, Links', panes: ['ocorrencias', 'streaming', 'gestaoservicos', 'monitoramentocanais', 'streaming_cgd', 'redescs', 'redepcd', 'remoto_latam', 'remoto', 'relatorios_futebol', 'relatoriosjogos', 'relatorios_youtube', 'relatoriosyoutube', 'relatorios_nba', 'relatoriosnba', 'mapacampeonatos', 'links'] },
+      { id: 'parceiros',     label: '🌐 Links dos Parceiros',         desc: 'Links de Internet dos Parceiros (126 registros)', panes: ['links_parceiros'] },
+      { id: 'permissoes',    label: '🔐 Gestão de Permissões',        desc: 'Controle de Acessos RBAC e Aprovação de Solicitações (Proprietários)', panes: ['permissoes'] }
+    ];
+
+    const PANE_TO_SCOPES = {};
+    RBAC_SCOPES.forEach(sc => {
+      sc.panes.forEach(pId => {
+        if (!PANE_TO_SCOPES[pId]) PANE_TO_SCOPES[pId] = [];
+        PANE_TO_SCOPES[pId].push(sc.id);
+      });
+    });
+    if (PANE_TO_SCOPES['redmine'] && !PANE_TO_SCOPES['redmine'].includes('dev')) {
+      PANE_TO_SCOPES['redmine'].push('dev');
+    }
+
+    const LEVEL_RANK = { none: 0, read: 1, write: 2, owner: 3 };
+    const LEVEL_LABEL = { none: 'Sem Acesso', read: 'Leitura', write: 'Escrita', owner: 'Proprietário' };
+
+    function normalizeLevel(lvl) {
+      const s = String(lvl || '').toLowerCase().trim();
+      if (s === 'owner' || s.includes('propriet') || s.includes('admin')) return 'owner';
+      if (s === 'write' || s.includes('escrita') || s.includes('edi') || s.includes('operador') || s.includes('membro') || s.includes('colab')) return 'write';
+      if (s === 'none' || s.includes('sem') || s.includes('bloq')) return 'none';
+      return 'read';
+    }
+
+    function buildPresetScopeMap(preset) {
+      const map = {};
+      RBAC_SCOPES.forEach(sc => { map[sc.id] = 'none'; });
+      if (preset === 'owner') {
+        RBAC_SCOPES.forEach(sc => { map[sc.id] = 'owner'; });
+      } else if (preset === 'operacional' || preset === 'write') {
+        map.documentos = 'read';
+        map.administracao = 'read';
+        map.qualidade = 'write';
+        map.contato = 'write';
+        map.dev = 'write';
+        map.operacional = 'write';
+        map.parceiros = 'write';
+        map.permissoes = 'none';
+      } else if (preset === 'dados') {
+        map.documentos = 'read';
+        map.qualidade = 'read';
+        map.contato = 'read';
+      } else if (preset === 'read_all' || preset === 'read') {
+        RBAC_SCOPES.forEach(sc => { map[sc.id] = sc.id === 'permissoes' ? 'none' : 'read'; });
+      }
+      return map;
+    }
+
+    function inferBaseLevelFromPerm(p) {
+      if (!p) return 'read';
+      const g = String(p.google_role || '').toLowerCase();
+      const sp = String(p.sp_role || '').toLowerCase();
+      if (g.includes('admin') || sp.includes('propriet')) return 'owner';
+      if (g.includes('operador') || sp.includes('edi') || sp.includes('colab') || sp.includes('membro')) return 'write';
+      return 'read';
+    }
+
+    function ensureScopeMap(p) {
+      if (p && p.scope_map && typeof p.scope_map === 'object') {
+        const clean = {};
+        RBAC_SCOPES.forEach(sc => {
+          clean[sc.id] = p.scope_map[sc.id] ? normalizeLevel(p.scope_map[sc.id]) : 'none';
+        });
+        return clean;
+      }
+      const base = inferBaseLevelFromPerm(p);
+      return buildPresetScopeMap(base);
+    }
+
+    function summarizeScopeMap(scopeMap) {
+      const ownerCount = RBAC_SCOPES.filter(sc => scopeMap[sc.id] === 'owner').length;
+      if (ownerCount === RBAC_SCOPES.length) return 'Acesso Completo (Todas as Seções & Ações)';
+      const activeParts = [];
+      RBAC_SCOPES.forEach(sc => {
+        const lvl = scopeMap[sc.id];
+        if (lvl && lvl !== 'none') {
+          const shortName = sc.label.replace(/^[^\s]+\s+/, '');
+          activeParts.push(`${shortName} (${LEVEL_LABEL[lvl]})`);
+        }
+      });
+      if (activeParts.length === 0) return 'Sem Acesso (Bloqueado em Todas as Áreas)';
+      if (activeParts.length >= 7 && activeParts.every(t => t.includes('(Leitura)'))) {
+        return 'Consulta Geral — Somente Leitura (Sem Gestão de Permissões)';
+      }
+      return activeParts.join(' • ');
+    }
+
+    function renderScopeBadgesHtml(scopeMap) {
+      const ownerCount = RBAC_SCOPES.filter(sc => scopeMap[sc.id] === 'owner').length;
+      if (ownerCount === RBAC_SCOPES.length) {
+        return `<span class="scope-chip-mini scope-chip-owner">👑 Acesso Total (Proprietário)</span>`;
+      }
+      const chips = [];
+      RBAC_SCOPES.forEach(sc => {
+        if (sc.id === 'permissoes' && scopeMap[sc.id] === 'none') return;
+        const lvl = scopeMap[sc.id] || 'none';
+        const shortName = sc.label.replace(/^[^\s]+\s+/, '').split(' (')[0];
+        if (lvl === 'none' && sc.id === 'operacional') {
+          chips.push(`<span class="scope-chip-mini scope-chip-none" title="Área Operacional bloqueada">🚫 ${shortName}</span>`);
+        } else if (lvl !== 'none') {
+          const icon = lvl === 'owner' ? '👑' : (lvl === 'write' ? '✏️' : '👁️');
+          chips.push(`<span class="scope-chip-mini scope-chip-${lvl}">${icon} ${shortName}: ${LEVEL_LABEL[lvl]}</span>`);
+        }
+      });
+      if (chips.length === 0) {
+        return `<span class="scope-chip-mini scope-chip-none">🚫 Sem Acesso</span>`;
+      }
+      return chips.join('');
+    }
+
+    allPermissions.forEach((p, idx) => {
+      if (!p.id) {
+        p.id = (p.email && p.email !== '-') ? p.email.toLowerCase() : ('perm_idx_' + idx);
+      }
+      p.scope_map = ensureScopeMap(p);
+      if (!p.scope) p.scope = summarizeScopeMap(p.scope_map);
+    });
+
+    let allAccessRequests = [];
+    try {
+      allAccessRequests = JSON.parse(localStorage.getItem('sp_access_requests') || '[]');
+      if (!Array.isArray(allAccessRequests)) allAccessRequests = [];
+    } catch (e) {
+      allAccessRequests = [];
+    }
+
+    function saveAccessRequestsToStorage() {
+      try {
+        localStorage.setItem('sp_access_requests', JSON.stringify(allAccessRequests));
+      } catch (e) {
+        console.warn("Erro ao salvar solicitações de acesso:", e);
+      }
+    }
+
     let currentRole = "admin";
     let currentMonth = "Novembro";
+    let currentActivePaneId = "home";
+    let currentActivePaneTitle = "Página Inicial";
 
-    function canUserDelete() {
+    const PRESET_ROLE_EMAILS = {
+      admin: 'cleber.goncalves@ibope.com',
+      admin_cassio: 'cassio.esteves@ibope.com',
+      admin_vinicius: 'vinicius.dantas@ibope.com',
+      admin_luiz: 'luiz.lemos@ibope.com'
+    };
+
+    function findPermByIdOrEmail(identifier) {
+      if (!identifier) return null;
+      const key = String(identifier).toLowerCase().trim();
+      return allPermissions.find(p =>
+        String(p.id || '').toLowerCase() === key ||
+        String(p.email || '').toLowerCase() === key ||
+        String(p.name || '').toLowerCase() === key
+      ) || null;
+    }
+
+    function getInitialsFromName(name) {
+      const parts = String(name || 'US').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function resolveActiveIdentity() {
       const sel = document.getElementById("user-role-select");
-      const role = (sel && sel.value) ? sel.value : currentRole;
-      return role.startsWith("admin") || role === "operador" || role === "gestor";
+      const val = (sel && sel.value) ? sel.value : (currentRole || "admin");
+      currentRole = val;
+
+      if (PRESET_ROLE_EMAILS[val]) {
+        const rec = findPermByIdOrEmail(PRESET_ROLE_EMAILS[val]);
+        const scopeMap = rec ? ensureScopeMap(rec) : buildPresetScopeMap('owner');
+        const hasOwner = Object.values(scopeMap).some(v => v === 'owner');
+        const hasWrite = Object.values(scopeMap).some(v => v === 'write');
+        return {
+          key: val,
+          name: rec ? rec.name : 'Administrador',
+          email: PRESET_ROLE_EMAILS[val],
+          initials: val === 'admin_cassio' ? 'CE' : (val === 'admin_vinicius' ? 'VD' : (val === 'admin_luiz' ? 'LL' : 'CG')),
+          baseLevel: hasOwner ? 'owner' : (hasWrite ? 'write' : 'read'),
+          scopeMap: scopeMap,
+          permRecord: rec
+        };
+      }
+
+      if (val === 'operador') {
+        return {
+          key: val,
+          name: 'Operador Suporte N1/N2',
+          email: 'operador.suporte@ibope.com',
+          initials: 'OP',
+          baseLevel: 'write',
+          scopeMap: buildPresetScopeMap('operacional'),
+          permRecord: null
+        };
+      }
+
+      if (val === 'leitor') {
+        return {
+          key: val,
+          name: 'Visitante / Consulta',
+          email: 'visitante.consulta@ibope.com',
+          initials: 'LE',
+          baseLevel: 'read',
+          scopeMap: buildPresetScopeMap('read_all'),
+          permRecord: null
+        };
+      }
+
+      const rawId = val.startsWith('perm:') ? val.slice(5) : val;
+      const rec = findPermByIdOrEmail(rawId);
+      if (rec) {
+        const scopeMap = ensureScopeMap(rec);
+        const vals = Object.values(scopeMap);
+        let baseLevel = 'none';
+        if (vals.includes('owner')) baseLevel = 'owner';
+        else if (vals.includes('write')) baseLevel = 'write';
+        else if (vals.includes('read')) baseLevel = 'read';
+        return {
+          key: val,
+          name: rec.name || rawId,
+          email: (rec.email && rec.email !== '-') ? rec.email : `${String(rec.name || 'grupo').toLowerCase().replace(/\s+/g, '.')}@ibope.com`,
+          initials: getInitialsFromName(rec.name),
+          baseLevel: baseLevel,
+          scopeMap: scopeMap,
+          permRecord: rec
+        };
+      }
+
+      return {
+        key: 'leitor',
+        name: 'Visitante / Consulta',
+        email: 'visitante@ibope.com',
+        initials: 'LE',
+        baseLevel: 'read',
+        scopeMap: buildPresetScopeMap('read_all'),
+        permRecord: null
+      };
+    }
+
+    function isCurrentUserOwner() {
+      const ident = resolveActiveIdentity();
+      return ident.baseLevel === 'owner' || ident.scopeMap.permissoes === 'owner';
+    }
+
+    function getPaneAccessLevel(paneId) {
+      const pId = String(paneId || currentActivePaneId || 'home');
+      if (pId === 'home' || pId === 'access-denied') return 'read';
+      const ident = resolveActiveIdentity();
+      if (pId === 'permissoes') {
+        return (ident.baseLevel === 'owner' || ident.scopeMap.permissoes === 'owner') ? 'owner' : 'none';
+      }
+      const mappedScopes = PANE_TO_SCOPES[pId];
+      if (!mappedScopes || mappedScopes.length === 0) {
+        return ident.baseLevel === 'none' ? 'none' : ident.baseLevel;
+      }
+      let best = 'none';
+      mappedScopes.forEach(scId => {
+        const lvl = ident.scopeMap[scId] || 'none';
+        if (LEVEL_RANK[lvl] > LEVEL_RANK[best]) best = lvl;
+      });
+      return best;
+    }
+
+    function getPrimaryScopeForPane(paneId) {
+      const mapped = PANE_TO_SCOPES[paneId];
+      if (mapped && mapped.length > 0) return mapped[0];
+      return 'operacional';
+    }
+
+    function getScopeMeta(scopeId) {
+      return RBAC_SCOPES.find(s => s.id === scopeId) || RBAC_SCOPES[0];
+    }
+
+    function requireWriteAccess(paneId, actionLabel) {
+      const targetPane = paneId || currentActivePaneId || 'home';
+      const lvl = getPaneAccessLevel(targetPane);
+      if (LEVEL_RANK[lvl] >= LEVEL_RANK.write) return true;
+      const scMeta = getScopeMeta(getPrimaryScopeForPane(targetPane));
+      showToast(`🔒 Sem permissão de escrita em ${scMeta.label}. Use "Solicitar Acesso" para pedir liberação aos Proprietários.`, "error");
+      return false;
+    }
+
+    function requireOwnerAccess(actionLabel) {
+      if (isCurrentUserOwner()) return true;
+      showToast(`🔒 Ação restrita a Proprietários (${actionLabel || 'Permissões'}).`, "error");
+      return false;
+    }
+
+    function canUserDelete(paneId) {
+      const targetPane = paneId || currentActivePaneId;
+      if (targetPane && targetPane !== 'home') {
+        return LEVEL_RANK[getPaneAccessLevel(targetPane)] >= LEVEL_RANK.write;
+      }
+      const ident = resolveActiveIdentity();
+      return LEVEL_RANK[ident.baseLevel] >= LEVEL_RANK.write;
     }
     window.canUserDelete = canUserDelete;
 
-    function onRoleChange() {
+    function populateUserRoleSwitcher() {
+      const grp = document.getElementById("user-role-rbac-group");
       const sel = document.getElementById("user-role-select");
-      currentRole = sel.value;
-      const avatar = document.getElementById("top-user-avatar");
+      if (!grp || !sel) return;
+      const prevVal = sel.value;
+      grp.innerHTML = "";
+      const sorted = [...allPermissions].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR'));
+      sorted.forEach(p => {
+        const opt = document.createElement("option");
+        const pid = p.id || p.email || p.name;
+        opt.value = "perm:" + pid;
+        const sm = ensureScopeMap(p);
+        const hasOp = sm.operacional && sm.operacional !== 'none';
+        const icon = p.type === 'Grupo de Segurança' ? '👥' : (p.google_role === 'Administrador' ? '👑' : (p.google_role === 'Operador' ? '🛠️' : '👁️'));
+        opt.textContent = `${icon} ${p.name} (${p.google_role || 'Leitor'}${hasOp ? '' : ' • Sem Operacional'})`;
+        grp.appendChild(opt);
+      });
+      if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    function renderOwnerAccessAlerts() {
+      const isOwner = isCurrentUserOwner();
+      const pending = allAccessRequests.filter(r => r.status === 'pending');
+
+      const bell = document.getElementById("owner-access-requests-bell");
+      const bellCount = document.getElementById("owner-requests-count");
+      const alertBar = document.getElementById("owner-pending-alert-bar");
+      const alertText = document.getElementById("owner-pending-alert-text");
+      const alertActions = document.getElementById("owner-pending-alert-actions");
+      const reqPanel = document.getElementById("owner-requests-panel");
+      const reqList = document.getElementById("owner-requests-list");
+      const reqBadge = document.getElementById("owner-requests-panel-badge");
+
+      if (!isOwner) {
+        if (bell) bell.style.display = "none";
+        if (alertBar) alertBar.style.display = "none";
+        if (reqPanel) reqPanel.style.display = "none";
+        return;
+      }
+
+      if (bell) {
+        bell.style.display = pending.length > 0 ? "inline-flex" : "none";
+      }
+      if (bellCount) bellCount.innerText = pending.length;
+
+      if (alertBar) {
+        if (pending.length > 0) {
+          const latest = pending[0];
+          const scMeta = getScopeMeta(latest.scopeId);
+          alertBar.style.display = "flex";
+          if (alertText) {
+            alertText.innerHTML = `<b>Alerta exclusivo de Proprietário:</b> <b>${pending.length} solicitação(ões) pendente(s)</b> &mdash; <b>${latest.requesterName}</b> (${latest.requesterEmail}) solicitou <b>${LEVEL_LABEL[latest.requestedLevel] || latest.requestedLevel}</b> em <b>${scMeta.label}</b>${latest.reason ? ` &bull; <i>"${latest.reason}"</i>` : ''}`;
+          }
+          if (alertActions) {
+            alertActions.innerHTML = `
+              <button type="button" class="btn-action" style="background:#059669; color:#fff; padding:5px 11px; font-size:12px;" onclick="approveAccessRequest('${latest.id}')">✅ Aprovar</button>
+              <button type="button" class="btn-action" style="background:#DC2626; color:#fff; padding:5px 11px; font-size:12px;" onclick="rejectAccessRequest('${latest.id}')">❌ Recusar</button>
+              <button type="button" class="btn-action btn-action-secondary" style="padding:5px 11px; font-size:12px;" onclick="openOwnerRequestsFocus()">🔐 Gerenciar (${pending.length})</button>
+            `;
+          }
+        } else {
+          alertBar.style.display = "none";
+        }
+      }
+
+      if (reqPanel) {
+        reqPanel.style.display = "block";
+        if (reqBadge) {
+          reqBadge.innerText = `${pending.length} pendente(s)`;
+          reqBadge.style.background = pending.length > 0 ? "#D97706" : "#10B981";
+        }
+        if (reqList) {
+          if (allAccessRequests.length === 0) {
+            reqList.innerHTML = `<div style="font-size:12.5px; color:#64748B; padding:6px 0;">Nenhuma solicitação de acesso registrada até o momento.</div>`;
+          } else {
+            reqList.innerHTML = allAccessRequests.map(r => {
+              const scMeta = getScopeMeta(r.scopeId);
+              const lvlTxt = LEVEL_LABEL[r.requestedLevel] || r.requestedLevel;
+              const dtStr = formatDate(r.createdAt);
+              let statusPill = `<span class="badge" style="background:#FEF3C7; color:#92400E;">⏳ Pendente</span>`;
+              let actionsHtml = `
+                <button type="button" class="btn-action" style="background:#059669; color:#fff; padding:4px 10px; font-size:11.5px;" onclick="approveAccessRequest('${r.id}')">✅ Aprovar</button>
+                <button type="button" class="btn-action btn-action-secondary" style="padding:4px 10px; font-size:11.5px;" onclick="openEditPermForRequest('${r.id}')">✏️ Ajustar & Aprovar</button>
+                <button type="button" class="btn-action" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5; padding:4px 10px; font-size:11.5px;" onclick="rejectAccessRequest('${r.id}')">❌ Recusar</button>
+              `;
+              if (r.status === 'approved') {
+                statusPill = `<span class="badge" style="background:#DCFCE7; color:#166534;">✅ Aprovado por ${r.reviewedBy || 'Proprietário'}</span>`;
+                actionsHtml = `<span style="font-size:11px; color:#64748B;">Aplicado em ${formatDate(r.reviewedAt)}</span>`;
+              } else if (r.status === 'rejected') {
+                statusPill = `<span class="badge" style="background:#FEE2E2; color:#991B1B;">❌ Recusado por ${r.reviewedBy || 'Proprietário'}</span>`;
+                actionsHtml = `<span style="font-size:11px; color:#64748B;">Analisado em ${formatDate(r.reviewedAt)}</span>`;
+              }
+              return `
+                <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <div style="flex:1; min-width:240px;">
+                    <div style="font-size:13px; color:#0F172A;">
+                      <b>${r.requesterName}</b> <span style="color:#64748B; font-size:12px;">(${r.requesterEmail})</span> ${statusPill}
+                    </div>
+                    <div style="font-size:12px; color:#334155; margin-top:3px;">
+                      Solicitou <b>${lvlTxt}</b> em <b>${scMeta.label}</b> &bull; <span style="color:#64748B;">${dtStr}</span>
+                    </div>
+                    ${r.reason ? `<div style="font-size:11.5px; color:#475569; margin-top:3px; font-style:italic;">"${r.reason}"</div>` : ''}
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    ${actionsHtml}
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      }
+    }
+
+    function openOwnerRequestsFocus() {
+      if (!isCurrentUserOwner()) return;
+      showPane('permissoes', '🔐 Permissões');
+      const panel = document.getElementById('owner-requests-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function applyNavigationLockIndicators() {
+      document.querySelectorAll('.sp-nav-menus .sp-dropdown-link').forEach(link => {
+        const oc = link.getAttribute('onclick') || '';
+        const m = oc.match(/handleMenuClick\('([^']+)'/);
+        if (!m) return;
+        const paneId = m[1];
+        const lvl = getPaneAccessLevel(paneId);
+        let lockEl = link.querySelector('.sp-lock-tag');
+        if (lvl === 'none') {
+          link.classList.add('sp-link-locked');
+          if (!lockEl) {
+            lockEl = document.createElement('span');
+            lockEl.className = 'sp-lock-tag';
+            lockEl.textContent = '🔒';
+            lockEl.title = 'Sem permissão — clique para solicitar acesso';
+            link.appendChild(lockEl);
+          }
+        } else {
+          link.classList.remove('sp-link-locked');
+          if (lockEl) lockEl.remove();
+        }
+      });
+
+      document.querySelectorAll('.sp-nav-menus > .sp-menu-item').forEach(item => {
+        if (item.id === 'nav-tab-permissoes') return;
+        const ddLinks = Array.from(item.querySelectorAll('.sp-dropdown-link'));
+        const btn = item.querySelector('.sp-menu-btn');
+        if (!btn) return;
+        let allLocked = false;
+        if (ddLinks.length > 0) {
+          allLocked = ddLinks.every(l => l.classList.contains('sp-link-locked'));
+        } else {
+          const oc = btn.getAttribute('onclick') || '';
+          const m = oc.match(/handleMenuClick\('([^']+)'/);
+          if (m && m[1] !== 'home') {
+            allLocked = (getPaneAccessLevel(m[1]) === 'none');
+          }
+        }
+        item.classList.toggle('sp-menu-locked', allLocked);
+      });
+
+      document.querySelectorAll('.hero-3x3-grid .hero-card').forEach(card => {
+        const oc = card.getAttribute('onclick') || '';
+        const m = oc.match(/showPane\('([^']+)'/);
+        if (!m) return;
+        const lvl = getPaneAccessLevel(m[1]);
+        card.style.opacity = lvl === 'none' ? '0.68' : '';
+        card.title = lvl === 'none' ? '🔒 Acesso restrito — clique para solicitar permissão' : '';
+      });
+    }
+
+    function applyActivePanePermissions(paneId) {
+      const targetPaneId = paneId || currentActivePaneId || 'home';
+      const ident = resolveActiveIdentity();
+      const isOwner = isCurrentUserOwner();
+      const escalaLvl = getPaneAccessLevel('escala');
       const escalaBadge = document.getElementById("escala-perm-badge");
 
-      const isAdmin = currentRole.startsWith("admin");
-      const isOperador = (currentRole === "operador");
-      const isReadOnly = currentRole.startsWith("leitor");
-
-      if (isAdmin) {
-        if (currentRole === "admin_cassio") avatar.innerText = "CE";
-        else if (currentRole === "admin_vinicius") avatar.innerText = "VD";
-        else if (currentRole === "admin_luiz") avatar.innerText = "LL";
-        else avatar.innerText = "CG";
-        avatar.style.background = "#004578";
-
-        document.querySelectorAll(".action-admin-only").forEach(el => el.style.display = "");
-        const permTab = document.getElementById("nav-tab-permissoes");
-        if (permTab) permTab.style.display = "";
-
-        // Todos os botões de criação e edição ativos
-        document.querySelectorAll(".sp-btn-new, .btn-grid-edit").forEach(el => el.style.display = "");
-
-        if (escalaBadge) {
-          escalaBadge.innerText = "✏️ Permissão de Edição (Administrador)";
+      if (escalaBadge) {
+        if (LEVEL_RANK[escalaLvl] >= LEVEL_RANK.write) {
+          escalaBadge.innerText = isOwner ? "✏️ Permissão de Edição (Administrador)" : "✏️ Permissão de Edição (Administração)";
           escalaBadge.style.background = "#D1FAE5";
           escalaBadge.style.color = "#065F46";
           escalaBadge.style.borderColor = "#A7F3D0";
+        } else if (escalaLvl === 'read') {
+          escalaBadge.innerText = ident.key === 'leitor'
+            ? "🔒 Somente Leitura (Visitante / Consulta)"
+            : "🔒 Somente Leitura (Gestão da Escala Restrita à Administração)";
+          escalaBadge.style.background = ident.key === 'leitor' ? "#F1F5F9" : "#FEF3C7";
+          escalaBadge.style.color = ident.key === 'leitor' ? "#475569" : "#92400E";
+          escalaBadge.style.borderColor = ident.key === 'leitor' ? "#E2E8F0" : "#FDE68A";
+        } else {
+          escalaBadge.innerText = "🔒 Acesso Restrito à Escala";
+          escalaBadge.style.background = "#FEE2E2";
+          escalaBadge.style.color = "#991B1B";
+          escalaBadge.style.borderColor = "#FECACA";
         }
-      } else if (isOperador) {
-        avatar.innerText = "OP";
-        avatar.style.background = "#059669";
+      }
 
-        // Operador não tem acesso à gestão de permissões ou configurações restritas
-        document.querySelectorAll(".action-admin-only").forEach(el => el.style.display = "none");
-        const permTab = document.getElementById("nav-tab-permissoes");
-        if (permTab) permTab.style.display = "none";
+      const roBanner = document.getElementById("global-readonly-banner");
+      const roText = document.getElementById("global-readonly-text");
+      const accessLvl = getPaneAccessLevel(targetPaneId);
 
-        // Operador tem permissão de inclusão e edição em ocorrências e listas operacionais
-        document.querySelectorAll(".sp-btn-new:not(.action-admin-only), .btn-grid-edit:not(.action-admin-only)").forEach(el => el.style.display = "");
+      // Botões de admin permanecem ocultos para não-proprietários
+      document.querySelectorAll(".action-admin-only").forEach(el => {
+        el.style.display = isOwner ? "" : "none";
+      });
+      const permTab = document.getElementById("nav-tab-permissoes");
+      if (permTab) permTab.style.display = isOwner ? "" : "none";
 
-        if (escalaBadge) {
-          escalaBadge.innerText = "🔒 Somente Leitura (Gestão da Escala Restrita à Administração)";
-          escalaBadge.style.background = "#FEF3C7";
-          escalaBadge.style.color = "#92400E";
-          escalaBadge.style.borderColor = "#FDE68A";
+      // Aplicar visibilidade por nível do escopo do usuário ativo
+      const paneEl = document.getElementById('pane-' + targetPaneId) || document.querySelector('.pane-container.active');
+      if (targetPaneId !== 'home' && targetPaneId !== 'access-denied') {
+        if (accessLvl === 'none') {
+          if (roBanner) roBanner.style.display = "none";
+          renderAccessDeniedView(targetPaneId, currentActivePaneTitle);
+          return;
+        }
+        if (accessLvl === 'read') {
+          if (paneEl) {
+            paneEl.querySelectorAll('.sp-btn-new, .btn-grid-edit, #btn-escala-save-inline, .btn-doc-delete').forEach(el => {
+              el.style.display = 'none';
+            });
+          }
+          // Garantir ocultação global no modo leitor geral (compatibilidade com testes RBAC)
+          if (ident.baseLevel === 'read' || ident.baseLevel === 'none') {
+            document.querySelectorAll(".sp-btn-new, .btn-grid-edit").forEach(el => el.style.display = "none");
+          }
+          if (roBanner) {
+            roBanner.style.display = "flex";
+            const scMeta = getScopeMeta(getPrimaryScopeForPane(targetPaneId));
+            if (roText) {
+              roText.innerHTML = `<b>👁️ Modo Somente Leitura (${scMeta.label}):</b> <b>${ident.name}</b> pode consultar e exportar, mas criação, edição e exclusão estão bloqueadas.`;
+            }
+          }
+        } else {
+          if (roBanner) roBanner.style.display = "none";
+          if (paneEl) {
+            paneEl.querySelectorAll('.sp-btn-new:not(.action-admin-only), .btn-grid-edit:not(.action-admin-only), #btn-escala-save-inline, .btn-doc-delete').forEach(el => {
+              el.style.display = '';
+            });
+          }
         }
       } else {
-        // Visitante / Consulta (NOC, SAC, Leitura Geral)
-        avatar.innerText = "LE";
-        avatar.style.background = "#64748B";
-
-        document.querySelectorAll(".action-admin-only").forEach(el => el.style.display = "none");
-        const permTab = document.getElementById("nav-tab-permissoes");
-        if (permTab) permTab.style.display = "none";
-
-        // Modo estritamente somente leitura: sem botões de criação ou modo grade
-        document.querySelectorAll(".sp-btn-new, .btn-grid-edit").forEach(el => el.style.display = "none");
-
-        if (escalaBadge) {
-          escalaBadge.innerText = "🔒 Somente Leitura (Visitante / Consulta)";
-          escalaBadge.style.background = "#F1F5F9";
-          escalaBadge.style.color = "#475569";
-          escalaBadge.style.borderColor = "#E2E8F0";
+        if (roBanner) roBanner.style.display = "none";
+        if (ident.baseLevel === 'read' || ident.baseLevel === 'none') {
+          document.querySelectorAll(".sp-btn-new, .btn-grid-edit").forEach(el => el.style.display = "none");
+        } else {
+          document.querySelectorAll(".sp-btn-new:not(.action-admin-only), .btn-grid-edit:not(.action-admin-only)").forEach(el => el.style.display = "");
         }
+      }
+    }
 
-        const activePane = document.querySelector(".pane-container.active");
-        if (activePane && activePane.id === "pane-permissoes") {
-          showPane("home");
+    function renderAccessDeniedView(paneId, title) {
+      const ident = resolveActiveIdentity();
+      const scId = getPrimaryScopeForPane(paneId);
+      const scMeta = getScopeMeta(scId);
+
+      document.querySelectorAll('.pane-container').forEach(p => p.classList.remove('active'));
+      const deniedPane = document.getElementById('pane-access-denied');
+      if (deniedPane) deniedPane.classList.add('active');
+
+      const areaEl = document.getElementById('access-denied-area-name');
+      const infoEl = document.getElementById('access-denied-user-info');
+      const hiddenScope = document.getElementById('inline-req-scope-id');
+      if (areaEl) areaEl.innerText = `${title || paneId} • Escopo: ${scMeta.label}`;
+      if (infoEl) {
+        infoEl.innerHTML = `Usuário ativo: <b>${ident.name}</b> (${ident.email})<br>Permissão atual nesta área: <span class="badge" style="background:#FEE2E2; color:#991B1B;">🚫 Sem Acesso</span>`;
+      }
+      if (hiddenScope) hiddenScope.value = scId;
+    }
+
+    function onRoleChange() {
+      const ident = resolveActiveIdentity();
+      const avatar = document.getElementById("top-user-avatar");
+      const isOwner = isCurrentUserOwner();
+
+      if (avatar) {
+        avatar.innerText = ident.initials;
+        avatar.title = `${ident.name} (${ident.email}) — ${LEVEL_LABEL[ident.baseLevel] || ident.baseLevel}`;
+        avatar.style.background = isOwner ? "#004578" : (ident.baseLevel === 'write' ? "#059669" : (ident.baseLevel === 'read' ? "#64748B" : "#991B1B"));
+      }
+
+      const btnReqTop = document.getElementById("btn-topbar-request-access");
+      if (btnReqTop) btnReqTop.style.display = isOwner ? "none" : "inline-flex";
+
+      applyNavigationLockIndicators();
+      renderOwnerAccessAlerts();
+
+      // Revalidar o painel ativo atual com as permissões do usuário selecionado
+      if (currentActivePaneId && currentActivePaneId !== 'home' && getPaneAccessLevel(currentActivePaneId) === 'none') {
+        applyActivePanePermissions(currentActivePaneId);
+      } else {
+        const activePane = document.querySelector('.pane-container.active');
+        if (activePane && activePane.id === 'pane-access-denied' && currentActivePaneId && getPaneAccessLevel(currentActivePaneId) !== 'none') {
+          showPane(currentActivePaneId, currentActivePaneTitle);
+        } else {
+          applyActivePanePermissions(currentActivePaneId || 'home');
         }
       }
     }
@@ -4924,6 +5791,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     async function deleteSingleDriveItem(itemId, event) {
       if (event) event.stopPropagation();
+      if (!requireWriteAccess(currentActivePaneId, 'Excluir Relatório')) return;
       const currentLevel = driveBreadcrumbs[driveBreadcrumbs.length - 1];
       if (!currentLevel || !currentLevel.items) return;
       const target = currentLevel.items.find(it => String(it.id) === String(itemId));
@@ -4952,6 +5820,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.deleteSingleDriveItem = deleteSingleDriveItem;
 
     async function deleteSelectedDriveItems() {
+      if (!requireWriteAccess(currentActivePaneId, 'Excluir Itens do Drive')) return;
       const cbs = Array.from(document.querySelectorAll('.check-item-drive:checked'));
       if (cbs.length === 0) {
         showToast('Nenhum relatório selecionado para exclusão.', 'warning');
@@ -6508,7 +7377,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const cbs = document.querySelectorAll('.check-item-generic:checked');
       const btnDel = document.getElementById('btn-delete-generic');
       const countEl = document.getElementById('delete-count-generic');
-      const canDelete = (currentRole && (currentRole.startsWith('admin') || currentRole === 'operador'));
+      const canDelete = canUserDelete(currentActivePaneId);
       if (countEl) countEl.innerText = cbs.length;
       if (btnDel) {
         if (cbs.length > 0 && canDelete) {
@@ -6520,11 +7389,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     async function deleteSelectedGenericItems() {
-      const canDelete = (currentRole && (currentRole.startsWith('admin') || currentRole === 'operador'));
-      if (!canDelete) {
-        showToast("Permissão negada: apenas Operadores e Administradores podem excluir registros.", "error");
-        return;
-      }
+      if (!requireWriteAccess(currentActivePaneId, 'Excluir Itens da Lista')) return;
       const checked = Array.from(document.querySelectorAll('.check-item-generic:checked'));
       if (checked.length === 0) {
         showToast("Nenhum item selecionado para exclusão.", "warning");
@@ -6614,6 +7479,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.closePdfModal = closePdfModal;
 
     function toggleGenericListGridEdit() {
+      if (!requireWriteAccess(currentActivePaneId, 'Editar Lista em Grade')) return;
       if (!currentRealListName) {
         showToast("Selecione uma lista primeiro.", "warning");
         return;
@@ -6660,6 +7526,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function openNewListItemModal() {
+      if (!requireWriteAccess(currentActivePaneId, 'Adicionar Item')) return;
       if (!currentRealListName) {
         showToast("Selecione uma lista primeiro para adicionar um item.", "warning");
         return;
@@ -6698,6 +7565,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function saveNewListItem(event) {
       event.preventDefault();
+      if (!requireWriteAccess(currentActivePaneId, 'Salvar Item da Lista')) return;
       if (!currentRealListName) return;
       const listData = SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[currentRealListName];
       if (!listData) return;
@@ -6835,9 +7703,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     // ==========================================
     function showPane(paneId, title, desc) {
       if (paneId === 'rdp') paneId = 'remoto';
+      currentActivePaneId = paneId;
+      currentActivePaneTitle = title || paneId;
+
       document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.sp-menu-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.pane-container').forEach(pane => pane.classList.remove('active'));
+
+      // Verificação real de permissão por Escopo antes de exibir o conteúdo da aba
+      if (paneId !== 'home' && paneId !== 'access-denied' && getPaneAccessLevel(paneId) === 'none') {
+        document.querySelectorAll('.sp-menu-item').forEach(item => item.classList.remove('open'));
+        if (window.__lastClickedMenuItem) {
+          const parentBtn = window.__lastClickedMenuItem.querySelector('.sp-menu-btn');
+          if (parentBtn) parentBtn.classList.add('active');
+          window.__lastClickedMenuItem = null;
+        }
+        applyActivePanePermissions(paneId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
 
       const res = SP_RESOURCE_MAP[paneId];
       let targetPane = null;
@@ -6881,7 +7765,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
 
       // Atualizar renderizações de abas estáticas
-      if (paneId === 'permissoes') renderPermsTable();
+      if (paneId === 'permissoes') {
+        renderOwnerAccessAlerts();
+        renderPermsTable();
+      }
       else if (paneId === 'hospedeiros') renderHospedeirosTable();
       else if (paneId === 'ocorrencias') renderOcorrenciasTable();
       else if (paneId === 'streaming') renderTable();
@@ -6915,6 +7802,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
       }
 
+      applyActivePanePermissions(paneId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -7238,6 +8126,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let isStreamGridEditMode = false;
 
     function openNewStreamModal() {
+      if (!requireWriteAccess('streaming', 'Novo Evento Streaming')) return;
       const modal = document.getElementById("modal-new-stream-event");
       if (modal) modal.style.display = "flex";
     }
@@ -7297,6 +8186,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function toggleStreamGridEdit() {
+      if (!requireWriteAccess('streaming', 'Modo Grade Streaming')) return;
       isStreamGridEditMode = !isStreamGridEditMode;
       const btn = document.getElementById("btn-grid-stream");
       const icon = document.getElementById("btn-grid-stream-icon");
@@ -7813,6 +8703,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.closeCustomDeleteModal = closeCustomDeleteModal;
 
     async function deleteSelectedStreamingEvents() {
+      if (!requireWriteAccess('streaming', 'Excluir Confrontos')) return;
       const checkedRows = Array.from(document.querySelectorAll(".chk-stream-row:checked"));
       if (checkedRows.length === 0) return;
       const count = checkedRows.length;
@@ -7858,6 +8749,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let isHospGridEditMode = false;
 
     function openNewHospedeiroModal() {
+      if (!requireWriteAccess('hospedeiros', 'Novo Hospedeiro')) return;
       const modal = document.getElementById("modal-new-hospedeiro");
       if (modal) modal.style.display = "flex";
     }
@@ -8089,6 +8981,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let isOcoGridEditMode = false;
 
     function openNewOcoModal() {
+      if (!requireWriteAccess('ocorrencias', 'Nova Ocorrência')) return;
       const dl = document.getElementById("hosts-datalist");
       if (dl && dl.children.length === 0 && Array.isArray(allHosts)) {
         allHosts.forEach(h => {
@@ -8161,6 +9054,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function toggleOcoGridEdit() {
+      if (!requireWriteAccess('ocorrencias', 'Modo Grade Ocorrências')) return;
       isOcoGridEditMode = !isOcoGridEditMode;
       const btn = document.getElementById("btn-grid-oco");
       const icon = document.getElementById("btn-grid-oco-icon");
@@ -8421,6 +9315,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let isAnteGridEditMode = false;
 
     function toggleAnteGridEdit() {
+      if (!requireWriteAccess('antenistas', 'Modo Grade Antenistas')) return;
       isAnteGridEditMode = !isAnteGridEditMode;
       const btn = document.getElementById("btn-grid-ante");
       const icon = document.getElementById("btn-grid-ante-icon");
@@ -8528,6 +9423,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let isHostGridEditMode = false;
 
     function toggleHostGridEdit() {
+      if (!requireWriteAccess('hosts', 'Modo Grade Hosts')) return;
       isHostGridEditMode = !isHostGridEditMode;
       const btn = document.getElementById("btn-grid-hosts");
       const icon = document.getElementById("btn-grid-hosts-icon");
@@ -8693,8 +9589,144 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     let isPermsGridEditMode = false;
+    let modalEditingScopeMap = buildPresetScopeMap('operacional');
+
+    function renderPermScopeMatrix() {
+      const container = document.getElementById("perm-scope-matrix-body");
+      if (!container) return;
+      container.innerHTML = RBAC_SCOPES.map(sc => {
+        const currentLvl = modalEditingScopeMap[sc.id] || 'none';
+        return `
+          <div class="rbac-scope-row" data-scope-row="${sc.id}">
+            <div class="rbac-scope-info">
+              <div class="rbac-scope-title">${sc.label}</div>
+              <div class="rbac-scope-desc">${sc.desc}</div>
+            </div>
+            <div class="rbac-level-pills">
+              <button type="button" class="rbac-level-pill ${currentLvl === 'none' ? 'active-none' : ''}" onclick="setModalScopeLevel('${sc.id}', 'none')">🚫 Sem Acesso</button>
+              <button type="button" class="rbac-level-pill ${currentLvl === 'read' ? 'active-read' : ''}" onclick="setModalScopeLevel('${sc.id}', 'read')">👁️ Leitura</button>
+              <button type="button" class="rbac-level-pill ${currentLvl === 'write' ? 'active-write' : ''}" onclick="setModalScopeLevel('${sc.id}', 'write')">✏️ Escrita</button>
+              <button type="button" class="rbac-level-pill ${currentLvl === 'owner' ? 'active-owner' : ''}" onclick="setModalScopeLevel('${sc.id}', 'owner')">👑 Proprietário</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncRoleSelectsFromScopeMap() {
+      const vals = Object.values(modalEditingScopeMap);
+      const hasOwner = modalEditingScopeMap.permissoes === 'owner' || vals.every(v => v === 'owner');
+      const hasWrite = vals.some(v => v === 'write' || v === 'owner');
+      const spSel = document.getElementById("new-perm-sp");
+      const gSel = document.getElementById("new-perm-google");
+      const escInput = document.getElementById("new-perm-escopo");
+      if (hasOwner) {
+        if (spSel) spSel.value = "Proprietário";
+        if (gSel) gSel.value = "Administrador";
+      } else if (hasWrite) {
+        if (spSel) spSel.value = "Membro";
+        if (gSel) gSel.value = "Operador";
+      } else {
+        if (spSel) spSel.value = "Visitante";
+        if (gSel) gSel.value = "Leitor";
+      }
+      if (escInput) {
+        escInput.value = summarizeScopeMap(modalEditingScopeMap);
+      }
+    }
+
+    function setModalScopeLevel(scopeId, level) {
+      modalEditingScopeMap[scopeId] = normalizeLevel(level);
+      renderPermScopeMatrix();
+      syncRoleSelectsFromScopeMap();
+    }
+
+    function applyPermPreset(preset) {
+      modalEditingScopeMap = buildPresetScopeMap(preset);
+      renderPermScopeMatrix();
+      syncRoleSelectsFromScopeMap();
+    }
+
+    function syncPermModalFromGoogleSelect() {
+      const gVal = document.getElementById("new-perm-google")?.value || "Operador";
+      if (gVal === "Administrador") applyPermPreset("owner");
+      else if (gVal === "Operador") applyPermPreset("operacional");
+      else applyPermPreset("read_all");
+    }
+
+    function syncPermModalFromRoleSelects() {
+      const spVal = document.getElementById("new-perm-sp")?.value || "Membro";
+      if (spVal === "Proprietário") applyPermPreset("owner");
+      else if (spVal === "Membro") applyPermPreset("operacional");
+      else applyPermPreset("read_all");
+    }
 
     function openNewPermModal() {
+      if (!requireOwnerAccess('Nova Permissão')) return;
+      const form = document.getElementById("form-new-perm");
+      if (form) form.reset();
+      const editIdEl = document.getElementById("edit-perm-id");
+      const reqIdEl = document.getElementById("edit-perm-req-id");
+      const titleEl = document.getElementById("modal-perm-title");
+      const btnSubmit = document.getElementById("btn-save-perm-submit");
+      if (editIdEl) editIdEl.value = "";
+      if (reqIdEl) reqIdEl.value = "";
+      if (titleEl) titleEl.innerText = "Nova Permissão / Acesso RBAC";
+      if (btnSubmit) btnSubmit.innerHTML = "<span>💾</span> Salvar Permissão";
+
+      modalEditingScopeMap = buildPresetScopeMap('operacional');
+      renderPermScopeMatrix();
+      syncRoleSelectsFromScopeMap();
+
+      const modal = document.getElementById("modal-new-perm");
+      if (modal) modal.style.display = "flex";
+    }
+
+    function openEditPermModal(permId, pendingReqId, overrideScopeMap) {
+      if (!requireOwnerAccess('Editar Permissões')) return;
+      const item = findPermByIdOrEmail(permId);
+      if (!item) {
+        showToast("Registro de permissão não encontrado.", "warning");
+        return;
+      }
+
+      const editIdEl = document.getElementById("edit-perm-id");
+      const reqIdEl = document.getElementById("edit-perm-req-id");
+      const titleEl = document.getElementById("modal-perm-title");
+      const btnSubmit = document.getElementById("btn-save-perm-submit");
+
+      if (editIdEl) editIdEl.value = item.id || item.email || item.name;
+      if (reqIdEl) reqIdEl.value = pendingReqId || "";
+      if (titleEl) titleEl.innerText = `Editar Acessos & Escopo — ${item.name}`;
+      if (btnSubmit) btnSubmit.innerHTML = pendingReqId ? "<span>✅</span> Salvar & Aprovar Acesso" : "<span>💾</span> Atualizar Permissões";
+
+      const nomeEl = document.getElementById("new-perm-nome");
+      const tipoEl = document.getElementById("new-perm-tipo");
+      const emailEl = document.getElementById("new-perm-email");
+      const spEl = document.getElementById("new-perm-sp");
+      const gEl = document.getElementById("new-perm-google");
+      const escEl = document.getElementById("new-perm-escopo");
+
+      if (nomeEl) nomeEl.value = item.name || "";
+      if (tipoEl) tipoEl.value = (String(item.type || "").toLowerCase().includes("grupo") || item.type === "group") ? "group" : "user";
+      if (emailEl) emailEl.value = item.email || "-";
+
+      modalEditingScopeMap = overrideScopeMap ? { ...overrideScopeMap } : ensureScopeMap(item);
+      renderPermScopeMatrix();
+      syncRoleSelectsFromScopeMap();
+
+      if (spEl && !overrideScopeMap) {
+        if (String(item.sp_role).includes("Proprietário")) spEl.value = "Proprietário";
+        else if (String(item.sp_role).includes("Visitante")) spEl.value = "Visitante";
+        else spEl.value = "Membro";
+      }
+      if (gEl && !overrideScopeMap) {
+        gEl.value = item.google_role || "Leitor";
+      }
+      if (escEl) {
+        escEl.value = item.scope || summarizeScopeMap(modalEditingScopeMap);
+      }
+
       const modal = document.getElementById("modal-new-perm");
       if (modal) modal.style.display = "flex";
     }
@@ -8704,48 +9736,118 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (modal) modal.style.display = "none";
     }
 
+    function persistPermRecord(item) {
+      const key = item.id || item.email || item.name;
+      try {
+        let customEdits = JSON.parse(localStorage.getItem('sp_custom_perms_edits') || '{}');
+        customEdits[key] = {
+          name: item.name,
+          type: item.type,
+          email: item.email,
+          sp_role: item.sp_role,
+          google_role: item.google_role,
+          scope: item.scope,
+          cargo: item.cargo,
+          scope_map: item.scope_map
+        };
+        localStorage.setItem('sp_custom_perms_edits', JSON.stringify(customEdits));
+      } catch (e) {
+        console.warn("Erro ao salvar edição de permissão:", e);
+      }
+    }
+
     function saveNewPerm(event) {
       if (event) event.preventDefault();
+      if (!requireOwnerAccess('Salvar Permissão')) return;
+
+      const editId = document.getElementById("edit-perm-id")?.value.trim() || "";
+      const reqId = document.getElementById("edit-perm-req-id")?.value.trim() || "";
       const nome = document.getElementById("new-perm-nome")?.value.trim() || "";
-      const tipo = document.getElementById("new-perm-tipo")?.value || "user";
-      const email = document.getElementById("new-perm-email")?.value.trim() || "";
-      const sp_role = document.getElementById("new-perm-sp")?.value || "Membro";
-      const google_role = document.getElementById("new-perm-google")?.value || "Operador";
-      const escopo = document.getElementById("new-perm-escopo")?.value.trim() || "Suporte Captação";
+      const tipoRaw = document.getElementById("new-perm-tipo")?.value || "user";
+      const tipoLabel = tipoRaw === "group" ? "Grupo de Segurança" : "Usuário";
+      const email = document.getElementById("new-perm-email")?.value.trim() || "-";
+      const spRaw = document.getElementById("new-perm-sp")?.value || "Membro";
+      const googleRole = document.getElementById("new-perm-google")?.value || "Operador";
+      const scopeMapCopy = { ...modalEditingScopeMap };
+      const escopoInput = document.getElementById("new-perm-escopo")?.value.trim() || "";
+      const escopo = escopoInput || summarizeScopeMap(scopeMapCopy);
 
       if (!nome || !email) {
         showToast("⚠️ Preencha o nome e o e-mail corporativo!", "warning");
         return;
       }
 
-      const newPerm = {
-        id: "perm_" + Date.now(),
-        name: nome,
-        type: tipo,
-        email: email,
-        sp_role: sp_role,
-        google_role: google_role,
-        scope: escopo,
-        cargo: escopo
-      };
+      const spRoleLabel = spRaw === "Proprietário"
+        ? "Proprietário (owner)"
+        : (spRaw === "Visitante" ? "Visitante (read)" : "Edição (write)");
 
-      allPermissions.unshift(newPerm);
+      if (editId) {
+        const existing = findPermByIdOrEmail(editId);
+        if (existing) {
+          existing.name = nome;
+          existing.type = tipoLabel;
+          existing.email = email;
+          existing.sp_role = spRoleLabel;
+          existing.google_role = googleRole;
+          existing.scope = escopo;
+          existing.scope_map = scopeMapCopy;
+          persistPermRecord(existing);
+        }
+      } else {
+        const newPerm = {
+          id: email !== "-" ? email.toLowerCase() : ("perm_" + Date.now()),
+          name: nome,
+          type: tipoLabel,
+          email: email,
+          sp_role: spRoleLabel,
+          google_role: googleRole,
+          scope: escopo,
+          cargo: escopo,
+          scope_map: scopeMapCopy
+        };
+        allPermissions.unshift(newPerm);
+        try {
+          let customPerms = JSON.parse(localStorage.getItem('sp_custom_permissions') || '[]');
+          customPerms.unshift(newPerm);
+          localStorage.setItem('sp_custom_permissions', JSON.stringify(customPerms));
+        } catch (e) {
+          console.warn("Erro ao salvar permissão local:", e);
+        }
+      }
 
-      try {
-        let customPerms = JSON.parse(localStorage.getItem('sp_custom_permissions') || '[]');
-        customPerms.unshift(newPerm);
-        localStorage.setItem('sp_custom_permissions', JSON.stringify(customPerms));
-      } catch (e) {
-        console.warn("Erro ao salvar permissão local:", e);
+      if (reqId) {
+        const req = allAccessRequests.find(r => r.id === reqId);
+        if (req) {
+          const reviewer = resolveActiveIdentity();
+          req.status = 'approved';
+          req.reviewedBy = reviewer.name;
+          req.reviewedAt = new Date().toISOString();
+          saveAccessRequestsToStorage();
+        }
       }
 
       closeNewPermModal();
       document.getElementById("form-new-perm")?.reset();
+      populateUserRoleSwitcher();
       renderPermsTable();
-      showToast(`✅ Permissão para '${nome}' cadastrada com sucesso!`, "success");
+      onRoleChange();
+      showToast(editId ? `✅ Acessos de '${nome}' atualizados e aplicados imediatamente!` : `✅ Permissão para '${nome}' cadastrada com sucesso!`, "success");
+    }
+
+    function testUserPermissions(permId) {
+      const item = findPermByIdOrEmail(permId);
+      const sel = document.getElementById("user-role-select");
+      if (!item || !sel) return;
+      const targetVal = "perm:" + (item.id || item.email || item.name);
+      if (Array.from(sel.options).some(o => o.value === targetVal)) {
+        sel.value = targetVal;
+        onRoleChange();
+        showToast(`👤 Simulando visualização e permissões reais de '${item.name}'`, "info");
+      }
     }
 
     function togglePermsGridEdit() {
+      if (!requireOwnerAccess('Modo Grade Permissões')) return;
       isPermsGridEditMode = !isPermsGridEditMode;
       const btn = document.getElementById("btn-grid-perms");
       const icon = document.getElementById("btn-grid-perms-icon");
@@ -8769,27 +9871,236 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function updatePermField(id, field, value) {
-      const item = allPermissions.find(p => (String(p.id) === String(id) || String(p.email) === String(id)));
+      if (!requireOwnerAccess('Editar Campo de Permissão')) return;
+      const item = findPermByIdOrEmail(id);
       if (!item) return;
 
       item[field] = value;
-
-      try {
-        let customEdits = JSON.parse(localStorage.getItem('sp_custom_perms_edits') || '{}');
-        if (!customEdits[id]) customEdits[id] = {};
-        customEdits[id][field] = value;
-        localStorage.setItem('sp_custom_perms_edits', JSON.stringify(customEdits));
-      } catch (e) {
-        console.warn("Erro ao persistir edição permissão:", e);
+      if (field === 'google_role') {
+        if (value === 'Administrador') {
+          item.sp_role = 'Proprietário (owner)';
+          item.scope_map = buildPresetScopeMap('owner');
+        } else if (value === 'Operador') {
+          item.sp_role = 'Edição (write)';
+          item.scope_map = buildPresetScopeMap('operacional');
+        } else {
+          item.sp_role = 'Visitante (read)';
+          item.scope_map = buildPresetScopeMap('read_all');
+        }
+        item.scope = summarizeScopeMap(item.scope_map);
+      } else if (field === 'sp_role') {
+        if (String(value).includes('Proprietário')) {
+          item.google_role = 'Administrador';
+          item.scope_map = buildPresetScopeMap('owner');
+        } else if (String(value).includes('Visitante')) {
+          item.google_role = 'Leitor';
+          item.scope_map = buildPresetScopeMap('read_all');
+        } else {
+          item.google_role = 'Operador';
+          item.scope_map = buildPresetScopeMap('operacional');
+        }
+        item.scope = summarizeScopeMap(item.scope_map);
       }
 
-      showToast(`💾 Alteração salva em ${field}!`, "success");
+      persistPermRecord(item);
+      populateUserRoleSwitcher();
+      onRoleChange();
+      showToast(`💾 Alteração salva em ${field} e aplicada ao usuário!`, "success");
+    }
+
+    function openRequestAccessModal(preScopeId, preLevel) {
+      const ident = resolveActiveIdentity();
+      const summaryEl = document.getElementById("req-modal-user-summary");
+      const scopeSel = document.getElementById("req-modal-scope");
+      const levelSel = document.getElementById("req-modal-level");
+      const reasonEl = document.getElementById("req-modal-reason");
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `Solicitante: <b>${ident.name}</b> (${ident.email}) &bull; Perfil atual: <b>${LEVEL_LABEL[ident.baseLevel] || ident.baseLevel}</b>`;
+      }
+      if (scopeSel) {
+        scopeSel.innerHTML = RBAC_SCOPES.map(sc => `<option value="${sc.id}">${sc.label}</option>`).join('');
+        if (preScopeId && RBAC_SCOPES.some(s => s.id === preScopeId)) {
+          scopeSel.value = preScopeId;
+        }
+      }
+      if (levelSel && preLevel) {
+        levelSel.value = preLevel;
+      }
+      if (reasonEl) reasonEl.value = "";
+
+      const modal = document.getElementById("modal-request-access");
+      if (modal) modal.style.display = "flex";
+    }
+
+    function closeRequestAccessModal() {
+      const modal = document.getElementById("modal-request-access");
+      if (modal) modal.style.display = "none";
+    }
+
+    function requestWriteForCurrentPane() {
+      const scId = getPrimaryScopeForPane(currentActivePaneId);
+      openRequestAccessModal(scId, 'write');
+    }
+
+    function createAndStoreAccessRequest(scopeId, requestedLevel, reason) {
+      const ident = resolveActiveIdentity();
+      const scMeta = getScopeMeta(scopeId);
+      const req = {
+        id: 'req_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        requesterId: ident.permRecord ? (ident.permRecord.id || ident.email) : ident.email,
+        requesterName: ident.name,
+        requesterEmail: ident.email,
+        requesterCurrentRole: LEVEL_LABEL[ident.baseLevel] || ident.baseLevel,
+        scopeId: scopeId,
+        scopeLabel: scMeta.label,
+        requestedLevel: normalizeLevel(requestedLevel),
+        reason: String(reason || '').trim(),
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+        reviewedBy: null,
+        reviewedAt: null
+      };
+      allAccessRequests.unshift(req);
+      saveAccessRequestsToStorage();
+
+      // Espelhar na lista 'Solicitações de Acesso' em memória para auditoria
+      if (SP_MASTER_DATA && SP_MASTER_DATA.lists && SP_MASTER_DATA.lists['Solicitações de Acesso']) {
+        SP_MASTER_DATA.lists['Solicitações de Acesso'].items.unshift({
+          StatusDisp: 'Pendente',
+          RequestedForDisplayNameDisp: ident.name,
+          RequestedByDisplayNameDisp: ident.name,
+          PermissionLevelRequested: `${scMeta.label} (${LEVEL_LABEL[req.requestedLevel]})`,
+          RequestDate: req.createdAt,
+          Conversation: req.reason || `Solicitação de ${LEVEL_LABEL[req.requestedLevel]} em ${scMeta.label}`
+        });
+      }
+
+      renderOwnerAccessAlerts();
+      showToast(`📨 Solicitação enviada aos Proprietários (${scMeta.label} — ${LEVEL_LABEL[req.requestedLevel]})!`, "success");
+    }
+
+    function submitModalAccessRequest(event) {
+      if (event) event.preventDefault();
+      const scopeId = document.getElementById("req-modal-scope")?.value || "operacional";
+      const level = document.getElementById("req-modal-level")?.value || "write";
+      const reason = document.getElementById("req-modal-reason")?.value || "";
+      createAndStoreAccessRequest(scopeId, level, reason);
+      closeRequestAccessModal();
+    }
+
+    function submitInlineAccessRequest(event) {
+      if (event) event.preventDefault();
+      const scopeId = document.getElementById("inline-req-scope-id")?.value || getPrimaryScopeForPane(currentActivePaneId);
+      const level = document.getElementById("inline-req-level")?.value || "write";
+      const reason = document.getElementById("inline-req-reason")?.value || "";
+      createAndStoreAccessRequest(scopeId, level, reason);
+      const rEl = document.getElementById("inline-req-reason");
+      if (rEl) rEl.value = "";
+    }
+
+    function approveAccessRequest(reqId) {
+      if (!requireOwnerAccess('Aprovar Solicitação')) return;
+      const req = allAccessRequests.find(r => r.id === reqId);
+      if (!req) return;
+
+      let targetPerm = findPermByIdOrEmail(req.requesterId) || findPermByIdOrEmail(req.requesterEmail) || findPermByIdOrEmail(req.requesterName);
+      if (!targetPerm) {
+        targetPerm = {
+          id: (req.requesterEmail || req.requesterName).toLowerCase(),
+          name: req.requesterName,
+          type: 'Usuário',
+          email: req.requesterEmail || '-',
+          sp_role: 'Visitante (read)',
+          google_role: 'Leitor',
+          cargo: 'Colaborador',
+          scope: '',
+          scope_map: buildPresetScopeMap('none_all')
+        };
+        allPermissions.unshift(targetPerm);
+      }
+
+      const sm = ensureScopeMap(targetPerm);
+      const lvl = normalizeLevel(req.requestedLevel);
+      if (lvl === 'owner' && req.scopeId === 'permissoes') {
+        RBAC_SCOPES.forEach(sc => { sm[sc.id] = 'owner'; });
+      } else {
+        sm[req.scopeId] = lvl;
+      }
+      targetPerm.scope_map = sm;
+
+      const vals = Object.values(sm);
+      if (sm.permissoes === 'owner' || vals.every(v => v === 'owner')) {
+        targetPerm.sp_role = 'Proprietário (owner)';
+        targetPerm.google_role = 'Administrador';
+      } else if (vals.some(v => v === 'write' || v === 'owner')) {
+        targetPerm.sp_role = 'Edição (write)';
+        targetPerm.google_role = 'Operador';
+      } else if (vals.some(v => v === 'read')) {
+        targetPerm.sp_role = 'Visitante (read)';
+        targetPerm.google_role = 'Leitor';
+      }
+      targetPerm.scope = summarizeScopeMap(sm);
+      persistPermRecord(targetPerm);
+
+      const reviewer = resolveActiveIdentity();
+      req.status = 'approved';
+      req.reviewedBy = reviewer.name;
+      req.reviewedAt = new Date().toISOString();
+      saveAccessRequestsToStorage();
+
+      populateUserRoleSwitcher();
+      renderOwnerAccessAlerts();
+      renderPermsTable();
+      onRoleChange();
+      showToast(`✅ Acesso aprovado para '${req.requesterName}' em ${req.scopeLabel} (${LEVEL_LABEL[lvl]})!`, "success");
+    }
+
+    function rejectAccessRequest(reqId) {
+      if (!requireOwnerAccess('Recusar Solicitação')) return;
+      const req = allAccessRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const reviewer = resolveActiveIdentity();
+      req.status = 'rejected';
+      req.reviewedBy = reviewer.name;
+      req.reviewedAt = new Date().toISOString();
+      saveAccessRequestsToStorage();
+
+      renderOwnerAccessAlerts();
+      showToast(`❌ Solicitação de '${req.requesterName}' recusada.`, "info");
+    }
+
+    function openEditPermForRequest(reqId) {
+      if (!requireOwnerAccess('Ajustar & Aprovar')) return;
+      const req = allAccessRequests.find(r => r.id === reqId);
+      if (!req) return;
+      let targetPerm = findPermByIdOrEmail(req.requesterId) || findPermByIdOrEmail(req.requesterEmail) || findPermByIdOrEmail(req.requesterName);
+      if (!targetPerm) {
+        targetPerm = {
+          id: (req.requesterEmail || req.requesterName).toLowerCase(),
+          name: req.requesterName,
+          type: 'Usuário',
+          email: req.requesterEmail || '-',
+          sp_role: 'Visitante (read)',
+          google_role: 'Leitor',
+          cargo: 'Colaborador',
+          scope: '',
+          scope_map: buildPresetScopeMap('none_all')
+        };
+        allPermissions.unshift(targetPerm);
+      }
+      const sm = ensureScopeMap(targetPerm);
+      sm[req.scopeId] = normalizeLevel(req.requestedLevel);
+      openEditPermModal(targetPerm.id || targetPerm.email || targetPerm.name, req.id, sm);
     }
 
     function renderPermsTable() {
       const tbody = document.getElementById("perms-table-body");
       if (!tbody) return;
       tbody.innerHTML = "";
+
+      const countEl = document.getElementById("perms-total-count");
+      if (countEl) countEl.innerText = allPermissions.length;
 
       const searchInput = document.getElementById("search-perm-box");
       const q = searchInput ? searchInput.value.toLowerCase().trim() : "";
@@ -8807,7 +10118,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                sp_role.includes(q) || google_role.includes(q) || cargo.includes(q) || scope.includes(q);
       });
 
+      const isOwner = isCurrentUserOwner();
+
       filtered.forEach((p, i) => {
+        p.scope_map = ensureScopeMap(p);
+        const permId = p.id || p.email || p.name;
+        const safeIdAttr = String(permId).replace(/'/g, "\\'");
+
         let badgeClass = "badge-role-read";
         if (p.google_role === "Administrador") badgeClass = "badge-role-owner";
         else if (p.google_role === "Operador") badgeClass = "badge-role-write";
@@ -8815,45 +10132,52 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const tr = document.createElement("tr");
 
         if (isPermsGridEditMode) {
-          const permId = p.id || p.email;
           tr.innerHTML = `
             <td class="td-center" style="color: #64748B;">${i+1}</td>
-            <td><div contenteditable="true" class="sp-grid-cell" onblur="updatePermField('${permId}', 'name', this.innerText.trim())">${p.name || ''}</div></td>
+            <td><div contenteditable="true" class="sp-grid-cell" onblur="updatePermField('${safeIdAttr}', 'name', this.innerText.trim())">${p.name || ''}</div></td>
             <td>
-              <select class="sp-grid-select sp-grid-select-sm" onchange="updatePermField('${permId}', 'type', this.value)">
-                <option value="user" ${p.type === 'user' ? 'selected' : ''}>user</option>
-                <option value="group" ${p.type === 'group' ? 'selected' : ''}>group</option>
+              <select class="sp-grid-select sp-grid-select-sm" onchange="updatePermField('${safeIdAttr}', 'type', this.value)">
+                <option value="Usuário" ${String(p.type).includes('Usuário') || p.type === 'user' ? 'selected' : ''}>Usuário</option>
+                <option value="Grupo de Segurança" ${String(p.type).includes('Grupo') || p.type === 'group' ? 'selected' : ''}>Grupo</option>
               </select>
             </td>
-            <td><div contenteditable="true" class="sp-grid-cell" onblur="updatePermField('${permId}', 'email', this.innerText.trim())">${p.email || ''}</div></td>
+            <td><div contenteditable="true" class="sp-grid-cell" onblur="updatePermField('${safeIdAttr}', 'email', this.innerText.trim())">${p.email || ''}</div></td>
             <td>
-              <select class="sp-grid-select" onchange="updatePermField('${permId}', 'sp_role', this.value)">
-                <option value="Proprietário" ${String(p.sp_role).includes('Proprietário') ? 'selected' : ''}>Proprietário</option>
-                <option value="Membro" ${String(p.sp_role).includes('Membro') ? 'selected' : ''}>Membro</option>
-                <option value="Visitante" ${String(p.sp_role).includes('Visitante') ? 'selected' : ''}>Visitante</option>
+              <select class="sp-grid-select" onchange="updatePermField('${safeIdAttr}', 'sp_role', this.value)">
+                <option value="Proprietário (owner)" ${String(p.sp_role).includes('Proprietário') ? 'selected' : ''}>Proprietário</option>
+                <option value="Edição (write)" ${String(p.sp_role).includes('Edição') || String(p.sp_role).includes('Membro') || String(p.sp_role).includes('Colaborador') ? 'selected' : ''}>Edição (write)</option>
+                <option value="Visitante (read)" ${String(p.sp_role).includes('Visitante') ? 'selected' : ''}>Visitante (read)</option>
               </select>
             </td>
             <td>
-              <select class="sp-grid-select" onchange="updatePermField('${permId}', 'google_role', this.value)">
+              <select class="sp-grid-select" onchange="updatePermField('${safeIdAttr}', 'google_role', this.value)">
                 <option value="Administrador" ${p.google_role === 'Administrador' ? 'selected' : ''}>Administrador</option>
                 <option value="Operador" ${p.google_role === 'Operador' ? 'selected' : ''}>Operador</option>
                 <option value="Leitor" ${p.google_role === 'Leitor' ? 'selected' : ''}>Leitor</option>
               </select>
             </td>
-            <td><div contenteditable="true" class="sp-grid-cell" onblur="updatePermField('${permId}', 'scope', this.innerText.trim())">${p.scope || ''}</div></td>
+            <td><div contenteditable="true" class="sp-grid-cell" onblur="updatePermField('${safeIdAttr}', 'scope', this.innerText.trim())">${p.scope || ''}</div></td>
+            <td class="td-center action-admin-only" style="${isOwner ? '' : 'display:none;'}">
+              <button type="button" class="btn-action btn-action-primary" style="padding: 4px 9px; font-size: 11px;" onclick="openEditPermModal('${safeIdAttr}')">✏️ Escopo</button>
+            </td>
           `;
           tbody.appendChild(tr);
           return;
         }
 
+        const scopeBadges = renderScopeBadgesHtml(p.scope_map);
         tr.innerHTML = `
           <td class="td-center" style="color: #64748B;">${i+1}</td>
-          <td><b>${p.name}</b></td>
+          <td><b>${p.name}</b>${p.cargo ? `<div style="font-size:10.5px; color:#64748B;">${p.cargo}</div>` : ''}</td>
           <td><span class="badge badge-default">${p.type}</span></td>
           <td>${p.email}</td>
           <td>${p.sp_role}</td>
           <td><span class="badge ${badgeClass}">${p.google_role}</span></td>
-          <td style="font-size: 11px; color: #64748B;">${p.scope || '-'}</td>
+          <td style="font-size: 11px; color: #64748B; max-width: 340px;">${scopeBadges}</td>
+          <td class="td-center action-admin-only" style="${isOwner ? '' : 'display:none;'} white-space: nowrap;">
+            <button type="button" class="btn-action btn-action-primary" style="padding: 4px 9px; font-size: 11px; margin-right: 4px;" onclick="openEditPermModal('${safeIdAttr}')" title="Editar acessos e escopo deste usuário/grupo">✏️ Editar</button>
+            <button type="button" class="btn-action btn-action-secondary" style="padding: 4px 9px; font-size: 11px;" onclick="testUserPermissions('${safeIdAttr}')" title="Testar o portal com as permissões deste perfil">👤 Testar</button>
+          </td>
         `;
         tbody.appendChild(tr);
       });
@@ -8909,6 +10233,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     // Modais e Inclusões para Antenistas, Hosts e Drive
     function openNewAntenistaModal() {
+      if (!requireWriteAccess('antenistas', 'Novo Antenista')) return;
       const modal = document.getElementById("modal-new-antenista");
       if (modal) modal.style.display = "flex";
     }
@@ -8952,6 +10277,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function openNewHostModal() {
+      if (!requireWriteAccess('hosts', 'Novo Host')) return;
       const modal = document.getElementById("modal-new-host");
       if (modal) modal.style.display = "flex";
     }
@@ -8988,6 +10314,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function openNewDriveFileModal() {
+      if (!requireWriteAccess(currentActivePaneId, 'Novo Arquivo no Drive')) return;
       const modal = document.getElementById("modal-new-drive-file");
       if (modal) modal.style.display = "flex";
     }
@@ -9224,10 +10551,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.updateHostField = updateHostField;
     window.exportHostsCSV = exportHostsCSV;
     window.openNewPermModal = openNewPermModal;
+    window.openEditPermModal = openEditPermModal;
     window.closeNewPermModal = closeNewPermModal;
     window.saveNewPerm = saveNewPerm;
     window.togglePermsGridEdit = togglePermsGridEdit;
     window.updatePermField = updatePermField;
+    window.setModalScopeLevel = setModalScopeLevel;
+    window.applyPermPreset = applyPermPreset;
+    window.syncPermModalFromGoogleSelect = syncPermModalFromGoogleSelect;
+    window.syncPermModalFromRoleSelects = syncPermModalFromRoleSelects;
+    window.testUserPermissions = testUserPermissions;
+    window.openRequestAccessModal = openRequestAccessModal;
+    window.closeRequestAccessModal = closeRequestAccessModal;
+    window.requestWriteForCurrentPane = requestWriteForCurrentPane;
+    window.submitModalAccessRequest = submitModalAccessRequest;
+    window.submitInlineAccessRequest = submitInlineAccessRequest;
+    window.approveAccessRequest = approveAccessRequest;
+    window.rejectAccessRequest = rejectAccessRequest;
+    window.openEditPermForRequest = openEditPermForRequest;
+    window.openOwnerRequestsFocus = openOwnerRequestsFocus;
+    window.getPaneAccessLevel = getPaneAccessLevel;
+    window.isCurrentUserOwner = isCurrentUserOwner;
     window.openAutonomousDocViewer = openAutonomousDocViewer;
     window.openReportDocument = openReportDocument;
     window.downloadAutonomousMockDoc = downloadAutonomousMockDoc;
@@ -9250,6 +10594,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.exportRdpCSV = exportRdpCSV;
 
     // Inicialização
+    populateUserRoleSwitcher();
     initEscalaMonths();
     renderTable();
     renderHospedeirosTable();
@@ -9257,6 +10602,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     renderAntenistasTable();
     renderHostsTable();
     renderPermsTable();
+    onRoleChange();
   
     // =========================================================================
     // NOC ACCESS HUB & SMART LIST PROPERTIES (1:1 SHAREPOINT EXTENSION)
@@ -9858,8 +11204,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       editingListItemIndex = itemIndex;
       const item = listData.items[itemIndex];
 
+      const canWrite = LEVEL_RANK[getPaneAccessLevel(currentActivePaneId)] >= LEVEL_RANK.write;
       const titleEl = document.getElementById("modal-new-list-title");
-      if (titleEl) titleEl.innerHTML = `✏️ Propriedades do Item &mdash; ${currentRealListTitle}`;
+      if (titleEl) titleEl.innerHTML = canWrite
+        ? `✏️ Propriedades do Item &mdash; ${currentRealListTitle}`
+        : `👁️ Visualizar Item (Somente Leitura) &mdash; ${currentRealListTitle}`;
 
       const container = document.getElementById("new-list-fields-container");
       if (!container) return;
@@ -9880,14 +11229,22 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         container.innerHTML += buildSmartFieldHtml(colId, colTitle, val);
       });
 
+      container.querySelectorAll("input, select, textarea").forEach(inp => {
+        inp.disabled = !canWrite;
+      });
+
       const submitBtn = document.querySelector("#modal-new-list-item button[type='submit']");
-      if (submitBtn) submitBtn.innerText = "💾 Salvar Alterações";
+      if (submitBtn) {
+        submitBtn.innerText = "💾 Salvar Alterações";
+        submitBtn.style.display = canWrite ? "" : "none";
+      }
 
       const modal = document.getElementById("modal-new-list-item");
       if (modal) modal.style.display = "flex";
     }
 
     function openQuickCloseOcoModal(ocoId) {
+      if (!requireWriteAccess('ocorrencias', 'Atualizar Ocorrência')) return;
       currentQuickOcoId = ocoId;
       const oco = allOcorrencias.find(o => String(o.id || o.Criado) === String(ocoId));
       if (!oco) return;
@@ -10201,11 +11558,65 @@ def generate_portal():
         with open(perms_path, "r", encoding="utf-8") as f:
             raw_perms = json.load(f)
 
+    def build_default_scope_map(base_level, cargo="", explicit_map=None):
+        if isinstance(explicit_map, dict) and explicit_map:
+            return dict(explicit_map)
+        if base_level == "owner":
+            return {
+                "documentos": "owner",
+                "administracao": "owner",
+                "qualidade": "owner",
+                "contato": "owner",
+                "dev": "owner",
+                "operacional": "owner",
+                "parceiros": "owner",
+                "permissoes": "owner",
+            }
+        if base_level == "write":
+            return {
+                "documentos": "read",
+                "administracao": "read",
+                "qualidade": "write",
+                "contato": "write",
+                "dev": "write",
+                "operacional": "write",
+                "parceiros": "write",
+                "permissoes": "none",
+            }
+        return {
+            "documentos": "read",
+            "administracao": "read",
+            "qualidade": "read",
+            "contato": "read",
+            "dev": "read",
+            "operacional": "read",
+            "parceiros": "read",
+            "permissoes": "none",
+        }
+
     team_members_roles = [
         {"type": "user", "displayName": "Cleber De Souza Goncalves", "email": "cleber.goncalves@ibope.com", "roles": ["owner"], "cargo": "COORD. SUPORTE CAPTAÇÃO", "google_role": "Administrador"},
         {"type": "user", "displayName": "Luiz De Sa Lemos", "email": "luiz.lemos@ibope.com", "roles": ["owner"], "cargo": "DIR. SUPORTE CAPTAÇÃO LATAM", "google_role": "Administrador"},
         {"type": "user", "displayName": "Andre Toshio Uiete Uehara", "email": "andre.uehara@ibope.com", "roles": ["write"], "cargo": "Assistente Administrativo", "google_role": "Operador"},
-        {"type": "user", "displayName": "Maria Simone De Santana Matos", "email": "maria.matos@ibope.com", "roles": ["write"], "cargo": "Analista de dados Jr.", "google_role": "Operador"},
+        {
+            "type": "user",
+            "displayName": "Maria Simone De Santana Matos",
+            "email": "maria.matos@ibope.com",
+            "roles": ["read"],
+            "cargo": "Analista de dados Jr.",
+            "google_role": "Leitor",
+            "scope_text": "Qualidade & Análise de Dados (Leitura) • Documentos (Leitura)",
+            "scope_map": {
+                "documentos": "read",
+                "administracao": "none",
+                "qualidade": "read",
+                "contato": "read",
+                "dev": "none",
+                "operacional": "none",
+                "parceiros": "none",
+                "permissoes": "none",
+            },
+        },
         {"type": "user", "displayName": "ALAN KELVIN CHURA CARRILLO", "email": "alan.carrillo@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE JR (N1)", "google_role": "Operador"},
         {"type": "user", "displayName": "Bruno Lopes Viana", "email": "bruno.viana@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE JR (N1)", "google_role": "Operador"},
         {"type": "user", "displayName": "Cleber Rodrigo Gomes", "email": "cleber.gomes@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE JR (N1)", "google_role": "Operador"},
@@ -10223,19 +11634,27 @@ def generate_portal():
     all_permissions = []
     seen_identifiers = set()
 
-    for m in team_members_roles:
+    for idx, m in enumerate(team_members_roles):
         seen_identifiers.add(m["email"].lower())
+        base_lvl = "owner" if "owner" in m["roles"] else ("write" if "write" in m["roles"] else "read")
+        sp_r = "Proprietário (owner)" if base_lvl == "owner" else ("Edição (write)" if base_lvl == "write" else "Visitante (read)")
+        default_scope_txt = (
+            "Acesso Completo (Todas as Seções & Ações)" if base_lvl == "owner"
+            else ("Operacional (Streaming, Receptores, POPs)" if base_lvl == "write" else "Consulta & Leitura")
+        )
         all_permissions.append({
+            "id": m["email"].lower(),
             "name": m["displayName"],
             "type": "Usuário",
             "email": m["email"],
-            "sp_role": "Proprietário (owner)" if "owner" in m["roles"] else "Edição (write)",
+            "sp_role": sp_r,
             "google_role": m["google_role"],
             "cargo": m["cargo"],
-            "scope": "Acesso Completo (Todas as Seções & Ações)" if m["google_role"] == "Administrador" else "Operacional (Streaming, Receptores, POPs)"
+            "scope": m.get("scope_text") or default_scope_txt,
+            "scope_map": build_default_scope_map(base_lvl, m["cargo"], m.get("scope_map")),
         })
 
-    for p in raw_perms:
+    for idx, p in enumerate(raw_perms):
         p_name = p.get("displayName") or "Desconhecido"
         p_type = "Grupo de Segurança" if p.get("type") == "group" else "Usuário"
         p_email = p.get("email") or "-"
@@ -10256,24 +11675,30 @@ def generate_portal():
         if is_owner:
             sp_r = "Proprietário (owner)"
             g_r = "Administrador"
+            base_lvl = "owner"
             scope_desc = "Acesso Total & Gestão de Permissões"
         elif is_write:
             sp_r = "Colaborador (write)"
             g_r = "Operador"
+            base_lvl = "write"
             scope_desc = "Edição da Grade Streaming & Monitoramento"
         else:
             sp_r = "Visitante (read)"
             g_r = "Leitor"
+            base_lvl = "read"
             scope_desc = "Consulta à Programação & Links Úteis"
 
+        perm_id = p_email.lower() if p_email != "-" else f"group_{p.get('id') or idx}_{p_name.lower().replace(' ', '_')}"
         all_permissions.append({
+            "id": perm_id,
             "name": p_name,
             "type": p_type,
             "email": p_email,
             "sp_role": sp_r,
             "google_role": g_r,
             "cargo": "Grupo Corporativo" if p_type == "Grupo de Segurança" else "Colaborador",
-            "scope": scope_desc
+            "scope": scope_desc,
+            "scope_map": build_default_scope_map(base_lvl),
         })
 
     perms_json_str = json.dumps(all_permissions, ensure_ascii=False)
