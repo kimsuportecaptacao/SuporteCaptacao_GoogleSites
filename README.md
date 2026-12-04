@@ -2,15 +2,15 @@
 
 Repositório oficial dedicado ao Portal Web / Google Sites do **Suporte Captação**, separado do projeto de agentes/executáveis (`Monitor_Esportes`) para edição colaborativa em equipe via GitHub + Antigravity.
 
-- **Portal Online (GitHub Pages):** `https://clebersgoncalves.github.io/SuporteCaptacao_GoogleSites/`
+- **Portal Online (GitHub Pages):** `https://kimsuportecaptacao.github.io/SuporteCaptacao_GoogleSites/`
 - **Pasta Google Drive `@ibope.com` (Planilhas Editáveis):** `Suporte Captação - Planilhas Editáveis (Google Sheets)`
 
 ## Como configurar no seu computador (Cássio / Vinícius)
 
-1. Aceite o convite de **Collaborator** no GitHub (`CleberSGoncalves/SuporteCaptacao_GoogleSites`).
+1. Aceite o convite de **Collaborator** no GitHub (`kimsuportecaptacao/SuporteCaptacao_GoogleSites`).
 2. Clone o repositório usando sua conta GitHub pessoal (via Git Credential Manager ou `gh auth login`):
    ```powershell
-   git clone https://github.com/CleberSGoncalves/SuporteCaptacao_GoogleSites.git
+   git clone https://github.com/kimsuportecaptacao/SuporteCaptacao_GoogleSites.git
    cd SuporteCaptacao_GoogleSites
    ```
 3. Instale dependências Python/testes caso ainda não tenha:
