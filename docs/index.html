@@ -3834,6 +3834,7 @@
         <div class="sp-command-left">
           <button type="button" class="sp-btn-new" onclick="saveSiteConfigForm()" title="Salvar e aplicar imediatamente em todo o portal"><span>💾</span> Salvar & Aplicar</button>
           <button type="button" class="sp-btn-cmd" onclick="triggerRedmineSlaRecalc()" title="Disparar recálculo imediato dos SLAs do Redmine no Google Apps Script"><span>⚡</span> Recalcular SLAs Redmine</button>
+          <button type="button" class="sp-btn-cmd" onclick="triggerIndicadoresPerdasChat()" title="Ler planilha de Indicadores de Perdas de Gravação e disparar resumo no Google Chat"><span>📊</span> Enviar Indicadores (Chat)</button>
           <button type="button" class="sp-btn-cmd" onclick="testGasApiConnection()" title="Testar conexão ao vivo com Google Apps Script"><span>🧪</span> Testar API Nuvem</button>
           <button type="button" class="sp-btn-cmd" onclick="syncRbacFromCloud(true)" title="Forçar sincronização de permissões e config da nuvem"><span>🔄</span> Sincronizar Nuvem</button>
           <button type="button" class="sp-btn-cmd" onclick="exportSiteConfigJson()" title="Exportar arquivo JSON de configurações"><span>📤</span> Exportar JSON</button>
@@ -3950,6 +3951,17 @@
             </div>
           </div>
 
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin-top:10px;">
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-indicadores-sheet-id">ID Planilha Indicadores de Perdas de Gravação (Google Sheets)</label>
+              <input type="text" id="cfg-indicadores-sheet-id" class="sp-form-input" placeholder="1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-indicadores-webhook">Webhook Google Chat (Relatório Indicadores de Perdas — opcional)</label>
+              <input type="url" id="cfg-indicadores-webhook" class="sp-form-input" placeholder="Se vazio, usa o Webhook SLA acima">
+            </div>
+          </div>
+
           <div style="margin-top:14px; border-top:1px solid #E2E8F0; padding-top:12px;">
             <div style="font-size:12.5px; font-weight:700; color:#334155; margin-bottom:8px;">📋 Mapa de Migração Power Automate (<code>svc.captacao@adgbl.com</code>) &rarr; Google Workspace</div>
             <div class="sp-table-scroll" style="max-height:220px;">
@@ -3968,7 +3980,8 @@
                   <tr><td><b>Redmine_SLA_Violacao48h_Andamento</b> / <b>Resolvido</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>StatusPrazo48h</code> + Alerta Google Chat</td><td>Limite 48h + Webhook</td></tr>
                   <tr><td><b>Redmine_SLA_StatusPrazoPendente_Pendente</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>StatusPrazoPendente</code> (5 dias úteis)</td><td>Limite Pendente (dias)</td></tr>
                   <tr><td><b>Alertas Automação - Redmine x SharePoint</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Webhook Google Chat (substitui Teams Adaptive Card)</td><td>Webhook Google Chat</td></tr>
-                  <tr><td><b>Botão - Relatório Indicadores</b> / <b>Streaming</b></td><td><span class="badge badge-default">Externo / Migrado</span></td><td>Planilha SLA Google Sheets + <code>Monitor_Esportes</code></td><td>URL Apps Script / Drive</td></tr>
+                  <tr><td><b>Botão - Relatório Indicadores</b></td><td><span class="badge badge-exibido">Ativo (Compartilhado)</span></td><td>Apps Script <code>enviarRelatorioIndicadoresPerdasGoogleChat()</code> + Botão no Portal</td><td>ID Planilha + Webhook Chat</td></tr>
+                  <tr><td><b>StreamingScheduler_HTTP_to_SP</b></td><td><span class="badge badge-default">Migrado</span></td><td><code>Monitor_Esportes</code> + API Streaming Google</td><td>URL Apps Script / Drive</td></tr>
                 </tbody>
               </table>
             </div>
@@ -5024,7 +5037,9 @@
       slaWorkStartHour: 8,
       slaWorkEndHour: 18,
       slaHolidays2026: "2026-01-01, 2026-02-16, 2026-02-17, 2026-04-03, 2026-04-21, 2026-05-01, 2026-06-04, 2026-09-07, 2026-10-12, 2026-11-02, 2026-11-15, 2026-11-20, 2026-12-25",
-      slaChatWebhookUrl: ""
+      slaChatWebhookUrl: "",
+      indicadoresSheetId: "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U",
+      indicadoresChatWebhookUrl: ""
     };
     let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
     try {
@@ -11351,6 +11366,10 @@ administrative session:i:1
       if (elHol) elHol.value = SITE_CONFIG.slaHolidays2026 ?? DEFAULT_SITE_CONFIG.slaHolidays2026;
       if (elHook) elHook.value = SITE_CONFIG.slaChatWebhookUrl ?? '';
       if (elSlaEn) elSlaEn.checked = SITE_CONFIG.slaEngineEnabled !== false;
+      const elIndSheet = document.getElementById('cfg-indicadores-sheet-id');
+      const elIndHook = document.getElementById('cfg-indicadores-webhook');
+      if (elIndSheet) elIndSheet.value = SITE_CONFIG.indicadoresSheetId ?? DEFAULT_SITE_CONFIG.indicadoresSheetId;
+      if (elIndHook) elIndHook.value = SITE_CONFIG.indicadoresChatWebhookUrl ?? '';
 
       const auditEl = document.getElementById('cfg-audit-cards');
       if (auditEl) {
@@ -11434,7 +11453,9 @@ administrative session:i:1
         slaWorkStartHour: parseInt(document.getElementById('cfg-work-start')?.value || '8', 10),
         slaWorkEndHour: parseInt(document.getElementById('cfg-work-end')?.value || '18', 10),
         slaHolidays2026: (document.getElementById('cfg-sla-holidays')?.value || DEFAULT_SITE_CONFIG.slaHolidays2026).trim(),
-        slaChatWebhookUrl: (document.getElementById('cfg-sla-webhook')?.value || '').trim()
+        slaChatWebhookUrl: (document.getElementById('cfg-sla-webhook')?.value || '').trim(),
+        indicadoresSheetId: (document.getElementById('cfg-indicadores-sheet-id')?.value || DEFAULT_SITE_CONFIG.indicadoresSheetId).trim(),
+        indicadoresChatWebhookUrl: (document.getElementById('cfg-indicadores-webhook')?.value || '').trim()
       };
       try {
         localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
@@ -11553,10 +11574,40 @@ administrative session:i:1
       }
     }
 
+    async function triggerIndicadoresPerdasChat() {
+      if (!requireOwnerAccess('Enviar Indicadores de Perdas')) return;
+      saveSiteConfigForm();
+      if (window.location.protocol === 'file:') {
+        showToast("ℹ️ Em arquivo local (file://), o disparo para o Google Chat roda via HTTPS no Apps Script.", "info");
+        return;
+      }
+      try {
+        showToast("📊 Lendo Indicadores de Perdas e enviando para o Google Chat...", "info");
+        const params = new URLSearchParams({
+          action: 'send_indicadores_perdas',
+          sheet_id: SITE_CONFIG.indicadoresSheetId || '',
+          webhook_url: SITE_CONFIG.indicadoresChatWebhookUrl || SITE_CONFIG.slaChatWebhookUrl || '',
+          t: String(Date.now())
+        });
+        const resp = await fetch(getGasApiUrl() + "?" + params.toString());
+        if (resp && resp.ok) {
+          const data = await resp.json().catch(() => null);
+          if (data && data.status === 'success') {
+            showToast(`✅ Indicadores processados (${data.total || 0} itens, ${data.naoAceitaveis || 0} não aceitáveis)${data.chatSent ? ' — enviado ao Google Chat!' : ' — configure o Webhook Chat para postar.'}`, "success");
+            return;
+          }
+        }
+        showToast("⚠️ Implante o Apps Script atualizado para habilitar o envio de Indicadores.", "warning");
+      } catch (e) {
+        showToast("⚠️ Não foi possível acionar o Apps Script agora.", "warning");
+      }
+    }
+
     window.renderPermsTable = renderPermsTable;
     window.renderSiteConfigPane = renderSiteConfigPane;
     window.saveSiteConfigForm = saveSiteConfigForm;
     window.triggerRedmineSlaRecalc = triggerRedmineSlaRecalc;
+    window.triggerIndicadoresPerdasChat = triggerIndicadoresPerdasChat;
     window.testGasApiConnection = testGasApiConnection;
     window.updateGeneratedUserLink = updateGeneratedUserLink;
     window.copyGeneratedUserLink = copyGeneratedUserLink;

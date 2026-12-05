@@ -282,7 +282,9 @@ function loadPortalFlowConfig(ss) {
     slaWorkStartHour: 8,
     slaWorkEndHour: 18,
     slaHolidays2026: "2026-01-01,2026-02-16,2026-02-17,2026-04-03,2026-04-21,2026-05-01,2026-06-04,2026-09-07,2026-10-12,2026-11-02,2026-11-15,2026-11-20,2026-12-25",
-    slaChatWebhookUrl: ""
+    slaChatWebhookUrl: "",
+    indicadoresSheetId: "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U",
+    indicadoresChatWebhookUrl: ""
   };
   try {
     const sheetCfg = ss.getSheetByName("Config_Portal");
@@ -438,6 +440,63 @@ function configurarGatilhoSlaRedmine15Min() {
     if (t.getHandlerFunction() === "recalcularSLAsRedmine") ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger("recalcularSLAsRedmine").timeBased().everyMinutes(15).create();
+}
+
+function enviarRelatorioIndicadoresPerdasGoogleChat(webhookUrlOverride, sheetIdOverride) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cfg = loadPortalFlowConfig(ss);
+  const targetSheetId = String(sheetIdOverride || cfg.indicadoresSheetId || "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U").trim();
+  const webhookUrl = String(webhookUrlOverride || cfg.indicadoresChatWebhookUrl || cfg.slaChatWebhookUrl || "").trim();
+
+  const indSs = SpreadsheetApp.openById(targetSheetId);
+  const sheet = indSs.getSheets()[0];
+  const lastR = sheet.getLastRow();
+  if (lastR < 3) {
+    return { status: "error", message: "Planilha de Indicadores sem dados a partir da linha 3." };
+  }
+
+  const titulo = String(sheet.getRange(1, 1).getValue() || "Indicadores de Perdas de Gravação").trim();
+  const rows = sheet.getRange(3, 1, lastR - 2, 4).getValues();
+  const items = [];
+  rows.forEach(r => {
+    const praca = String(r[0] || "").trim();
+    const emissora = String(r[1] || "").trim();
+    const horas = String(r[2] || "").trim();
+    const classif = String(r[3] || "").trim();
+    if (praca || emissora) {
+      items.push({ praca, emissora, horas, classif });
+    }
+  });
+
+  const naoAceitaveis = items.filter(it => it.classif.toLowerCase().includes("não") || it.classif.toLowerCase().includes("nao"));
+  const lines = items.map((it, idx) => {
+    const icon = (it.classif.toLowerCase().includes("não") || it.classif.toLowerCase().includes("nao")) ? "🔴" : "🟢";
+    return `${idx + 1}. ${icon} *${it.praca}* (${it.emissora}) — *${it.horas}* [${it.classif}]`;
+  });
+
+  const payload = {
+    text: `📊 *${titulo}*\nTotal: ${items.length} registros (${naoAceitaveis.length} Não Aceitáveis)\n\n${lines.join("\n")}\n\n🔗 https://docs.google.com/spreadsheets/d/${targetSheetId}/edit`
+  };
+
+  let chatSent = false;
+  if (webhookUrl) {
+    const resp = UrlFetchApp.fetch(webhookUrl, {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+    chatSent = resp.getResponseCode() >= 200 && resp.getResponseCode() < 300;
+  }
+
+  return {
+    status: "success",
+    title: titulo,
+    total: items.length,
+    naoAceitaveis: naoAceitaveis.length,
+    chatSent: chatSent,
+    items: items
+  };
 }
 
 function getOrCreatePermissionsSheet(ss) {
@@ -636,6 +695,11 @@ function doPost(e) {
     if (data.action === "recalcular_slas_redmine" || data.resource === "redmine_sla_recalc") {
       const resSla = recalcularSLAsRedmine(data.config || null);
       return ContentService.createTextOutput(JSON.stringify(resSla)).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (data.action === "send_indicadores_perdas") {
+      const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(data.webhook_url, data.sheet_id);
+      return ContentService.createTextOutput(JSON.stringify(resInd)).setMimeType(ContentService.MimeType.JSON);
     }
 
     // 1. Ação Especial: Disparo da Agenda de Streaming para o Google Chat
@@ -1110,6 +1174,12 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action === "recalcular_slas_redmine") {
     const resSla = recalcularSLAsRedmine();
     return ContentService.createTextOutput(JSON.stringify(resSla)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 1.3. Disparo manual do Relatório de Indicadores de Perdas de Gravação (substitui "Botão - Relatório Indicadores")
+  if (e && e.parameter && e.parameter.action === "send_indicadores_perdas") {
+    const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(e.parameter.webhook_url, e.parameter.sheet_id);
+    return ContentService.createTextOutput(JSON.stringify(resInd)).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1.5. Consulta da Lista Redmine (47 Colunas PascalCase - API REST PowerShell / Cássio)

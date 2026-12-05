@@ -238,6 +238,7 @@ def test_dev_config_site_admin_only_and_live_reflection_e2e():
         assert page.locator("#cfg-sla-24h").input_value() == "12"
         assert page.locator("#cfg-sla-48h").input_value() == "36"
         assert page.locator("#cfg-sla-pendente-days").input_value() == "3"
+        assert page.locator("#cfg-indicadores-sheet-id").input_value() == "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U"
 
         # 2. Usuário não-admin (Maria Simone) é bloqueado em Config. do Site
         page.select_option("#user-role-select", "perm:maria.matos@ibope.com")
