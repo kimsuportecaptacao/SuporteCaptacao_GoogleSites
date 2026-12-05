@@ -41,12 +41,12 @@ def test_rbac_scope_editor_maria_simone_and_access_requests_e2e():
         assert not page.locator("#owner-access-requests-bell").is_visible()
         assert not page.locator("#owner-pending-alert-bar").is_visible()
 
-        # 2. Abrir o seletor da coluna "Escopo" direto na linha da Maria Simone e confirmar que lista TODO o conteúdo do site (46 itens)
+        # 2. Abrir o seletor da coluna "Escopo" direto na linha da Maria Simone e confirmar que lista TODO o conteúdo do site (47 itens)
         maria_row.locator(".rbac-scope-cell-btn").click()
         page.wait_for_timeout(250)
         popover = page.locator("#rbac-scope-popover")
         assert popover.is_visible(), "Popover da coluna Escopo deve abrir"
-        assert popover.locator(".rbac-item-row").count() == 46, "Coluna Escopo deve listar todos os 46 conteúdos do site"
+        assert popover.locator(".rbac-item-row").count() == 47, "Coluna Escopo deve listar todos os 47 conteúdos do site"
         assert "Painel de Ocorrências" in popover.inner_text()
         assert "Programação Streaming" in popover.inner_text()
         assert "Análise de Dados" in popover.inner_text()
@@ -198,6 +198,46 @@ def test_rbac_maria_simone_per_list_write_reflection():
         page.wait_for_timeout(400)
         assert page.locator("#user-role-select").is_disabled(), "Usuário não-administrador vinculado não pode trocar seu próprio perfil"
         assert "maria.matos@ibope.com" in page.locator("#user-role-select").input_value().lower()
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()
+
+
+def test_dev_config_site_admin_only_and_live_reflection_e2e():
+    assert PORTAL_HTML.exists(), f"Arquivo não encontrado: {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset", wait_until="domcontentloaded")
+        page.wait_for_timeout(500)
+
+        # 1. Admin acessa DEV -> Config. do Site e altera subtítulo do portal
+        page.evaluate("() => showPane('config_site', 'Config. do Site')")
+        page.wait_for_timeout(250)
+        assert page.locator("#pane-config_site.active").count() == 1
+        assert page.locator("#cfg-audit-cards > div").count() == 6
+
+        page.fill("#cfg-site-title", "| Suporte Captação NOC")
+        page.locator("#pane-config_site .sp-btn-new").click()
+        page.wait_for_timeout(200)
+        assert page.locator("#site-header-subtitle").inner_text().strip() == "| Suporte Captação NOC"
+
+        # Persiste no reload
+        page.reload()
+        page.wait_for_timeout(500)
+        assert page.locator("#site-header-subtitle").inner_text().strip() == "| Suporte Captação NOC"
+
+        # 2. Usuário não-admin (Maria Simone) é bloqueado em Config. do Site
+        page.select_option("#user-role-select", "perm:maria.matos@ibope.com")
+        page.wait_for_timeout(200)
+        assert not page.locator("#nav-link-config-site").is_visible(), "Link Config. do Site deve ficar oculto para não-administradores"
+        page.evaluate("() => showPane('config_site', 'Config. do Site')")
+        page.wait_for_timeout(200)
+        assert page.locator("#pane-access-denied.active").count() == 1, "Não-administrador deve cair em Acesso Restrito em Config. do Site"
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()

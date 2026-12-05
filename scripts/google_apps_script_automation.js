@@ -260,6 +260,18 @@ function getOrCreateRedmineSheet(ss) {
 
 const PERMISSIONS_HEADERS = ["id", "name", "type", "email", "sp_role", "google_role", "scope", "cargo", "scope_map_json", "updated_at"];
 const ACCESS_REQ_HEADERS = ["id", "requesterName", "requesterEmail", "requesterCurrentRole", "scopeId", "scopeLabel", "requestedLevel", "reason", "status", "createdAt", "reviewedBy", "reviewedAt"];
+const SITE_CONFIG_HEADERS = ["key", "config_json", "updated_at", "updated_by"];
+
+function getOrCreateSiteConfigSheet(ss) {
+  let sheet = ss.getSheetByName("Config_Portal");
+  if (!sheet) {
+    sheet = ss.insertSheet("Config_Portal");
+    sheet.getRange(1, 1, 1, SITE_CONFIG_HEADERS.length).setValues([SITE_CONFIG_HEADERS]);
+    sheet.getRange(1, 1, 1, SITE_CONFIG_HEADERS.length).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
 
 function getOrCreatePermissionsSheet(ss) {
   let sheet = ss.getSheetByName("Permissoes_RBAC");
@@ -378,6 +390,20 @@ function doPost(e) {
         }
       });
       return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "access_requests", total: itemsList.length })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.2. Manipulação de Configurações do Portal na Nuvem (DEV -> Config. do Site)
+    if (data.resource === "site_config") {
+      const sheetCfg = getOrCreateSiteConfigSheet(ss);
+      const cfgObj = data.config || data.item || {};
+      const nowIso = new Date().toISOString();
+      const rowArr = ["default", JSON.stringify(cfgObj), nowIso, String(data.updatedBy || "Admin")];
+      if (sheetCfg.getLastRow() > 1) {
+        sheetCfg.getRange(2, 1, 1, SITE_CONFIG_HEADERS.length).setValues([rowArr]);
+      } else {
+        sheetCfg.appendRow(rowArr);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "site_config" })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // 0. Manipulação da Lista Redmine (API REST PascalCase para PowerShell / Cássio)
@@ -885,6 +911,18 @@ function doGet(e) {
       reviewedAt: String(r[11] || "")
     })).filter(r => r.id);
     return ContentService.createTextOutput(JSON.stringify({ status: "success", items: reqItems })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 0.7. Consulta de Configurações do Portal na Nuvem
+  if (e && e.parameter && e.parameter.resource === "site_config") {
+    const sheetCfg = getOrCreateSiteConfigSheet(ss);
+    if (sheetCfg.getLastRow() < 2) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", config: null })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const rawJson = sheetCfg.getRange(2, 2).getValue();
+    let cfg = null;
+    try { cfg = JSON.parse(rawJson || "{}"); } catch (err) {}
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", config: cfg })).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1. Ação Especial: Disparo ou consulta da Agenda do Google Chat via GET

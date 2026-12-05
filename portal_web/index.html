@@ -2218,7 +2218,7 @@
         <div class="waffle-dot"></div><div class="waffle-dot"></div><div class="waffle-dot"></div>
       </div>
       <div class="suite-title">
-        Google Sites <span>| Suporte Captação</span>
+        Google Sites <span id="site-header-subtitle">| Suporte Captação</span>
       </div>
     </div>
 
@@ -2330,6 +2330,7 @@
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('pvs_unificado', '📺 Base Unificada PVs / Cidade', event)">📺 Base Unificada PVs / Cidade <span class="item-count-badge">416</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('emissoras_base', '📻 Base de Emissoras', event)">📻 Base de Emissoras <span class="item-count-badge">131</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="openRelatorioTecnicoModal(event)"><span style="color:#10B981;">🛡️</span> Relatório Técnico & Arquitetura NOC (Segurança) <span class="item-count-badge" style="background:#10B981; color:#fff;">OFICIAL</span></a>
+            <a href="javascript:void(0)" id="nav-link-config-site" class="sp-dropdown-link action-admin-only" onclick="handleMenuClick('config_site', '⚙️ Config. do Site', event)">⚙️ Config. do Site <span class="item-count-badge" style="background:#7C3AED; color:#fff;">ADMIN</span></a>
           </div>
         </div>
 
@@ -3827,6 +3828,101 @@
       </div>
     </div>
 
+    <!-- SUBMENU DEV ADMIN: CONFIGURAÇÕES DO SITE & AUDITORIA -->
+    <div id="pane-config_site" class="pane-container">
+      <div class="sp-command-bar">
+        <div class="sp-command-left">
+          <button type="button" class="sp-btn-new" onclick="saveSiteConfigForm()" title="Salvar e aplicar imediatamente em todo o portal"><span>💾</span> Salvar & Aplicar</button>
+          <button type="button" class="sp-btn-cmd" onclick="testGasApiConnection()" title="Testar conexão ao vivo com Google Apps Script"><span>🧪</span> Testar API Nuvem</button>
+          <button type="button" class="sp-btn-cmd" onclick="syncRbacFromCloud(true)" title="Forçar sincronização de permissões e config da nuvem"><span>🔄</span> Sincronizar Nuvem</button>
+          <button type="button" class="sp-btn-cmd" onclick="exportSiteConfigJson()" title="Exportar arquivo JSON de configurações"><span>📤</span> Exportar JSON</button>
+          <button type="button" class="sp-btn-cmd" onclick="document.getElementById('cfg-import-file').click()" title="Importar arquivo JSON de configurações"><span>📥</span> Importar JSON</button>
+          <input type="file" id="cfg-import-file" accept=".json" style="display:none;" onchange="importSiteConfigJson(this)">
+          <button type="button" class="sp-btn-cmd" style="color:#DC2626; border-color:#FCA5A5;" onclick="resetLocalPortalCache()" title="Limpar cache local do navegador com confirmação"><span>🧹</span> Resetar Cache</button>
+        </div>
+      </div>
+
+      <div class="sp-list-header-row">
+        <div>
+          <div style="font-size: 12px; color: #64748B; margin-bottom: 4px;">DEV &rsaquo; Administração Técnica</div>
+          <h2 class="sp-list-main-title">⚙️ Configurações do Site & Auditoria <span class="badge" style="background:#EDE9FE; color:#5B21B6; font-size:11px; vertical-align:middle;">EXCLUSIVO ADMINISTRADORES</span></h2>
+          <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;">Central de controle das integrações, endpoints Google Workspace / GitHub, regras de segurança RBAC e auditoria do portal. Alterações aqui refletem imediatamente.</p>
+        </div>
+      </div>
+
+      <!-- CARDS DE AUDITORIA -->
+      <div id="cfg-audit-cards" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin: 14px 0 18px 0;"></div>
+
+      <!-- STATUS TESTE API -->
+      <div id="cfg-api-status-box" style="display:none; padding:10px 14px; border-radius:6px; margin-bottom:14px; font-size:12.5px;"></div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:16px;">
+        <!-- BLOCO 1: INTEGRAÇÕES & ENDPOINTS -->
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🔌 Integrações, APIs & Google Workspace</h3>
+          <div class="sp-form-group" style="margin-bottom:10px;">
+            <label class="sp-form-label" for="cfg-gas-url">URL Web App do Google Apps Script (Streaming / Redmine / RBAC)</label>
+            <input type="url" id="cfg-gas-url" class="sp-form-input" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <div class="sp-form-group" style="margin-bottom:10px;">
+            <label class="sp-form-label" for="cfg-raw-url">URL Base Raw GitHub (Relatórios PDF & Índices Ao Vivo)</label>
+            <input type="url" id="cfg-raw-url" class="sp-form-input" placeholder="https://raw.githubusercontent.com/.../docs/">
+          </div>
+          <div class="sp-form-group" style="margin-bottom:10px;">
+            <label class="sp-form-label" for="cfg-escala-id">ID Planilha Oficial da Escala 2026 (Google Sheets)</label>
+            <input type="text" id="cfg-escala-id" class="sp-form-input" placeholder="1VOIcgEBtHdtMvd2nS-RzVjNE1BBCgiZGqlSohCk4eIY">
+          </div>
+          <div class="sp-form-group" style="margin-bottom:0;">
+            <label class="sp-form-label" for="cfg-drive-id">ID Pasta Oficial Planilhas Editáveis (Google Drive @ibope.com)</label>
+            <input type="text" id="cfg-drive-id" class="sp-form-input" placeholder="1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4">
+          </div>
+        </div>
+
+        <!-- BLOCO 2: RBAC, SEGURANÇA & OPERAÇÃO -->
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🛡️ Segurança RBAC, Identidade & Aparência</h3>
+          <div class="sp-form-group" style="margin-bottom:10px;">
+            <label class="sp-form-label" for="cfg-site-title">Subtítulo no Cabeçalho Superior</label>
+            <input type="text" id="cfg-site-title" class="sp-form-input" placeholder="| Suporte Captação">
+          </div>
+          <div class="sp-form-group" style="margin-bottom:10px;">
+            <label class="sp-form-label" for="cfg-owner-emails">E-mails Administradores / Proprietários (separados por vírgula)</label>
+            <textarea id="cfg-owner-emails" class="sp-form-input" rows="2" placeholder="cleber.goncalves@ibope.com, cassio.esteves@ibope.com"></textarea>
+          </div>
+          <div class="sp-form-group" style="margin-bottom:10px;">
+            <label class="sp-form-label" for="cfg-default-month">Mês Padrão da Escala ao Abrir</label>
+            <select id="cfg-default-month" class="sp-form-select">
+              <option value="Novembro">Novembro</option>
+              <option value="Dezembro">Dezembro</option>
+              <option value="Plantao_Fim_Ano">Plantão Fim de Ano</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px; font-size:13px; color:#1E293B;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="cfg-auto-sync-rbac"> Sincronizar Permissões e Config da Nuvem ao abrir o portal
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="cfg-lock-switcher"> Travar seletor de perfil quando usuário comum acessar via <code>?user=</code>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="cfg-show-ro-banner"> Exibir banner informativo "Modo Somente Leitura" nas listas bloqueadas
+            </label>
+          </div>
+        </div>
+
+        <!-- BLOCO 3: GERADOR DE LINK DIRETO POR USUÁRIO -->
+        <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:16px; grid-column: 1 / -1;">
+          <h3 style="margin:0 0 8px 0; font-size:14.5px; color:#0F172A;">🔗 Gerador de Link Personalizado por Usuário (<code>?user=email</code>)</h3>
+          <p style="margin:0 0 10px 0; font-size:12.5px; color:#475569;">Gere links diretos para enviar a um analista/operador. Ao abrir pelo link, o navegador vincula a identidade da pessoa e aplica as permissões reais dela.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="cfg-user-link-select" class="sp-form-select" style="max-width:340px;" onchange="updateGeneratedUserLink()"></select>
+            <input type="text" id="cfg-user-link-output" class="sp-form-input" readonly style="flex:1; min-width:260px; font-family:monospace; font-size:12px;">
+            <button type="button" class="sp-btn-cmd" onclick="copyGeneratedUserLink()">📋 Copiar Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- MODAL DE PROCEDIMENTOS -->
@@ -4709,7 +4805,8 @@
       // Links dos Parceiros
       { id: 'links_parceiros',     groupId: 'parceiros_grp',     label: '🌐 Links de Internet dos Parceiros' },
       // Permissões (exclusivo Administradores)
-      { id: 'permissoes',          groupId: 'admin_grp',         label: '🔐 Aba Permissões & RBAC (Somente Administradores)' }
+      { id: 'permissoes',          groupId: 'admin_grp',         label: '🔐 Aba Permissões & RBAC (Somente Administradores)' },
+      { id: 'config_site',         groupId: 'admin_grp',         label: '⚙️ Configurações do Site (Somente Administradores)' }
     ];
 
     const PANE_ALIASES = {
@@ -4843,11 +4940,68 @@
     }
 
     const PORTAL_GAS_API_URL = "https://script.google.com/macros/s/AKfycbxzWKi1dNiGUiF15Ysl_69Pe2dt2vUpe1UBQ9xadPenmnsH68VOk6W1ZMwhRQkRpkBX/exec";
+    const DEFAULT_LIVE_RAW_BASE_URL = "https://raw.githubusercontent.com/kimsuportecaptacao/SuporteCaptacao_GoogleSites/main/docs/";
+    const DEFAULT_SITE_CONFIG = {
+      gasApiUrl: PORTAL_GAS_API_URL,
+      githubRawBaseUrl: DEFAULT_LIVE_RAW_BASE_URL,
+      escalaSheetId: "1VOIcgEBtHdtMvd2nS-RzVjNE1BBCgiZGqlSohCk4eIY",
+      driveFolderId: "1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4",
+      siteTitle: "| Suporte Captação",
+      ownerEmails: "cleber.goncalves@ibope.com, cassio.esteves@ibope.com, vinicius.dantas@ibope.com, luiz.lemos@ibope.com",
+      defaultEscalaMonth: "Novembro",
+      autoSyncRbacOnLoad: true,
+      lockRoleSwitcherForNonAdmins: true,
+      showReadonlyBanner: true
+    };
+    let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
+    try {
+      const savedCfg = JSON.parse(localStorage.getItem('sp_site_config') || 'null');
+      if (savedCfg && typeof savedCfg === 'object') {
+        SITE_CONFIG = { ...DEFAULT_SITE_CONFIG, ...savedCfg };
+      }
+    } catch (e) {}
+
+    function getGasApiUrl() {
+      return (SITE_CONFIG && SITE_CONFIG.gasApiUrl) ? SITE_CONFIG.gasApiUrl.trim() : PORTAL_GAS_API_URL;
+    }
+
+    function getLiveRawBaseUrl() {
+      let u = (SITE_CONFIG && SITE_CONFIG.githubRawBaseUrl) ? SITE_CONFIG.githubRawBaseUrl.trim() : DEFAULT_LIVE_RAW_BASE_URL;
+      return u.endsWith('/') ? u : (u + '/');
+    }
+
+    function applySiteConfigToPortal() {
+      const sub = document.getElementById('site-header-subtitle');
+      if (sub && SITE_CONFIG.siteTitle) {
+        sub.innerText = SITE_CONFIG.siteTitle;
+      }
+      if (SITE_CONFIG.defaultEscalaMonth && typeof currentMonth !== 'undefined' && !window.__escalaMonthManuallyChanged) {
+        currentMonth = SITE_CONFIG.defaultEscalaMonth;
+        const mSel = document.getElementById('escala-month-select');
+        if (mSel && Array.from(mSel.options).some(o => o.value === currentMonth)) {
+          mSel.value = currentMonth;
+        }
+      }
+      initBoundUserIdentity();
+    }
+
+    function pushSiteConfigToCloud(cfgObj) {
+      if (!cfgObj || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+      try {
+        const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Admin' };
+        fetch(getGasApiUrl(), {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'site_config', config: cfgObj, updatedBy: ident.name })
+        }).catch(() => {});
+      } catch (e) {}
+    }
 
     function pushPermToCloud(item) {
       if (!item || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
       try {
-        fetch(PORTAL_GAS_API_URL, {
+        fetch(getGasApiUrl(), {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4859,7 +5013,7 @@
     function pushAccessRequestToCloud(req) {
       if (!req || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
       try {
-        fetch(PORTAL_GAS_API_URL, {
+        fetch(getGasApiUrl(), {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4868,14 +5022,29 @@
       } catch (e) {}
     }
 
-    async function syncRbacFromCloud() {
-      if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+    async function syncRbacFromCloud(forceManual) {
+      if (!forceManual && SITE_CONFIG.autoSyncRbacOnLoad === false) return;
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+        if (forceManual) showToast("ℹ️ Modo arquivo local (file://): sincronização remota disponível no portal publicado.", "info");
+        return;
+      }
       try {
-        const [permResp, reqResp] = await Promise.all([
-          fetch(PORTAL_GAS_API_URL + "?resource=permissions&t=" + Date.now()).catch(() => null),
-          fetch(PORTAL_GAS_API_URL + "?resource=access_requests&t=" + Date.now()).catch(() => null)
+        const base = getGasApiUrl();
+        const [permResp, reqResp, cfgResp] = await Promise.all([
+          fetch(base + "?resource=permissions&t=" + Date.now()).catch(() => null),
+          fetch(base + "?resource=access_requests&t=" + Date.now()).catch(() => null),
+          fetch(base + "?resource=site_config&t=" + Date.now()).catch(() => null)
         ]);
         let changed = false;
+        if (cfgResp && cfgResp.ok) {
+          const cData = await cfgResp.json().catch(() => null);
+          if (cData && cData.status === 'success' && cData.config && typeof cData.config === 'object') {
+            SITE_CONFIG = { ...DEFAULT_SITE_CONFIG, ...SITE_CONFIG, ...cData.config };
+            localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
+            applySiteConfigToPortal();
+            changed = true;
+          }
+        }
         if (permResp && permResp.ok) {
           const pData = await permResp.json().catch(() => null);
           if (pData && pData.status === 'success' && Array.isArray(pData.items) && pData.items.length > 0) {
@@ -4906,9 +5075,17 @@
           populateUserRoleSwitcher();
           initBoundUserIdentity();
           renderPermsTable();
+          if (currentActivePaneId === 'config_site' && typeof renderSiteConfigPane === 'function') {
+            renderSiteConfigPane();
+          }
           onRoleChange();
+          if (forceManual) showToast("🔄 Dados e permissões sincronizados da nuvem com sucesso!", "success");
+        } else if (forceManual) {
+          showToast("ℹ️ Nenhuma alteração remota pendente encontrada na planilha.", "info");
         }
-      } catch (e) {}
+      } catch (e) {
+        if (forceManual) showToast("⚠️ Não foi possível conectar ao Apps Script agora.", "warning");
+      }
     }
 
     function initBoundUserIdentity() {
@@ -4932,8 +5109,8 @@
             }
           }
           const isOwner = isCurrentUserOwner();
-          sel.disabled = !isOwner;
-          sel.title = isOwner
+          sel.disabled = (SITE_CONFIG.lockRoleSwitcherForNonAdmins !== false) && !isOwner;
+          sel.title = (!sel.disabled)
             ? "Simulador de Perfil de Acesso & Permissões"
             : `🔒 Acesso vinculado a ${rec ? rec.name : boundEmail}`;
         } else if (sel) {
@@ -5056,6 +5233,13 @@
 
     function isCurrentUserOwner() {
       const ident = resolveActiveIdentity();
+      const configuredOwners = String((SITE_CONFIG && SITE_CONFIG.ownerEmails) || '')
+        .split(',')
+        .map(s => s.trim().toLowerCase())
+        .filter(Boolean);
+      if (ident.email && configuredOwners.includes(String(ident.email).toLowerCase().trim())) {
+        return true;
+      }
       if (ident.permRecord) {
         const g = String(ident.permRecord.google_role || '').toLowerCase();
         const sp = String(ident.permRecord.sp_role || '').toLowerCase();
@@ -5067,7 +5251,7 @@
     function getPaneAccessLevel(paneId) {
       const pId = resolveCanonicalPaneId(paneId || currentActivePaneId || 'home');
       if (pId === 'home' || pId === 'access-denied') return 'read';
-      if (pId === 'permissoes') {
+      if (pId === 'permissoes' || pId === 'config_site') {
         return isCurrentUserOwner() ? 'owner' : 'none';
       }
       const ident = resolveActiveIdentity();
@@ -5359,7 +5543,7 @@
             document.querySelectorAll(".sp-btn-new, .btn-grid-edit").forEach(el => el.style.display = "none");
           }
           if (roBanner) {
-            roBanner.style.display = "flex";
+            roBanner.style.display = (SITE_CONFIG.showReadonlyBanner === false) ? "none" : "flex";
             const scMeta = getScopeMeta(getPrimaryScopeForPane(targetPaneId));
             if (roText) {
               roText.innerHTML = `<b>👁️ Modo Somente Leitura (${scMeta.label}):</b> <b>${ident.name}</b> pode consultar e exportar, mas criação, edição e exclusão estão bloqueadas.`;
@@ -5395,7 +5579,7 @@
       const areaEl = document.getElementById('access-denied-area-name');
       const infoEl = document.getElementById('access-denied-user-info');
       const hiddenScope = document.getElementById('inline-req-scope-id');
-      const isPermPage = resolveCanonicalPaneId(paneId) === 'permissoes';
+      const isPermPage = resolveCanonicalPaneId(paneId) === 'permissoes' || resolveCanonicalPaneId(paneId) === 'config_site';
       if (areaEl) {
         areaEl.innerText = isPermPage
           ? '🔐 Página Exclusiva de Administradores (Permissões RBAC)'
@@ -5824,7 +6008,6 @@
       'Relatorio Jogos Youtube': 'youtube',
       'Relatorios_de_Jogos_NBA': 'nba'
     };
-    const LIVE_RAW_BASE_URL = 'https://raw.githubusercontent.com/kimsuportecaptacao/SuporteCaptacao_GoogleSites/main/docs/';
     const _liveReportLastFetchTs = {};
 
     async function fetchSingleLiveReportIndex(driveName, category) {
@@ -5834,7 +6017,7 @@
       }
       const bust = 't=' + Date.now();
       const candidates = [
-        `${LIVE_RAW_BASE_URL}reports/index_${category}.json?${bust}`,
+        `${getLiveRawBaseUrl()}reports/index_${category}.json?${bust}`,
         `reports/index_${category}.json?${bust}`
       ];
 
@@ -7453,7 +7636,7 @@
         if (window.location && /^https?:/i.test(window.location.protocol) && cleanPath.startsWith('reports/')) {
           fetch(safeUrl, { method: 'HEAD', cache: 'no-store' }).then(resp => {
             if (!resp.ok) {
-              const rawPdfUrl = `${LIVE_RAW_BASE_URL}${encodeURI(cleanPath)}?t=${Date.now()}`;
+              const rawPdfUrl = `${getLiveRawBaseUrl()}${encodeURI(cleanPath)}?t=${Date.now()}`;
               return fetch(rawPdfUrl).then(r2 => r2.ok ? r2.blob() : null).then(blob => {
                 if (blob && blob.size > 500) {
                   const pdfBlob = new Blob([blob], { type: 'application/pdf' });
@@ -8131,6 +8314,7 @@ administrative session:i:1
         renderOwnerAccessAlerts();
         renderPermsTable();
       }
+      else if (paneId === 'config_site') renderSiteConfigPane();
       else if (paneId === 'hospedeiros') renderHospedeirosTable();
       else if (paneId === 'ocorrencias') renderOcorrenciasTable();
       else if (paneId === 'streaming') renderTable();
@@ -10970,7 +11154,7 @@ administrative session:i:1
       }
 
       try {
-        const url = "https://script.google.com/macros/s/AKfycbxzWKi1dNiGUiF15Ysl_69Pe2dt2vUpe1UBQ9xadPenmnsH68VOk6W1ZMwhRQkRpkBX/exec?format=json";
+        const url = getGasApiUrl() + "?format=json";
         const resp = await fetch(url);
         if (resp.ok) {
           const freshEvents = await resp.json();
@@ -11054,7 +11238,209 @@ administrative session:i:1
     window.renderTable = renderTable;
     window.renderHospedeirosTable = renderHospedeirosTable;
     window.renderOcorrenciasTable = renderOcorrenciasTable;
+    function renderSiteConfigPane() {
+      if (!isCurrentUserOwner()) return;
+      const elGas = document.getElementById('cfg-gas-url');
+      const elRaw = document.getElementById('cfg-raw-url');
+      const elEsc = document.getElementById('cfg-escala-id');
+      const elDrv = document.getElementById('cfg-drive-id');
+      const elTitle = document.getElementById('cfg-site-title');
+      const elOwners = document.getElementById('cfg-owner-emails');
+      const elMonth = document.getElementById('cfg-default-month');
+      const elAutoSync = document.getElementById('cfg-auto-sync-rbac');
+      const elLockSw = document.getElementById('cfg-lock-switcher');
+      const elRoBan = document.getElementById('cfg-show-ro-banner');
+
+      if (elGas) elGas.value = SITE_CONFIG.gasApiUrl || '';
+      if (elRaw) elRaw.value = SITE_CONFIG.githubRawBaseUrl || '';
+      if (elEsc) elEsc.value = SITE_CONFIG.escalaSheetId || '';
+      if (elDrv) elDrv.value = SITE_CONFIG.driveFolderId || '';
+      if (elTitle) elTitle.value = SITE_CONFIG.siteTitle || '| Suporte Captação';
+      if (elOwners) elOwners.value = SITE_CONFIG.ownerEmails || '';
+      if (elMonth) elMonth.value = SITE_CONFIG.defaultEscalaMonth || 'Novembro';
+      if (elAutoSync) elAutoSync.checked = SITE_CONFIG.autoSyncRbacOnLoad !== false;
+      if (elLockSw) elLockSw.checked = SITE_CONFIG.lockRoleSwitcherForNonAdmins !== false;
+      if (elRoBan) elRoBan.checked = SITE_CONFIG.showReadonlyBanner !== false;
+
+      const auditEl = document.getElementById('cfg-audit-cards');
+      if (auditEl) {
+        const listCount = (SP_MASTER_DATA && SP_MASTER_DATA.lists) ? Object.keys(SP_MASTER_DATA.lists).length : 0;
+        const driveCount = (SP_MASTER_DATA && SP_MASTER_DATA.drives) ? Object.keys(SP_MASTER_DATA.drives).length : 0;
+        const permCount = Array.isArray(allPermissions) ? allPermissions.length : 0;
+        const gLinksCount = (typeof GOOGLE_DRIVE_LINKS === 'object' && GOOGLE_DRIVE_LINKS) ? Object.keys(GOOGLE_DRIVE_LINKS).length : 0;
+        const pendReqs = Array.isArray(allAccessRequests) ? allAccessRequests.filter(r => r.status === 'pending').length : 0;
+        const localEdits = Object.keys(JSON.parse(localStorage.getItem('sp_custom_perms_edits') || '{}')).length;
+        const cards = [
+          { label: 'Listas SharePoint', val: listCount, color: '#0078D4', bg: '#EFF6FF' },
+          { label: 'Drives / Bibliotecas', val: driveCount, color: '#0F766E', bg: '#F0FDFA' },
+          { label: 'Perfis RBAC', val: permCount, color: '#7C3AED', bg: '#F5F3FF' },
+          { label: 'Links Google Sheets', val: gLinksCount, color: '#15803D', bg: '#F0FDF4' },
+          { label: 'Solicitações Pendentes', val: pendReqs, color: pendReqs > 0 ? '#B45309' : '#475569', bg: pendReqs > 0 ? '#FFFBEB' : '#F8FAFC' },
+          { label: 'Edições RBAC Locais', val: localEdits, color: '#1E293B', bg: '#F8FAFC' }
+        ];
+        auditEl.innerHTML = cards.map(c => `
+          <div style="background:${c.bg}; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase;">${c.label}</div>
+            <div style="font-size:20px; font-weight:800; color:${c.color}; margin-top:2px;">${c.val}</div>
+          </div>
+        `).join('');
+      }
+
+      const selUser = document.getElementById('cfg-user-link-select');
+      if (selUser) {
+        const prev = selUser.value;
+        selUser.innerHTML = allPermissions
+          .filter(p => p.email && p.email !== '-')
+          .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR'))
+          .map(p => `<option value="${p.email}">${p.name} (${p.email})</option>`)
+          .join('');
+        if (prev && Array.from(selUser.options).some(o => o.value === prev)) selUser.value = prev;
+        updateGeneratedUserLink();
+      }
+    }
+
+    function updateGeneratedUserLink() {
+      const sel = document.getElementById('cfg-user-link-select');
+      const out = document.getElementById('cfg-user-link-output');
+      if (!sel || !out) return;
+      const base = window.location.href.split('?')[0].split('#')[0];
+      out.value = sel.value ? `${base}?user=${encodeURIComponent(sel.value)}` : base;
+    }
+
+    async function copyGeneratedUserLink() {
+      const out = document.getElementById('cfg-user-link-output');
+      if (!out || !out.value) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(out.value);
+        } else {
+          out.select();
+          document.execCommand('copy');
+        }
+        showToast("📋 Link personalizado copiado!", "success");
+      } catch (e) {
+        out.select();
+        showToast("Link selecionado para cópia (Ctrl+C).", "info");
+      }
+    }
+
+    function saveSiteConfigForm() {
+      if (!requireOwnerAccess('Configurações do Site')) return;
+      SITE_CONFIG = {
+        gasApiUrl: (document.getElementById('cfg-gas-url')?.value || PORTAL_GAS_API_URL).trim(),
+        githubRawBaseUrl: (document.getElementById('cfg-raw-url')?.value || DEFAULT_LIVE_RAW_BASE_URL).trim(),
+        escalaSheetId: (document.getElementById('cfg-escala-id')?.value || DEFAULT_SITE_CONFIG.escalaSheetId).trim(),
+        driveFolderId: (document.getElementById('cfg-drive-id')?.value || DEFAULT_SITE_CONFIG.driveFolderId).trim(),
+        siteTitle: (document.getElementById('cfg-site-title')?.value || '| Suporte Captação').trim(),
+        ownerEmails: (document.getElementById('cfg-owner-emails')?.value || DEFAULT_SITE_CONFIG.ownerEmails).trim(),
+        defaultEscalaMonth: document.getElementById('cfg-default-month')?.value || 'Novembro',
+        autoSyncRbacOnLoad: Boolean(document.getElementById('cfg-auto-sync-rbac')?.checked),
+        lockRoleSwitcherForNonAdmins: Boolean(document.getElementById('cfg-lock-switcher')?.checked),
+        showReadonlyBanner: Boolean(document.getElementById('cfg-show-ro-banner')?.checked)
+      };
+      try {
+        localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
+      } catch (e) {}
+      applySiteConfigToPortal();
+      onRoleChange();
+      renderSiteConfigPane();
+      pushSiteConfigToCloud(SITE_CONFIG);
+      showToast("✅ Configurações salvas e aplicadas imediatamente em todo o portal!", "success");
+    }
+
+    async function testGasApiConnection() {
+      if (!requireOwnerAccess('Testar API')) return;
+      const box = document.getElementById('cfg-api-status-box');
+      if (box) {
+        box.style.display = 'block';
+        box.style.background = '#EFF6FF';
+        box.style.border = '1px solid #BFDBFE';
+        box.style.color = '#1E3A8A';
+        box.innerHTML = '⏳ Testando endpoints do Google Apps Script e GitHub Raw...';
+      }
+      if (window.location.protocol === 'file:') {
+        if (box) {
+          box.style.background = '#FFFBEB';
+          box.style.border = '1px solid #FDE68A';
+          box.style.color = '#92400E';
+          box.innerHTML = 'ℹ️ Aberto via <code>file://</code> local — testes HTTP ao vivo funcionam quando acessado via HTTPS (GitHub Pages / Google Sites).';
+        }
+        return;
+      }
+      const api = getGasApiUrl();
+      const [pRes, sRes] = await Promise.all([
+        fetch(api + '?resource=permissions&t=' + Date.now()).then(r => r.json()).catch(err => ({ error: String(err) })),
+        fetch(api + '?format=json&t=' + Date.now()).then(r => r.json()).catch(err => ({ error: String(err) }))
+      ]);
+      const permOk = pRes && pRes.status === 'success';
+      const streamOk = Array.isArray(sRes);
+      if (box) {
+        box.style.background = (permOk && streamOk) ? '#DCFCE7' : '#FFFBEB';
+        box.style.border = (permOk && streamOk) ? '1px solid #86EFAC' : '1px solid #FDE68A';
+        box.style.color = (permOk && streamOk) ? '#166534' : '#92400E';
+        box.innerHTML = `<b>Resultado da Auditoria HTTP:</b><br>• Streaming (?format=json): ${streamOk ? `✅ OK (${sRes.length} eventos)` : '⚠️ Indisponível ou CORS'}<br>• RBAC Nuvem (?resource=permissions): ${permOk ? `✅ OK (${(pRes.items || []).length} registros)` : '⚠️ Rota permissions ainda não implantada no Apps Script'}`;
+      }
+    }
+
+    function exportSiteConfigJson() {
+      if (!requireOwnerAccess('Exportar Config')) return;
+      const blob = new Blob([JSON.stringify(SITE_CONFIG, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'suporte_captacao_site_config.json';
+      a.click();
+      showToast("📤 Arquivo JSON de configurações exportado!", "success");
+    }
+
+    function importSiteConfigJson(input) {
+      if (!requireOwnerAccess('Importar Config') || !input || !input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || '{}'));
+          SITE_CONFIG = { ...DEFAULT_SITE_CONFIG, ...parsed };
+          localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
+          applySiteConfigToPortal();
+          renderSiteConfigPane();
+          onRoleChange();
+          pushSiteConfigToCloud(SITE_CONFIG);
+          showToast("📥 Configurações importadas e aplicadas com sucesso!", "success");
+        } catch (err) {
+          showToast("❌ Arquivo JSON inválido.", "error");
+        }
+      };
+      reader.readAsText(input.files[0]);
+      input.value = '';
+    }
+
+    async function resetLocalPortalCache() {
+      if (!requireOwnerAccess('Resetar Cache')) return;
+      const ok = await showCustomDeleteModal(
+        "Resetar Cache Local do Navegador",
+        "Deseja limpar as configurações locais, edições temporárias de listas e vínculo de usuário salvos neste navegador?"
+      );
+      if (!ok) return;
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith('sp_')) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+      SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
+      applySiteConfigToPortal();
+      renderSiteConfigPane();
+      onRoleChange();
+      showToast("🧹 Cache local limpo! Padrões originais restaurados.", "success");
+    }
+
     window.renderPermsTable = renderPermsTable;
+    window.renderSiteConfigPane = renderSiteConfigPane;
+    window.saveSiteConfigForm = saveSiteConfigForm;
+    window.testGasApiConnection = testGasApiConnection;
+    window.updateGeneratedUserLink = updateGeneratedUserLink;
+    window.copyGeneratedUserLink = copyGeneratedUserLink;
+    window.exportSiteConfigJson = exportSiteConfigJson;
+    window.importSiteConfigJson = importSiteConfigJson;
+    window.resetLocalPortalCache = resetLocalPortalCache;
     window.showToast = showToast;
     window.openNewOcoModal = openNewOcoModal;
     window.closeNewOcoModal = closeNewOcoModal;
@@ -11154,7 +11540,7 @@ administrative session:i:1
     renderAntenistasTable();
     renderHostsTable();
     renderPermsTable();
-    initBoundUserIdentity();
+    applySiteConfigToPortal();
     onRoleChange();
     syncRbacFromCloud();
   
