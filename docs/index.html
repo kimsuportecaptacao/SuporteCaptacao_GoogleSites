@@ -3833,6 +3833,7 @@
       <div class="sp-command-bar">
         <div class="sp-command-left">
           <button type="button" class="sp-btn-new" onclick="saveSiteConfigForm()" title="Salvar e aplicar imediatamente em todo o portal"><span>💾</span> Salvar & Aplicar</button>
+          <button type="button" class="sp-btn-cmd" onclick="triggerRedmineSlaRecalc()" title="Disparar recálculo imediato dos SLAs do Redmine no Google Apps Script"><span>⚡</span> Recalcular SLAs Redmine</button>
           <button type="button" class="sp-btn-cmd" onclick="testGasApiConnection()" title="Testar conexão ao vivo com Google Apps Script"><span>🧪</span> Testar API Nuvem</button>
           <button type="button" class="sp-btn-cmd" onclick="syncRbacFromCloud(true)" title="Forçar sincronização de permissões e config da nuvem"><span>🔄</span> Sincronizar Nuvem</button>
           <button type="button" class="sp-btn-cmd" onclick="exportSiteConfigJson()" title="Exportar arquivo JSON de configurações"><span>📤</span> Exportar JSON</button>
@@ -3910,7 +3911,71 @@
           </div>
         </div>
 
-        <!-- BLOCO 3: GERADOR DE LINK DIRETO POR USUÁRIO -->
+        <!-- BLOCO 3: PARÂMETROS DOS FLUXOS & AUTOMAÇÕES (SUBSTITUTO POWER AUTOMATE) -->
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px; grid-column: 1 / -1;">
+          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🤖 Parâmetros dos Fluxos & Automações (Motor SLA Redmine + Alertas Google Chat)</h3>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:10px;">
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-sla-24h">Limite Prazo SLA 24h (horas úteis)</label>
+              <input type="number" id="cfg-sla-24h" class="sp-form-input" min="1" max="240" value="24">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-sla-48h">Limite Violação SLA 48h (horas úteis)</label>
+              <input type="number" id="cfg-sla-48h" class="sp-form-input" min="1" max="240" value="48">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-sla-pendente-days">Limite SLA Pendente (dias úteis)</label>
+              <input type="number" id="cfg-sla-pendente-days" class="sp-form-input" min="1" max="60" value="5">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-work-start">Início Expediente (Hora 0-23)</label>
+              <input type="number" id="cfg-work-start" class="sp-form-input" min="0" max="23" value="8">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-work-end">Fim Expediente (Hora 0-23)</label>
+              <input type="number" id="cfg-work-end" class="sp-form-input" min="1" max="24" value="18">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px;">
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-sla-holidays">Feriados Considerados no Cálculo SLA (AAAA-MM-DD, separados por vírgula)</label>
+              <textarea id="cfg-sla-holidays" class="sp-form-input" rows="2"></textarea>
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-sla-webhook">Webhook Google Chat (Alertas SLA Estourado / Sync Redmine)</label>
+              <input type="url" id="cfg-sla-webhook" class="sp-form-input" placeholder="https://chat.googleapis.com/v1/spaces/.../messages?key=...">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:8px; font-size:12.5px; color:#1E293B;">
+                <input type="checkbox" id="cfg-sla-enabled"> Ativar Motor Automático de SLAs Redmine no Google Apps Script
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; border-top:1px solid #E2E8F0; padding-top:12px;">
+            <div style="font-size:12.5px; font-weight:700; color:#334155; margin-bottom:8px;">📋 Mapa de Migração Power Automate (<code>svc.captacao@adgbl.com</code>) &rarr; Google Workspace</div>
+            <div class="sp-table-scroll" style="max-height:220px;">
+              <table class="sp-list-table" style="font-size:12px;">
+                <thead>
+                  <tr>
+                    <th>Fluxo Power Automate</th>
+                    <th>Status Origem</th>
+                    <th>Destino no Portal Google</th>
+                    <th>Parâmetro Editável Aqui</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>Redmine_SLA_HorasUteis</b> / <b>HorasSegundaFase</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>recalcularSLAsRedmine()</code> (no <code>doPost</code> + 15min)</td><td>Expediente + Feriados</td></tr>
+                  <tr><td><b>Redmine_CalculoPrazoSLA24h</b> (+ Agendado)</td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>PrazoSLA24h</code> nativo na aba Redmine</td><td>Limite 24h úteis</td></tr>
+                  <tr><td><b>Redmine_SLA_Violacao48h_Andamento</b> / <b>Resolvido</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>StatusPrazo48h</code> + Alerta Google Chat</td><td>Limite 48h + Webhook</td></tr>
+                  <tr><td><b>Redmine_SLA_StatusPrazoPendente_Pendente</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>StatusPrazoPendente</code> (5 dias úteis)</td><td>Limite Pendente (dias)</td></tr>
+                  <tr><td><b>Alertas Automação - Redmine x SharePoint</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Webhook Google Chat (substitui Teams Adaptive Card)</td><td>Webhook Google Chat</td></tr>
+                  <tr><td><b>Botão - Relatório Indicadores</b> / <b>Streaming</b></td><td><span class="badge badge-default">Externo / Migrado</span></td><td>Planilha SLA Google Sheets + <code>Monitor_Esportes</code></td><td>URL Apps Script / Drive</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 4: GERADOR DE LINK DIRETO POR USUÁRIO -->
         <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:16px; grid-column: 1 / -1;">
           <h3 style="margin:0 0 8px 0; font-size:14.5px; color:#0F172A;">🔗 Gerador de Link Personalizado por Usuário (<code>?user=email</code>)</h3>
           <p style="margin:0 0 10px 0; font-size:12.5px; color:#475569;">Gere links diretos para enviar a um analista/operador. Ao abrir pelo link, o navegador vincula a identidade da pessoa e aplica as permissões reais dela.</p>
@@ -4951,7 +5016,15 @@
       defaultEscalaMonth: "Novembro",
       autoSyncRbacOnLoad: true,
       lockRoleSwitcherForNonAdmins: true,
-      showReadonlyBanner: true
+      showReadonlyBanner: true,
+      slaEngineEnabled: true,
+      sla24hLimit: 24,
+      sla48hLimit: 48,
+      slaPendenteDaysLimit: 5,
+      slaWorkStartHour: 8,
+      slaWorkEndHour: 18,
+      slaHolidays2026: "2026-01-01, 2026-02-16, 2026-02-17, 2026-04-03, 2026-04-21, 2026-05-01, 2026-06-04, 2026-09-07, 2026-10-12, 2026-11-02, 2026-11-15, 2026-11-20, 2026-12-25",
+      slaChatWebhookUrl: ""
     };
     let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
     try {
@@ -11262,6 +11335,23 @@ administrative session:i:1
       if (elLockSw) elLockSw.checked = SITE_CONFIG.lockRoleSwitcherForNonAdmins !== false;
       if (elRoBan) elRoBan.checked = SITE_CONFIG.showReadonlyBanner !== false;
 
+      const elSla24 = document.getElementById('cfg-sla-24h');
+      const elSla48 = document.getElementById('cfg-sla-48h');
+      const elSlaPend = document.getElementById('cfg-sla-pendente-days');
+      const elWStart = document.getElementById('cfg-work-start');
+      const elWEnd = document.getElementById('cfg-work-end');
+      const elHol = document.getElementById('cfg-sla-holidays');
+      const elHook = document.getElementById('cfg-sla-webhook');
+      const elSlaEn = document.getElementById('cfg-sla-enabled');
+      if (elSla24) elSla24.value = SITE_CONFIG.sla24hLimit ?? 24;
+      if (elSla48) elSla48.value = SITE_CONFIG.sla48hLimit ?? 48;
+      if (elSlaPend) elSlaPend.value = SITE_CONFIG.slaPendenteDaysLimit ?? 5;
+      if (elWStart) elWStart.value = SITE_CONFIG.slaWorkStartHour ?? 8;
+      if (elWEnd) elWEnd.value = SITE_CONFIG.slaWorkEndHour ?? 18;
+      if (elHol) elHol.value = SITE_CONFIG.slaHolidays2026 ?? DEFAULT_SITE_CONFIG.slaHolidays2026;
+      if (elHook) elHook.value = SITE_CONFIG.slaChatWebhookUrl ?? '';
+      if (elSlaEn) elSlaEn.checked = SITE_CONFIG.slaEngineEnabled !== false;
+
       const auditEl = document.getElementById('cfg-audit-cards');
       if (auditEl) {
         const listCount = (SP_MASTER_DATA && SP_MASTER_DATA.lists) ? Object.keys(SP_MASTER_DATA.lists).length : 0;
@@ -11336,7 +11426,15 @@ administrative session:i:1
         defaultEscalaMonth: document.getElementById('cfg-default-month')?.value || 'Novembro',
         autoSyncRbacOnLoad: Boolean(document.getElementById('cfg-auto-sync-rbac')?.checked),
         lockRoleSwitcherForNonAdmins: Boolean(document.getElementById('cfg-lock-switcher')?.checked),
-        showReadonlyBanner: Boolean(document.getElementById('cfg-show-ro-banner')?.checked)
+        showReadonlyBanner: Boolean(document.getElementById('cfg-show-ro-banner')?.checked),
+        slaEngineEnabled: Boolean(document.getElementById('cfg-sla-enabled')?.checked),
+        sla24hLimit: parseInt(document.getElementById('cfg-sla-24h')?.value || '24', 10) || 24,
+        sla48hLimit: parseInt(document.getElementById('cfg-sla-48h')?.value || '48', 10) || 48,
+        slaPendenteDaysLimit: parseInt(document.getElementById('cfg-sla-pendente-days')?.value || '5', 10) || 5,
+        slaWorkStartHour: parseInt(document.getElementById('cfg-work-start')?.value || '8', 10),
+        slaWorkEndHour: parseInt(document.getElementById('cfg-work-end')?.value || '18', 10),
+        slaHolidays2026: (document.getElementById('cfg-sla-holidays')?.value || DEFAULT_SITE_CONFIG.slaHolidays2026).trim(),
+        slaChatWebhookUrl: (document.getElementById('cfg-sla-webhook')?.value || '').trim()
       };
       try {
         localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
@@ -11432,9 +11530,33 @@ administrative session:i:1
       showToast("🧹 Cache local limpo! Padrões originais restaurados.", "success");
     }
 
+    async function triggerRedmineSlaRecalc() {
+      if (!requireOwnerAccess('Recalcular SLAs Redmine')) return;
+      saveSiteConfigForm();
+      if (window.location.protocol === 'file:') {
+        showToast("ℹ️ Em arquivo local (file://), parâmetros salvos! O recálculo remoto roda via HTTPS no Apps Script.", "info");
+        return;
+      }
+      try {
+        showToast("⚡ Disparando recálculo dos SLAs do Redmine no Google Apps Script...", "info");
+        const resp = await fetch(getGasApiUrl() + "?action=recalcular_slas_redmine&t=" + Date.now());
+        if (resp && resp.ok) {
+          const data = await resp.json().catch(() => null);
+          if (data && data.status === 'success') {
+            showToast(`✅ SLAs Redmine recalculados (${data.updated || 0} atualizados, ${data.breaches || 0} violações)!`, "success");
+            return;
+          }
+        }
+        showToast("⚠️ Parâmetros salvos! Implante o Apps Script atualizado para executar o recálculo na nuvem.", "warning");
+      } catch (e) {
+        showToast("⚠️ Não foi possível acionar o Apps Script agora.", "warning");
+      }
+    }
+
     window.renderPermsTable = renderPermsTable;
     window.renderSiteConfigPane = renderSiteConfigPane;
     window.saveSiteConfigForm = saveSiteConfigForm;
+    window.triggerRedmineSlaRecalc = triggerRedmineSlaRecalc;
     window.testGasApiConnection = testGasApiConnection;
     window.updateGeneratedUserLink = updateGeneratedUserLink;
     window.copyGeneratedUserLink = copyGeneratedUserLink;

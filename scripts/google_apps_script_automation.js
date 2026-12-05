@@ -273,6 +273,173 @@ function getOrCreateSiteConfigSheet(ss) {
   return sheet;
 }
 
+function loadPortalFlowConfig(ss) {
+  const defaults = {
+    slaEngineEnabled: true,
+    sla24hLimit: 24,
+    sla48hLimit: 48,
+    slaPendenteDaysLimit: 5,
+    slaWorkStartHour: 8,
+    slaWorkEndHour: 18,
+    slaHolidays2026: "2026-01-01,2026-02-16,2026-02-17,2026-04-03,2026-04-21,2026-05-01,2026-06-04,2026-09-07,2026-10-12,2026-11-02,2026-11-15,2026-11-20,2026-12-25",
+    slaChatWebhookUrl: ""
+  };
+  try {
+    const sheetCfg = ss.getSheetByName("Config_Portal");
+    if (sheetCfg && sheetCfg.getLastRow() >= 2) {
+      const parsed = JSON.parse(sheetCfg.getRange(2, 2).getValue() || "{}");
+      return Object.assign(defaults, parsed || {});
+    }
+  } catch (e) {}
+  return defaults;
+}
+
+function parseSlaDate(val) {
+  if (!val) return null;
+  if (val instanceof Date && !isNaN(val.getTime())) return val;
+  const s = String(val).trim();
+  if (!s) return null;
+  const br = s.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if (br) {
+    return new Date(Number(br[3]), Number(br[2]) - 1, Number(br[1]), Number(br[4] || 0), Number(br[5] || 0), Number(br[6] || 0));
+  }
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function calcBusinessHoursBetween(startDt, endDt, startHr, endHr, holidaySet) {
+  if (!startDt || !endDt || endDt <= startDt) return 0;
+  const startH = Number(startHr || 8);
+  const endH = Number(endHr || 18);
+  let cur = new Date(startDt.getTime());
+  let totalMin = 0;
+  let guard = 0;
+  while (cur < endDt && guard < 40000) {
+    guard++;
+    const dow = cur.getDay();
+    const ymd = Utilities.formatDate(cur, "America/Sao_Paulo", "yyyy-MM-dd");
+    const hr = cur.getHours() + cur.getMinutes() / 60;
+    if (dow !== 0 && dow !== 6 && !holidaySet[ymd] && hr >= startH && hr < endH) {
+      totalMin += 15;
+    }
+    cur = new Date(cur.getTime() + 15 * 60 * 1000);
+  }
+  return Math.round((totalMin / 60) * 100) / 100;
+}
+
+function recalcularSLAsRedmine(configOverride) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cfg = Object.assign(loadPortalFlowConfig(ss), configOverride || {});
+  if (cfg.slaEngineEnabled === false) {
+    return { status: "skipped", reason: "slaEngineEnabled=false", updated: 0 };
+  }
+  const sheetRed = getOrCreateRedmineSheet(ss);
+  const lastR = sheetRed.getLastRow();
+  if (lastR < 2) return { status: "success", updated: 0, breaches: 0 };
+
+  const holidaySet = {};
+  String(cfg.slaHolidays2026 || "").split(/[\s,;]+/).forEach(d => { if (d) holidaySet[d.trim()] = true; });
+  const vals = sheetRed.getRange(2, 1, lastR - 1, REDMINE_HEADERS_47.length).getValues();
+  const colIdx = {};
+  REDMINE_HEADERS_47.forEach((h, i) => { colIdx[h] = i; });
+
+  const now = new Date();
+  let updatedCount = 0;
+  let newBreaches = [];
+
+  for (let r = 0; r < vals.length; r++) {
+    const row = vals[r];
+    let dirty = false;
+    const status = String(row[colIdx["RedmineStatus"]] || "").trim();
+    const dtInicio = parseSlaDate(row[colIdx["DataInicio"]]);
+    const dtAloc = parseSlaDate(row[colIdx["LiderHoraAlocacao"]]);
+    const dtEnc = parseSlaDate(row[colIdx["DataEncerramento"]]);
+    const dtAtu = parseSlaDate(row[colIdx["Atualizacao"]]);
+    const dtPend = parseSlaDate(row[colIdx["DataEntradaPendente"]]);
+    const dtInt = parseSlaDate(row[colIdx["UltimaInteracaoTecnico"]]);
+
+    // 1. HorasUteis (substitui Redmine_SLA_HorasUteis)
+    if (dtAloc && dtEnc && !row[colIdx["HorasUteis"]]) {
+      row[colIdx["HorasUteis"]] = calcBusinessHoursBetween(dtAloc, dtEnc, cfg.slaWorkStartHour, cfg.slaWorkEndHour, holidaySet);
+      dirty = true;
+    }
+
+    // 2. HorasSegundaFase (substitui Redmine_SLA_HorasSegundaFase)
+    if (dtAloc && (dtEnc || dtAtu) && !row[colIdx["HorasSegundaFase"]]) {
+      const refEnd = dtEnc || dtAtu;
+      row[colIdx["HorasSegundaFase"]] = calcBusinessHoursBetween(dtAloc, refEnd, cfg.slaWorkStartHour, cfg.slaWorkEndHour, holidaySet);
+      dirty = true;
+    }
+
+    // 3. PrazoSLA24h (substitui Redmine_CalculoPrazoSLA24h + Agendado)
+    if (dtInicio && dtAloc && !row[colIdx["PrazoSLA24h"]]) {
+      const h24 = calcBusinessHoursBetween(dtInicio, dtAloc, cfg.slaWorkStartHour, cfg.slaWorkEndHour, holidaySet);
+      row[colIdx["PrazoSLA24h"]] = h24 > Number(cfg.sla24hLimit || 24) ? "🔴 Fora do Prazo (24h)" : "🟢 No Prazo (24h)";
+      dirty = true;
+    }
+
+    // 4. ViolacaoSLA48h / StatusPrazo48h (substitui Redmine_SLA_Violacao48h_Andamento + Resolvido)
+    if ((status === "Em andamento" || status === "Aguardando FeedBack" || status === "Resolvido") && (dtAtu || dtAloc)) {
+      const refStart = dtAtu || dtAloc;
+      const refEnd = (status === "Resolvido" && dtEnc) ? dtEnc : now;
+      const h48 = calcBusinessHoursBetween(refStart, refEnd, cfg.slaWorkStartHour, cfg.slaWorkEndHour, holidaySet);
+      const estourado = h48 > Number(cfg.sla48hLimit || 48);
+      const novoStatus48 = estourado ? "🔴 SLA Estourado" : "🟢 Dentro do Prazo";
+      const novaViol48 = estourado ? "Sim" : "Não";
+      if (row[colIdx["StatusPrazo48h"]] !== novoStatus48 || row[colIdx["ViolacaoSLA48h"]] !== novaViol48) {
+        row[colIdx["StatusPrazo48h"]] = novoStatus48;
+        row[colIdx["ViolacaoSLA48h"]] = novaViol48;
+        dirty = true;
+        if (estourado) newBreaches.push(`#${row[colIdx["Redmine"]] || r + 2} (48h)`);
+      }
+    }
+
+    // 5. StatusPrazoPendente / ViolacaoSLAPendente (substitui Redmine_SLA_StatusPrazoPendente_Pendente)
+    if (status === "Pendente" && dtPend) {
+      const refEndPend = dtInt || now;
+      const hPend = calcBusinessHoursBetween(dtPend, refEndPend, cfg.slaWorkStartHour, cfg.slaWorkEndHour, holidaySet);
+      const limitPendHrs = Number(cfg.slaPendenteDaysLimit || 5) * (Number(cfg.slaWorkEndHour || 18) - Number(cfg.slaWorkStartHour || 8));
+      const estPend = hPend > limitPendHrs;
+      const novoStPend = estPend ? "🔴 SLA Estourado" : "🟢 Dentro do Prazo";
+      const novaViolPend = estPend ? "Sim" : "Não";
+      if (row[colIdx["StatusPrazoPendente"]] !== novoStPend || row[colIdx["ViolacaoSLAPendente"]] !== novaViolPend) {
+        row[colIdx["StatusPrazoPendente"]] = novoStPend;
+        row[colIdx["ViolacaoSLAPendente"]] = novaViolPend;
+        dirty = true;
+        if (estPend) newBreaches.push(`#${row[colIdx["Redmine"]] || r + 2} (Pendente)`);
+      }
+    }
+
+    if (dirty) updatedCount++;
+  }
+
+  if (updatedCount > 0) {
+    sheetRed.getRange(2, 1, vals.length, REDMINE_HEADERS_47.length).setValues(vals);
+  }
+
+  if (newBreaches.length > 0 && cfg.slaChatWebhookUrl) {
+    try {
+      UrlFetchApp.fetch(cfg.slaChatWebhookUrl, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify({
+          text: `🚨 *Alerta Automático SLA Redmine (${newBreaches.length} chamado(s))*\n${newBreaches.slice(0, 15).join(", ")}`
+        }),
+        muteHttpExceptions: true
+      });
+    } catch (e) {}
+  }
+
+  return { status: "success", updated: updatedCount, breaches: newBreaches.length };
+}
+
+function configurarGatilhoSlaRedmine15Min() {
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === "recalcularSLAsRedmine") ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger("recalcularSLAsRedmine").timeBased().everyMinutes(15).create();
+}
+
 function getOrCreatePermissionsSheet(ss) {
   let sheet = ss.getSheetByName("Permissoes_RBAC");
   if (!sheet) {
@@ -454,13 +621,21 @@ function doPost(e) {
         }
       });
 
+      const slaSummary = recalcularSLAsRedmine();
+
       return ContentService.createTextOutput(JSON.stringify({
         status: "success",
         resource: "redmine",
         action: action,
         inserted: inserted,
-        updated: updated
+        updated: updated,
+        slaRecalc: slaSummary
       })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (data.action === "recalcular_slas_redmine" || data.resource === "redmine_sla_recalc") {
+      const resSla = recalcularSLAsRedmine(data.config || null);
+      return ContentService.createTextOutput(JSON.stringify(resSla)).setMimeType(ContentService.MimeType.JSON);
     }
 
     // 1. Ação Especial: Disparo da Agenda de Streaming para o Google Chat
@@ -929,6 +1104,12 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action === "send_chat_agenda") {
     const resChat = enviarAgendaGoogleChat(e.parameter.webhook_url);
     return ContentService.createTextOutput(JSON.stringify(resChat)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 1.2. Recálculo sob demanda dos SLAs do Redmine (substitui fluxos Power Automate)
+  if (e && e.parameter && e.parameter.action === "recalcular_slas_redmine") {
+    const resSla = recalcularSLAsRedmine();
+    return ContentService.createTextOutput(JSON.stringify(resSla)).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1.5. Consulta da Lista Redmine (47 Colunas PascalCase - API REST PowerShell / Cássio)

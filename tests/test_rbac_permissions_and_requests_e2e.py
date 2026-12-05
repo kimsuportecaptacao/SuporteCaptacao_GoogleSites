@@ -222,6 +222,9 @@ def test_dev_config_site_admin_only_and_live_reflection_e2e():
         assert page.locator("#cfg-audit-cards > div").count() == 6
 
         page.fill("#cfg-site-title", "| Suporte Captação NOC")
+        page.fill("#cfg-sla-24h", "12")
+        page.fill("#cfg-sla-48h", "36")
+        page.fill("#cfg-sla-pendente-days", "3")
         page.locator("#pane-config_site .sp-btn-new").click()
         page.wait_for_timeout(200)
         assert page.locator("#site-header-subtitle").inner_text().strip() == "| Suporte Captação NOC"
@@ -230,6 +233,11 @@ def test_dev_config_site_admin_only_and_live_reflection_e2e():
         page.reload()
         page.wait_for_timeout(500)
         assert page.locator("#site-header-subtitle").inner_text().strip() == "| Suporte Captação NOC"
+        page.evaluate("() => showPane('config_site', 'Config. do Site')")
+        page.wait_for_timeout(200)
+        assert page.locator("#cfg-sla-24h").input_value() == "12"
+        assert page.locator("#cfg-sla-48h").input_value() == "36"
+        assert page.locator("#cfg-sla-pendente-days").input_value() == "3"
 
         # 2. Usuário não-admin (Maria Simone) é bloqueado em Config. do Site
         page.select_option("#user-role-select", "perm:maria.matos@ibope.com")
