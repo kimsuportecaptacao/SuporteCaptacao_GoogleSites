@@ -19,7 +19,7 @@
 param()
 
 # URL base oficial do Web App Google Apps Script (Portal Suporte Captação)
-$script:GoogleApiEndpoint = "https://script.google.com/macros/s/AKfycbxzWKi1dNiGUiF15Ysl_69Pe2dt2vUpe1UBQ9xadPenmnsH68VOk6W1ZMwhRQkRpkBX/exec"
+$script:GoogleApiEndpoint = "https://script.google.com/macros/s/AKfycbwrnpbwpaD7vE9diI18AEHjSxgbruP7jJKV4sh2D88ooFsKMUN35h1WORrAf_pOZflw/exec"
 
 function Get-GoogleOcorrencias {
     <#
