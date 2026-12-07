@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T22:06:36Z",
+  "updated_at": "2026-12-07T22:06:52Z",
   "items_count": 296,
   "items": [
     {
@@ -1642,8 +1642,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3525,
-      "lastModifiedDateTime": "2026-12-04T14:51:44Z",
+      "size": 11470,
+      "lastModifiedDateTime": "2026-12-07T22:06:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_NYK_20261206.pdf",
       "childCount": null,
@@ -1654,16 +1654,16 @@
         "Partida": "Washington Wizards @ New York Knicks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Washington Wizards 115 x 112 New York Knicks",
         "Criado_Por": "svc.captacao",
         "partida": "Washington Wizards @ New York Knicks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "06/12/2026 20:00",
@@ -1672,16 +1672,16 @@
         "Partida": "Washington Wizards @ New York Knicks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Washington Wizards 115 x 112 New York Knicks",
         "Criado_Por": "svc.captacao",
         "partida": "Washington Wizards @ New York Knicks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
