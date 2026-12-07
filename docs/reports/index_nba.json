@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T22:05:59Z",
+  "updated_at": "2026-12-07T22:06:19Z",
   "items_count": 296,
   "items": [
     {
@@ -1738,8 +1738,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3513,
-      "lastModifiedDateTime": "2026-12-04T14:51:38Z",
+      "size": 11446,
+      "lastModifiedDateTime": "2026-12-07T22:06:13Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIL_at_UTA_20261206.pdf",
       "childCount": null,
@@ -1750,16 +1750,16 @@
         "Partida": "Milwaukee Bucks @ Utah Jazz",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (19:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Milwaukee Bucks 109 x 136 Utah Jazz",
         "Criado_Por": "svc.captacao",
         "partida": "Milwaukee Bucks @ Utah Jazz",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "06/12/2026 19:00",
@@ -1768,16 +1768,16 @@
         "Partida": "Milwaukee Bucks @ Utah Jazz",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (19:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Milwaukee Bucks 109 x 136 Utah Jazz",
         "Criado_Por": "svc.captacao",
         "partida": "Milwaukee Bucks @ Utah Jazz",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
