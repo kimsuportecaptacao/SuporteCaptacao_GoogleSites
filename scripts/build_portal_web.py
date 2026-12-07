@@ -3987,6 +3987,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
           </div>
 
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin-top:10px;">
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-sla-teams-webhook">Webhook Microsoft Teams — Canal Alertas Redmine (opcional, espelhamento)</label>
+              <input type="url" id="cfg-sla-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/... (Canal: Alertas Sincronização - Redmine x SharePoint)">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-indicadores-teams-webhook">Webhook Microsoft Teams — Canal SLA Interno TV Aberta (opcional)</label>
+              <input type="url" id="cfg-indicadores-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/... (Canal: SLA Interno - TV Aberta)">
+            </div>
+          </div>
+
           <div style="margin-top:14px; border-top:1px solid #E2E8F0; padding-top:12px;">
             <div style="font-size:12.5px; font-weight:700; color:#334155; margin-bottom:8px;">📋 Mapa de Migração Power Automate (<code>svc.captacao@adgbl.com</code>) &rarr; Google Workspace</div>
             <div class="sp-table-scroll" style="max-height:220px;">
@@ -5063,8 +5074,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       slaWorkEndHour: 18,
       slaHolidays2026: "2026-01-01, 2026-02-16, 2026-02-17, 2026-04-03, 2026-04-21, 2026-05-01, 2026-06-04, 2026-09-07, 2026-10-12, 2026-11-02, 2026-11-15, 2026-11-20, 2026-12-25",
       slaChatWebhookUrl: "",
+      slaTeamsWebhookUrl: "",
       indicadoresSheetId: "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U",
-      indicadoresChatWebhookUrl: ""
+      indicadoresChatWebhookUrl: "",
+      indicadoresTeamsWebhookUrl: ""
     };
     let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
     try {
@@ -11384,8 +11397,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (elSlaEn) elSlaEn.checked = SITE_CONFIG.slaEngineEnabled !== false;
       const elIndSheet = document.getElementById('cfg-indicadores-sheet-id');
       const elIndHook = document.getElementById('cfg-indicadores-webhook');
+      const elSlaTeams = document.getElementById('cfg-sla-teams-webhook');
+      const elIndTeams = document.getElementById('cfg-indicadores-teams-webhook');
       if (elIndSheet) elIndSheet.value = SITE_CONFIG.indicadoresSheetId ?? DEFAULT_SITE_CONFIG.indicadoresSheetId;
       if (elIndHook) elIndHook.value = SITE_CONFIG.indicadoresChatWebhookUrl ?? '';
+      if (elSlaTeams) elSlaTeams.value = SITE_CONFIG.slaTeamsWebhookUrl ?? '';
+      if (elIndTeams) elIndTeams.value = SITE_CONFIG.indicadoresTeamsWebhookUrl ?? '';
 
       const auditEl = document.getElementById('cfg-audit-cards');
       if (auditEl) {
@@ -11470,8 +11487,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         slaWorkEndHour: parseInt(document.getElementById('cfg-work-end')?.value || '18', 10),
         slaHolidays2026: (document.getElementById('cfg-sla-holidays')?.value || DEFAULT_SITE_CONFIG.slaHolidays2026).trim(),
         slaChatWebhookUrl: (document.getElementById('cfg-sla-webhook')?.value || '').trim(),
+        slaTeamsWebhookUrl: (document.getElementById('cfg-sla-teams-webhook')?.value || '').trim(),
         indicadoresSheetId: (document.getElementById('cfg-indicadores-sheet-id')?.value || DEFAULT_SITE_CONFIG.indicadoresSheetId).trim(),
-        indicadoresChatWebhookUrl: (document.getElementById('cfg-indicadores-webhook')?.value || '').trim()
+        indicadoresChatWebhookUrl: (document.getElementById('cfg-indicadores-webhook')?.value || '').trim(),
+        indicadoresTeamsWebhookUrl: (document.getElementById('cfg-indicadores-teams-webhook')?.value || '').trim()
       };
       try {
         localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
@@ -11603,6 +11622,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           action: 'send_indicadores_perdas',
           sheet_id: SITE_CONFIG.indicadoresSheetId || '',
           webhook_url: SITE_CONFIG.indicadoresChatWebhookUrl || SITE_CONFIG.slaChatWebhookUrl || '',
+          teams_webhook_url: SITE_CONFIG.indicadoresTeamsWebhookUrl || SITE_CONFIG.slaTeamsWebhookUrl || '',
           t: String(Date.now())
         });
         const resp = await fetch(getGasApiUrl() + "?" + params.toString());

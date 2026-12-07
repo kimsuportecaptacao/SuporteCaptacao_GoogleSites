@@ -283,8 +283,10 @@ function loadPortalFlowConfig(ss) {
     slaWorkEndHour: 18,
     slaHolidays2026: "2026-01-01,2026-02-16,2026-02-17,2026-04-03,2026-04-21,2026-05-01,2026-06-04,2026-09-07,2026-10-12,2026-11-02,2026-11-15,2026-11-20,2026-12-25",
     slaChatWebhookUrl: "",
+    slaTeamsWebhookUrl: "",
     indicadoresSheetId: "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U",
-    indicadoresChatWebhookUrl: ""
+    indicadoresChatWebhookUrl: "",
+    indicadoresTeamsWebhookUrl: ""
   };
   try {
     const sheetCfg = ss.getSheetByName("Config_Portal");
@@ -432,6 +434,32 @@ function recalcularSLAsRedmine(configOverride) {
     } catch (e) {}
   }
 
+  if (newBreaches.length > 0 && cfg.slaTeamsWebhookUrl) {
+    try {
+      const teamsCard = {
+        type: "message",
+        attachments: [{
+          contentType: "application/vnd.microsoft.card.adaptive",
+          content: {
+            $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+            type: "AdaptiveCard",
+            version: "1.4",
+            body: [
+              { type: "TextBlock", text: `🚨 Alerta Automático SLA Redmine (${newBreaches.length} chamado(s))`, weight: "Bolder", size: "Medium", color: "Attention" },
+              { type: "TextBlock", text: newBreaches.slice(0, 15).join(", "), wrap: true }
+            ]
+          }
+        }]
+      };
+      UrlFetchApp.fetch(cfg.slaTeamsWebhookUrl, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify(teamsCard),
+        muteHttpExceptions: true
+      });
+    } catch (e) {}
+  }
+
   return { status: "success", updated: updatedCount, breaches: newBreaches.length };
 }
 
@@ -442,11 +470,12 @@ function configurarGatilhoSlaRedmine15Min() {
   ScriptApp.newTrigger("recalcularSLAsRedmine").timeBased().everyMinutes(15).create();
 }
 
-function enviarRelatorioIndicadoresPerdasGoogleChat(webhookUrlOverride, sheetIdOverride) {
+function enviarRelatorioIndicadoresPerdasGoogleChat(webhookUrlOverride, sheetIdOverride, teamsWebhookOverride) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const cfg = loadPortalFlowConfig(ss);
   const targetSheetId = String(sheetIdOverride || cfg.indicadoresSheetId || "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U").trim();
   const webhookUrl = String(webhookUrlOverride || cfg.indicadoresChatWebhookUrl || cfg.slaChatWebhookUrl || "").trim();
+  const teamsWebhookUrl = String(teamsWebhookOverride || cfg.indicadoresTeamsWebhookUrl || cfg.slaTeamsWebhookUrl || "").trim();
 
   const indSs = SpreadsheetApp.openById(targetSheetId);
   const sheet = indSs.getSheets()[0];
@@ -456,46 +485,144 @@ function enviarRelatorioIndicadoresPerdasGoogleChat(webhookUrlOverride, sheetIdO
   }
 
   const titulo = String(sheet.getRange(1, 1).getValue() || "Indicadores de Perdas de Gravação").trim();
-  const rows = sheet.getRange(3, 1, lastR - 2, 4).getValues();
+  const allRows = sheet.getRange(3, 1, lastR - 2, 4).getValues();
   const items = [];
-  rows.forEach(r => {
-    const praca = String(r[0] || "").trim();
-    const emissora = String(r[1] || "").trim();
-    const horas = String(r[2] || "").trim();
-    const classif = String(r[3] || "").trim();
-    if (praca || emissora) {
-      items.push({ praca, emissora, horas, classif });
+  const totalsByEmissora = [];
+  let inTable2 = false;
+
+  allRows.forEach(r => {
+    const colA = String(r[0] || "").trim();
+    const colB = String(r[1] || "").trim();
+    const colC = String(r[2] || "").trim();
+    const colD = String(r[3] || "").trim();
+
+    if (colA.toLowerCase().includes("total geral")) {
+      inTable2 = true;
+      return;
+    }
+    if (inTable2) {
+      if (!colA || colA.toLowerCase() === "emissora") return;
+      totalsByEmissora.push({ emissora: colA, totalHoras: colB });
+      return;
+    }
+    if (colA || colB) {
+      items.push({ praca: colA, emissora: colB, horas: colC, classif: colD });
     }
   });
 
   const naoAceitaveis = items.filter(it => it.classif.toLowerCase().includes("não") || it.classif.toLowerCase().includes("nao"));
   const lines = items.map((it, idx) => {
-    const icon = (it.classif.toLowerCase().includes("não") || it.classif.toLowerCase().includes("nao")) ? "🔴" : "🟢";
+    const cLow = it.classif.toLowerCase();
+    const icon = (cLow.includes("não") || cLow.includes("nao")) ? "🔴" : (cLow.includes("log") ? "🟡" : "🟢");
     return `${idx + 1}. ${icon} *${it.praca}* (${it.emissora}) — *${it.horas}* [${it.classif}]`;
   });
 
-  const payload = {
-    text: `📊 *${titulo}*\nTotal: ${items.length} registros (${naoAceitaveis.length} Não Aceitáveis)\n\n${lines.join("\n")}\n\n🔗 https://docs.google.com/spreadsheets/d/${targetSheetId}/edit`
-  };
+  const table2Lines = totalsByEmissora.map(t => `• *${t.emissora}:* ${t.totalHoras}h`);
+  const legendaLines = [
+    "🔴 *Não aceitável* - Ocorreu demora e/ou falta de proatividade",
+    "🟢 *Aceitável* - Depende de fatores climaticos ou de terceiros",
+    "🟡 *Problemas logísticos* - Atraso na entrega dos materiais e/ou problema administrativo"
+  ];
+
+  const msgParts = [
+    `📊 *Indicadores de Perdas de Gravação*`,
+    `📍 *${titulo}* (${items.length} registros | ${naoAceitaveis.length} Não Aceitáveis)`,
+    "",
+    lines.join("\n")
+  ];
+  if (table2Lines.length > 0) {
+    msgParts.push("", "📺 *Total Geral / Perda por Emissora*", table2Lines.join("\n"));
+  }
+  msgParts.push("", "*Legenda de Classificação:*", legendaLines.join("\n"), "", `🔗 https://docs.google.com/spreadsheets/d/${targetSheetId}/edit`);
 
   let chatSent = false;
   if (webhookUrl) {
     const resp = UrlFetchApp.fetch(webhookUrl, {
       method: "post",
       contentType: "application/json",
-      payload: JSON.stringify(payload),
+      payload: JSON.stringify({ text: msgParts.join("\n") }),
       muteHttpExceptions: true
     });
     chatSent = resp.getResponseCode() >= 200 && resp.getResponseCode() < 300;
+  }
+
+  let teamsSent = false;
+  if (teamsWebhookUrl) {
+    const rowsT1 = items.map(it => ({
+      type: "ColumnSet",
+      columns: [
+        { type: "Column", width: "stretch", items: [{ type: "TextBlock", text: it.praca, wrap: true }] },
+        { type: "Column", width: "auto", items: [{ type: "TextBlock", text: it.emissora }] },
+        { type: "Column", width: "auto", items: [{ type: "TextBlock", text: it.horas }] },
+        { type: "Column", width: "auto", items: [{ type: "TextBlock", text: it.classif, color: it.classif.toLowerCase().includes("não") ? "Attention" : "Good" }] }
+      ]
+    }));
+    const rowsT2 = totalsByEmissora.map(t => ({
+      type: "ColumnSet",
+      columns: [
+        { type: "Column", width: "stretch", items: [{ type: "TextBlock", text: t.emissora }] },
+        { type: "Column", width: "auto", items: [{ type: "TextBlock", text: String(t.totalHoras), weight: "Bolder" }] }
+      ]
+    }));
+    const adaptiveCard = {
+      type: "message",
+      attachments: [{
+        contentType: "application/vnd.microsoft.card.adaptive",
+        content: {
+          $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+          type: "AdaptiveCard",
+          version: "1.4",
+          body: [
+            { type: "TextBlock", text: "📊 Indicadores de Perdas de Gravação", size: "Large", weight: "Bolder" },
+            { type: "TextBlock", text: `📍 ${titulo}`, size: "Medium", weight: "Bolder" },
+            {
+              type: "ColumnSet",
+              style: "emphasis",
+              columns: [
+                { type: "Column", width: "stretch", items: [{ type: "TextBlock", text: "Praça", weight: "Bolder" }] },
+                { type: "Column", width: "auto", items: [{ type: "TextBlock", text: "Emissora", weight: "Bolder" }] },
+                { type: "Column", width: "auto", items: [{ type: "TextBlock", text: "Horas/Perdas", weight: "Bolder" }] },
+                { type: "Column", width: "auto", items: [{ type: "TextBlock", text: "Classificação", weight: "Bolder" }] }
+              ]
+            },
+            ...rowsT1,
+            { type: "TextBlock", text: "📺 Total Geral / Perda por Emissora", size: "Medium", weight: "Bolder", spacing: "Medium" },
+            {
+              type: "ColumnSet",
+              style: "emphasis",
+              columns: [
+                { type: "Column", width: "stretch", items: [{ type: "TextBlock", text: "Emissora", weight: "Bolder" }] },
+                { type: "Column", width: "auto", items: [{ type: "TextBlock", text: "Horas/Perdas", weight: "Bolder" }] }
+              ]
+            },
+            ...rowsT2,
+            { type: "TextBlock", text: "Legenda de Classificação", size: "Small", isSubtle: true, separator: true, spacing: "Medium" },
+            { type: "TextBlock", text: "■ Não aceitável - Ocorreu demora e/ou falta de proatividade", size: "Small", color: "Attention", wrap: true },
+            { type: "TextBlock", text: "■ Aceitável - Depende de fatores climaticos ou de terceiros", size: "Small", color: "Good", wrap: true },
+            { type: "TextBlock", text: "■ Problemas logísticos - Atraso na entrega dos materiais e/ou problema administrativo", size: "Small", color: "Warning", wrap: true }
+          ]
+        }
+      }]
+    };
+    const respT = UrlFetchApp.fetch(teamsWebhookUrl, {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify(adaptiveCard),
+      muteHttpExceptions: true
+    });
+    teamsSent = respT.getResponseCode() >= 200 && respT.getResponseCode() < 300;
   }
 
   return {
     status: "success",
     title: titulo,
     total: items.length,
+    totalsEmissoraCount: totalsByEmissora.length,
     naoAceitaveis: naoAceitaveis.length,
     chatSent: chatSent,
-    items: items
+    teamsSent: teamsSent,
+    items: items,
+    totalsByEmissora: totalsByEmissora
   };
 }
 
@@ -698,7 +825,7 @@ function doPost(e) {
     }
 
     if (data.action === "send_indicadores_perdas") {
-      const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(data.webhook_url, data.sheet_id);
+      const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(data.webhook_url, data.sheet_id, data.teams_webhook_url);
       return ContentService.createTextOutput(JSON.stringify(resInd)).setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -1178,7 +1305,7 @@ function doGet(e) {
 
   // 1.3. Disparo manual do Relatório de Indicadores de Perdas de Gravação (substitui "Botão - Relatório Indicadores")
   if (e && e.parameter && e.parameter.action === "send_indicadores_perdas") {
-    const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(e.parameter.webhook_url, e.parameter.sheet_id);
+    const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(e.parameter.webhook_url, e.parameter.sheet_id, e.parameter.teams_webhook_url);
     return ContentService.createTextOutput(JSON.stringify(resInd)).setMimeType(ContentService.MimeType.JSON);
   }
 
