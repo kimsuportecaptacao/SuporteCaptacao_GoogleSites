@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-08T03:17:38Z",
+  "updated_at": "2026-12-08T03:17:55Z",
   "items_count": 296,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3512,
-      "lastModifiedDateTime": "2026-12-07T22:00:04Z",
+      "size": 11438,
+      "lastModifiedDateTime": "2026-12-08T03:17:51Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_TOR_20261207.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Charlotte Hornets @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Charlotte Hornets 111 x 117 Toronto Raptors",
         "Criado_Por": "svc.captacao",
         "partida": "Charlotte Hornets @ Toronto Raptors",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "07/12/2026 21:30",
@@ -1432,16 +1432,16 @@
         "Partida": "Charlotte Hornets @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Charlotte Hornets 111 x 117 Toronto Raptors",
         "Criado_Por": "svc.captacao",
         "partida": "Charlotte Hornets @ Toronto Raptors",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
