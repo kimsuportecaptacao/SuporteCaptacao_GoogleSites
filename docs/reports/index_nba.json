@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-08T02:40:01Z",
+  "updated_at": "2026-12-08T02:40:21Z",
   "items_count": 296,
   "items": [
     {
@@ -1450,8 +1450,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3508,
-      "lastModifiedDateTime": "2026-12-07T21:59:58Z",
+      "size": 11435,
+      "lastModifiedDateTime": "2026-12-08T02:40:14Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIA_at_IND_20261207.pdf",
       "childCount": null,
@@ -1462,16 +1462,16 @@
         "Partida": "Miami Heat @ Indiana Pacers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Miami Heat 110 x 138 Indiana Pacers",
         "Criado_Por": "svc.captacao",
         "partida": "Miami Heat @ Indiana Pacers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "07/12/2026 21:00",
@@ -1480,16 +1480,16 @@
         "Partida": "Miami Heat @ Indiana Pacers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Miami Heat 110 x 138 Indiana Pacers",
         "Criado_Por": "svc.captacao",
         "partida": "Miami Heat @ Indiana Pacers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
