@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-08T13:40:35Z",
+  "updated_at": "2026-12-08T13:43:09Z",
   "items_count": 45,
   "items": [
     {
@@ -2026,9 +2026,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3045114,
-      "lastModifiedDateTime": "2026-11-27T11:10:13Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 2728523,
+      "lastModifiedDateTime": "2026-12-08T13:43:03Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_são_paulo_20260823.pdf",
       "childCount": null,
       "fields": {
@@ -2038,8 +2038,8 @@
         "Partida": "Chapecoense x São Paulo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -2047,7 +2047,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "23/08/2026 18:30",
@@ -2056,8 +2056,8 @@
         "Partida": "Chapecoense x São Paulo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -2065,7 +2065,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
