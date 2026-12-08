@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-08T12:53:22Z",
+  "updated_at": "2026-12-08T12:53:36Z",
   "items_count": 44,
   "items": [
     {
@@ -1163,7 +1163,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 2860464,
-      "lastModifiedDateTime": "2026-12-08T12:53:15Z",
+      "lastModifiedDateTime": "2026-12-08T12:53:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_remo_20261010.pdf",
       "childCount": null,
@@ -1174,8 +1174,8 @@
         "Partida": "Vasco da Gama x Remo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1183,7 +1183,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "10/10/2026 18:00",
@@ -1192,8 +1192,8 @@
         "Partida": "Vasco da Gama x Remo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1201,7 +1201,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
