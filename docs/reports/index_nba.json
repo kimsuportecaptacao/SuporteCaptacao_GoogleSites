@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-08T02:32:21Z",
+  "updated_at": "2026-12-08T02:32:36Z",
   "items_count": 296,
   "items": [
     {
@@ -1547,7 +1547,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11456,
-      "lastModifiedDateTime": "2026-12-08T02:26:36Z",
+      "lastModifiedDateTime": "2026-12-08T02:32:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAL_at_OKC_20261206.pdf",
       "childCount": null,
