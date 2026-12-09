@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-09T05:31:51Z",
+  "updated_at": "2026-12-09T05:35:17Z",
   "items_count": 300,
   "items": [
     {
@@ -1403,7 +1403,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11586,
-      "lastModifiedDateTime": "2026-12-09T05:31:46Z",
+      "lastModifiedDateTime": "2026-12-09T05:35:08Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BOS_at_ATL_20261208.pdf",
       "childCount": null,
