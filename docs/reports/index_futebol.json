@@ -1,8 +1,8 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-10T11:03:57Z",
-  "items_count": 45,
+  "updated_at": "2026-12-10T11:15:18Z",
+  "items_count": 46,
   "items": [
     {
       "id": "PORTAL_C48453352DEB",
@@ -98,6 +98,54 @@
         "plataforma": "Caze TV",
         "canal": "Caze TV",
         "confianca": "99.0%"
+      }
+    },
+    {
+      "id": "PORTAL_28652B20A5EF",
+      "name": "expert_vasco_da_gama_x_vitória_20261203.pdf",
+      "type": "file",
+      "extension": "pdf",
+      "mime_type": "application/pdf",
+      "size": 3061326,
+      "lastModifiedDateTime": "2026-12-10T11:15:10Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
+      "webUrl": "reports/futebol/expert_vasco_da_gama_x_vitória_20261203.pdf",
+      "childCount": null,
+      "fields": {
+        "Data_Hora": "02/12/2026 21:33",
+        "Data_Jogo": "02/12/2026 21:33",
+        "Campeonato": "Brasileiro Serie A",
+        "Partida": "Vasco da Gama x Vitória",
+        "Plataforma": "Amazon Prime",
+        "Canal": "Amazon Prime",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
+        "Auditado": true,
+        "Placar": "",
+        "Criado_Por": "svc.captacao",
+        "partida": "Vasco da Gama x Vitória",
+        "campeonato": "Brasileiro Serie A",
+        "plataforma": "Amazon Prime",
+        "canal": "Amazon Prime",
+        "confianca": "100.0%"
+      },
+      "meta": {
+        "Data_Hora": "02/12/2026 21:33",
+        "Data_Jogo": "02/12/2026 21:33",
+        "Campeonato": "Brasileiro Serie A",
+        "Partida": "Vasco da Gama x Vitória",
+        "Plataforma": "Amazon Prime",
+        "Canal": "Amazon Prime",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
+        "Auditado": true,
+        "Placar": "",
+        "Criado_Por": "svc.captacao",
+        "partida": "Vasco da Gama x Vitória",
+        "campeonato": "Brasileiro Serie A",
+        "plataforma": "Amazon Prime",
+        "canal": "Amazon Prime",
+        "confianca": "100.0%"
       }
     },
     {
