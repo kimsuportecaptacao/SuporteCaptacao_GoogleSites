@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-10T12:52:20Z",
+  "updated_at": "2026-12-10T12:55:12Z",
   "items_count": 46,
   "items": [
     {
@@ -1498,8 +1498,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3438011,
-      "lastModifiedDateTime": "2026-12-08T13:16:40Z",
+      "size": 3348131,
+      "lastModifiedDateTime": "2026-12-10T12:55:06Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_internacional_20260912.pdf",
       "childCount": null,
@@ -1510,8 +1510,8 @@
         "Partida": "Chapecoense x Internacional",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1519,7 +1519,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "12/09/2026 17:00",
@@ -1528,8 +1528,8 @@
         "Partida": "Chapecoense x Internacional",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1537,7 +1537,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
