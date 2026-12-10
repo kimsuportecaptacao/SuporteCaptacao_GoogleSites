@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-10T11:40:17Z",
+  "updated_at": "2026-12-10T11:42:10Z",
   "items_count": 46,
   "items": [
     {
@@ -299,7 +299,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 1899278,
-      "lastModifiedDateTime": "2026-12-10T11:40:11Z",
+      "lastModifiedDateTime": "2026-12-10T11:42:07Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_fluminense_x_mirassol_20261122.pdf",
       "childCount": null,
@@ -310,8 +310,8 @@
         "Partida": "Fluminense x Mirassol",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -319,7 +319,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "22/11/2026 18:30",
@@ -328,8 +328,8 @@
         "Partida": "Fluminense x Mirassol",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -337,7 +337,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
