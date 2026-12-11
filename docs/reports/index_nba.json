@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T04:33:09Z",
+  "updated_at": "2026-12-11T04:33:24Z",
   "items_count": 303,
   "items": [
     {
@@ -1066,8 +1066,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3525,
-      "lastModifiedDateTime": "2026-12-10T22:47:01Z",
+      "size": 11476,
+      "lastModifiedDateTime": "2026-12-11T04:33:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_PHX_20261210.pdf",
       "childCount": null,
@@ -1078,16 +1078,16 @@
         "Partida": "Oklahoma City Thunder @ Phoenix Suns",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Oklahoma City Thunder 123 x 104 Phoenix Suns",
         "Criado_Por": "svc.captacao",
         "partida": "Oklahoma City Thunder @ Phoenix Suns",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "10/12/2026 23:00",
@@ -1096,16 +1096,16 @@
         "Partida": "Oklahoma City Thunder @ Phoenix Suns",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Oklahoma City Thunder 123 x 104 Phoenix Suns",
         "Criado_Por": "svc.captacao",
         "partida": "Oklahoma City Thunder @ Phoenix Suns",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
