@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T10:01:32Z",
+  "updated_at": "2026-12-11T10:01:45Z",
   "items_count": 303,
   "items": [
     {
@@ -1067,7 +1067,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11476,
-      "lastModifiedDateTime": "2026-12-11T09:54:47Z",
+      "lastModifiedDateTime": "2026-12-11T10:01:41Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_PHX_20261210.pdf",
       "childCount": null,
