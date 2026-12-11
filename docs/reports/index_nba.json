@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T06:08:23Z",
+  "updated_at": "2026-12-11T06:08:42Z",
   "items_count": 303,
   "items": [
     {
@@ -874,8 +874,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3513,
-      "lastModifiedDateTime": "2026-12-10T22:47:16Z",
+      "size": 11445,
+      "lastModifiedDateTime": "2026-12-11T06:08:36Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_HOU_at_LAC_20261210.pdf",
       "childCount": null,
@@ -886,16 +886,16 @@
         "Partida": "Houston Rockets @ LA Clippers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Houston Rockets 127 x 113 LA Clippers",
         "Criado_Por": "svc.captacao",
         "partida": "Houston Rockets @ LA Clippers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "11/12/2026 00:30",
@@ -904,16 +904,16 @@
         "Partida": "Houston Rockets @ LA Clippers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Houston Rockets 127 x 113 LA Clippers",
         "Criado_Por": "svc.captacao",
         "partida": "Houston Rockets @ LA Clippers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
