@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T05:42:23Z",
+  "updated_at": "2026-12-11T05:42:46Z",
   "items_count": 303,
   "items": [
     {
@@ -922,8 +922,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3522,
-      "lastModifiedDateTime": "2026-12-10T22:47:13Z",
+      "size": 11451,
+      "lastModifiedDateTime": "2026-12-11T05:42:37Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIN_at_SAC_20261210.pdf",
       "childCount": null,
@@ -934,16 +934,16 @@
         "Partida": "Minnesota Timberwolves @ Sacramento Kings",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Minnesota Timberwolves 106 x 109 Sacramento Kings",
         "Criado_Por": "svc.captacao",
         "partida": "Minnesota Timberwolves @ Sacramento Kings",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "11/12/2026 00:00",
@@ -952,16 +952,16 @@
         "Partida": "Minnesota Timberwolves @ Sacramento Kings",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Minnesota Timberwolves 106 x 109 Sacramento Kings",
         "Criado_Por": "svc.captacao",
         "partida": "Minnesota Timberwolves @ Sacramento Kings",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
