@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T03:47:08Z",
+  "updated_at": "2026-12-11T03:47:23Z",
   "items_count": 303,
   "items": [
     {
@@ -1114,8 +1114,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3523,
-      "lastModifiedDateTime": "2026-12-10T22:46:58Z",
+      "size": 11461,
+      "lastModifiedDateTime": "2026-12-11T03:47:19Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_POR_at_DAL_20261210.pdf",
       "childCount": null,
@@ -1126,16 +1126,16 @@
         "Partida": "Portland Trail Blazers @ Dallas Mavericks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Portland Trail Blazers 95 x 129 Dallas Mavericks",
         "Criado_Por": "svc.captacao",
         "partida": "Portland Trail Blazers @ Dallas Mavericks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "10/12/2026 22:00",
@@ -1144,16 +1144,16 @@
         "Partida": "Portland Trail Blazers @ Dallas Mavericks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Portland Trail Blazers 95 x 129 Dallas Mavericks",
         "Criado_Por": "svc.captacao",
         "partida": "Portland Trail Blazers @ Dallas Mavericks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
