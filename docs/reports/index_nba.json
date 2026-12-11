@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T21:17:55Z",
+  "updated_at": "2026-12-11T21:20:14Z",
   "items_count": 316,
   "items": [
     {
@@ -1499,7 +1499,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11445,
-      "lastModifiedDateTime": "2026-12-11T21:11:28Z",
+      "lastModifiedDateTime": "2026-12-11T21:20:08Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_HOU_at_LAC_20261210.pdf",
       "childCount": null,
