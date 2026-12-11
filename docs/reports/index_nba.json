@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T02:55:29Z",
+  "updated_at": "2026-12-11T02:55:45Z",
   "items_count": 303,
   "items": [
     {
@@ -1210,8 +1210,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3515,
-      "lastModifiedDateTime": "2026-12-10T22:46:51Z",
+      "size": 11444,
+      "lastModifiedDateTime": "2026-12-11T02:55:41Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_MIA_20261210.pdf",
       "childCount": null,
@@ -1222,16 +1222,16 @@
         "Partida": "Cleveland Cavaliers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Cleveland Cavaliers 89 x 139 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "Cleveland Cavaliers @ Miami Heat",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "10/12/2026 21:30",
@@ -1240,16 +1240,16 @@
         "Partida": "Cleveland Cavaliers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Cleveland Cavaliers 89 x 139 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "Cleveland Cavaliers @ Miami Heat",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
