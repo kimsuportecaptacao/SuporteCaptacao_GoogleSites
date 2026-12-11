@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T13:41:09Z",
+  "updated_at": "2026-12-11T13:41:23Z",
   "items_count": 316,
   "items": [
     {
@@ -1739,7 +1739,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11461,
-      "lastModifiedDateTime": "2026-12-11T13:33:49Z",
+      "lastModifiedDateTime": "2026-12-11T13:41:19Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_POR_at_DAL_20261210.pdf",
       "childCount": null,
