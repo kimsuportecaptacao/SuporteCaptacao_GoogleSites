@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T06:06:44Z",
+  "updated_at": "2026-12-11T06:07:00Z",
   "items_count": 303,
   "items": [
     {
@@ -1163,7 +1163,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11448,
-      "lastModifiedDateTime": "2026-12-11T06:00:37Z",
+      "lastModifiedDateTime": "2026-12-11T06:06:56Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_MIL_20261210.pdf",
       "childCount": null,
