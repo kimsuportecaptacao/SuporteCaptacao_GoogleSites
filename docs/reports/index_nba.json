@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T18:37:51Z",
+  "updated_at": "2026-12-11T18:38:07Z",
   "items_count": 316,
   "items": [
     {
@@ -1595,7 +1595,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11437,
-      "lastModifiedDateTime": "2026-12-11T18:29:09Z",
+      "lastModifiedDateTime": "2026-12-11T18:38:01Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_LAL_20261210.pdf",
       "childCount": null,
