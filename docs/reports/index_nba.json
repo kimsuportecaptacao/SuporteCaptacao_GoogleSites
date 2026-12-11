@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-11T10:26:46Z",
+  "updated_at": "2026-12-11T10:27:02Z",
   "items_count": 303,
   "items": [
     {
@@ -1307,7 +1307,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11502,
-      "lastModifiedDateTime": "2026-12-11T10:20:29Z",
+      "lastModifiedDateTime": "2026-12-11T10:26:57Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_PHI_20261210.pdf",
       "childCount": null,
