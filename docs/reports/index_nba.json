@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-13T05:05:07Z",
+  "updated_at": "2026-12-13T05:05:27Z",
   "items_count": 317,
   "items": [
     {
@@ -1114,8 +1114,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3510,
-      "lastModifiedDateTime": "2026-12-12T23:15:37Z",
+      "size": 11433,
+      "lastModifiedDateTime": "2026-12-13T05:05:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_UTA_20261212.pdf",
       "childCount": null,
@@ -1126,16 +1126,16 @@
         "Partida": "Denver Nuggets @ Utah Jazz",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 137 x 123 Utah Jazz",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Utah Jazz",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "12/12/2026 23:30",
@@ -1144,16 +1144,16 @@
         "Partida": "Denver Nuggets @ Utah Jazz",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 137 x 123 Utah Jazz",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Utah Jazz",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
