@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-13T22:40:35Z",
+  "updated_at": "2026-12-13T22:40:52Z",
   "items_count": 325,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3515,
-      "lastModifiedDateTime": "2026-12-13T11:22:10Z",
+      "size": 11442,
+      "lastModifiedDateTime": "2026-12-13T22:40:46Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BOS_at_BKN_20261213.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Boston Celtics @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (17:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Boston Celtics 115 x 105 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
         "partida": "Boston Celtics @ Brooklyn Nets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "13/12/2026 17:00",
@@ -1432,16 +1432,16 @@
         "Partida": "Boston Celtics @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (17:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Boston Celtics 115 x 105 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
         "partida": "Boston Celtics @ Brooklyn Nets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
