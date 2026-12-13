@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-13T16:26:38Z",
+  "updated_at": "2026-12-13T16:26:53Z",
   "items_count": 325,
   "items": [
     {
@@ -1499,7 +1499,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11433,
-      "lastModifiedDateTime": "2026-12-13T16:20:36Z",
+      "lastModifiedDateTime": "2026-12-13T16:26:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_UTA_20261212.pdf",
       "childCount": null,
