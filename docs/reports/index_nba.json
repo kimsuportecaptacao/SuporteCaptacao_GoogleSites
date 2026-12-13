@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-13T05:17:42Z",
+  "updated_at": "2026-12-13T05:17:57Z",
   "items_count": 317,
   "items": [
     {
@@ -1163,7 +1163,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11455,
-      "lastModifiedDateTime": "2026-12-13T05:11:44Z",
+      "lastModifiedDateTime": "2026-12-13T05:17:52Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIN_at_PHX_20261212.pdf",
       "childCount": null,
