@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-13T04:11:05Z",
+  "updated_at": "2026-12-13T04:11:19Z",
   "items_count": 317,
   "items": [
     {
@@ -1210,8 +1210,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3520,
-      "lastModifiedDateTime": "2026-12-12T23:15:31Z",
+      "size": 11609,
+      "lastModifiedDateTime": "2026-12-13T04:11:15Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_MIA_20261212.pdf",
       "childCount": null,
@@ -1222,16 +1222,16 @@
         "Partida": "New York Knicks @ Miami Heat",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "New York Knicks 98 x 104 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "New York Knicks @ Miami Heat",
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "12/12/2026 22:30",
@@ -1240,16 +1240,16 @@
         "Partida": "New York Knicks @ Miami Heat",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "New York Knicks 98 x 104 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "New York Knicks @ Miami Heat",
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
