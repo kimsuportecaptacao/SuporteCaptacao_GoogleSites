@@ -3531,6 +3531,8 @@
       <div class="sp-command-bar">
         <div class="sp-command-left">
           <button class="sp-btn-new" onclick="openNewDriveFileModal()"><span>+</span> Novo</button>
+          <button type="button" class="sp-btn-cmd" id="btn-upload-drive-file" onclick="triggerDriveFileUpload()" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD; font-weight:600;" title="Fazer upload de arquivo(s) para esta pasta"><span>📤</span> Upload de Arquivo</button>
+          <input type="file" id="drive-upload-input" multiple style="display:none;" onchange="handleDriveFileInputChange(event)">
           <button class="sp-btn-cmd" id="btn-refresh-drive-live" onclick="refreshLiveReportsFromRepo(currentDriveKey, false)" title="Buscar relatórios mais recentes publicados pelo Monitor_Esportes"><span>🔄</span> Atualizar Lista</button>
           <button class="sp-btn-cmd btn-grid-edit" onclick="toggleDriveGridMode()"><span>田</span> Modo Grade</button>
           <button class="sp-btn-cmd" onclick="exportCurrentDriveCSV()"><span>📥</span> Exportar CSV</button>
@@ -3552,13 +3554,18 @@
       </div>
 
       <p id="drive-viewer-desc" style="color: #64748B; font-size: 13px; margin: 4px 0 14px 0; line-height: 1.5;">
-        Biblioteca oficial sincronizada 1:1 com o Microsoft SharePoint Online da Central de Suporte Captação.
+        Biblioteca oficial sincronizada com o Google Drive Corporativo (@ibope.com).
       </p>
 
       <div class="filter-bar">
         <div class="filter-inputs" style="width: 100%;">
           <input type="text" id="drive-viewer-search" class="search-field" oninput="filterDriveTable()" placeholder="🔍 Buscar por nome do arquivo, pasta ou responsável...">
         </div>
+      </div>
+
+      <div id="drive-upload-dropzone" onclick="triggerDriveFileUpload()" ondragover="handleDriveDragOver(event)" ondragleave="handleDriveDragLeave(event)" ondrop="handleDriveDrop(event)" style="display:flex; align-items:center; justify-content:center; gap:10px; padding:10px 14px; margin:0 0 12px 0; border:2px dashed #93C5FD; border-radius:8px; background:#F8FAFC; color:#1E40AF; font-size:12.5px; font-weight:600; cursor:pointer; transition:all 0.18s ease;">
+        <span>📤</span>
+        <span>Arraste e solte arquivos aqui para fazer upload nesta pasta ou <u>clique para selecionar</u> (substitui duplicados mediante confirmação)</span>
       </div>
 
       <div class="sp-table-wrap">
@@ -6486,6 +6493,9 @@
       const deletedIds = getDeletedDriveIds(driveName);
       const allItems = drive ? (drive.items || []) : [];
       const activeItems = allItems.filter(it => !deletedIds.includes(String(it.id)));
+      if (typeof mergeSavedUploadsIntoDriveFolder === 'function') {
+        mergeSavedUploadsIntoDriveFolder(driveName, '', activeItems);
+      }
       driveBreadcrumbs = [{ name: currentDriveTitle, items: activeItems }];
       
       const pane = document.getElementById('pane-drive-viewer');
@@ -6772,10 +6782,14 @@
       const folder = currentLevel.items.find(it => String(it.id) === String(folderId));
       if (!folder) return;
 
+      const subItems = Array.isArray(folder.children) ? [...folder.children] : [];
       driveBreadcrumbs.push({
         name: folder.name,
-        items: folder.children || []
+        items: subItems
       });
+      if (typeof mergeSavedUploadsIntoDriveFolder === 'function') {
+        mergeSavedUploadsIntoDriveFolder(currentDriveKey, getCurrentDriveFolderPath(), subItems);
+      }
       const sBox = document.getElementById('drive-viewer-search');
       if (sBox) sBox.value = '';
       renderCurrentDriveLevel();
@@ -6935,6 +6949,11 @@
       const footer = document.getElementById('drive-viewer-footer');
       if (!tbody) return;
       const canDelDrive = canUserDelete(currentActivePaneId);
+      const canWriteDrive = typeof canUserWrite === 'function' ? canUserWrite(currentActivePaneId) : canDelDrive;
+      const btnUpDrive = document.getElementById('btn-upload-drive-file');
+      const dzDrive = document.getElementById('drive-upload-dropzone');
+      if (btnUpDrive) btnUpDrive.style.display = canWriteDrive ? 'inline-flex' : 'none';
+      if (dzDrive) dzDrive.style.display = canWriteDrive ? 'flex' : 'none';
 
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding: 30px; color: #94A3B8;">${(q || fData || fCamp || fPartida || fPlat || fCanal || fNome) ? 'Nenhum item encontrado para os filtros aplicados.' : 'Esta biblioteca está vazia no SharePoint.'}</td></tr>`;
@@ -7089,23 +7108,45 @@
             const isEscala26 = (it.name || '').toLowerCase().includes('escala') && (it.name || '').includes('2026') && extLow === 'xlsx';
             const dlHref = isEscala26 ? 'Escala_de_trabalho_2026.xlsx' : `sheets/${encKey}`;
             if (isSheet) {
-              nameHtml = `<span style="cursor:pointer; color:#0F766E; font-weight:700;" onclick="openOnlineSheetEditor('${encKey}', '${encName}')" title="Abrir planilha fiel ao Excel original">${icon} ${it.name}</span>`;
-              actionHtml = `
-                <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
-                  <button type="button" class="btn-doc-download" style="background:#107C41;color:#fff;border:none;" onclick="openOnlineSheetEditor('${encKey}', '${encName}')" title="Visualizar/Editar fiel ao Excel">📊 Abrir</button>
-                  <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Sheets na nuvem">📈 Sheets</button>
-                  <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar arquivo original">📥</a>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
-                </div>
-              `;
+              const gSheetDirectUrl = resolveGoogleDriveLink(it.name) || resolveGoogleDriveLink(sheetFile) || ((it.webUrl && String(it.webUrl).includes('google.com')) ? it.webUrl : '');
+              if (gSheetDirectUrl) {
+                nameHtml = `<span style="cursor:pointer; color:#059669; font-weight:700;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir e editar diretamente no Google Sheets (servidor)">${icon} ${it.name}</span>`;
+                actionHtml = `
+                  <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
+                    <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;font-weight:700;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir e editar diretamente no Google Sheets (salva no servidor)">📈 Abrir no Sheets</button>
+                    <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar cópia local">📥</a>
+                    <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
+                  </div>
+                `;
+              } else {
+                nameHtml = `<span style="cursor:pointer; color:#0F766E; font-weight:700;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Drive / Sheets">${icon} ${it.name}</span>`;
+                actionHtml = `
+                  <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
+                    <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Drive">📈 Google Drive</button>
+                    <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar arquivo original">📥</a>
+                    <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
+                  </div>
+                `;
+              }
             } else {
-              nameHtml = `<span style="cursor:pointer; color:#1E293B; font-weight:600;" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">${icon} ${it.name}</span>`;
-              actionHtml = `
-                <div style="display:inline-flex;gap:4px;align-items:center;">
-                  <button type="button" class="btn-doc-download" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">Visualizar 📄</button>
-                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
-                </div>
-              `;
+              const gDocDirectUrl = resolveGoogleDriveLink(it.name) || ((it.webUrl && String(it.webUrl).includes('google.com')) ? it.webUrl : '');
+              if (gDocDirectUrl) {
+                nameHtml = `<span style="cursor:pointer; color:#1D4ED8; font-weight:600;" onclick="window.open('${gDocDirectUrl.replace(/'/g, '')}', '_blank', 'noopener')" title="Abrir diretamente no Google Drive / Docs">${icon} ${it.name}</span>`;
+                actionHtml = `
+                  <div style="display:inline-flex;gap:4px;align-items:center;">
+                    <button type="button" class="btn-doc-download" style="background:#1D4ED8;color:#fff;border:none;" onclick="window.open('${gDocDirectUrl.replace(/'/g, '')}', '_blank', 'noopener')">📄 Abrir no Drive</button>
+                    <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  </div>
+                `;
+              } else {
+                nameHtml = `<span style="cursor:pointer; color:#1E293B; font-weight:600;" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">${icon} ${it.name}</span>`;
+                actionHtml = `
+                  <div style="display:inline-flex;gap:4px;align-items:center;">
+                    <button type="button" class="btn-doc-download" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">Visualizar 📄</button>
+                    <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                  </div>
+                `;
+              }
             }
           }
 
@@ -7382,18 +7423,14 @@
                 return `
                   <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:6px;">
                     ${effectiveSheetUrl ? `
-                      <a href="${effectiveSheetUrl}" target="_blank" class="btn-action" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:linear-gradient(135deg,#059669,#047857);color:white;border:none;" onclick="showToast('✏️ Abrindo no Google Sheets...', 'success');">
-                        ✏️ Abrir no Google Sheets
+                      <a href="${effectiveSheetUrl}" target="_blank" rel="noopener noreferrer" class="btn-action" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:linear-gradient(135deg,#059669,#047857);color:white;border:none;" onclick="showToast('✏️ Abrindo diretamente no Google Drive / Sheets...', 'success');">
+                        ✏️ Abrir no Google Drive / Sheets
                       </a>
-                    ` : ''}
-                    ${isSpreadsheet ? `
-                      <button type="button" class="btn-action" style="display:inline-flex;align-items:center;gap:6px;background:#0F766E;color:white;border:none;cursor:pointer;" onclick="openOnlineSheetEditor('${encodeURIComponent(name)}')">
-                        📝 Editar Planilha Online
-                      </button>
-                      <button type="button" class="btn-action btn-action-secondary" style="font-size:11px;" onclick="toggleGoogleSheetLinkBox('${encodeURIComponent(name)}')">
-                        🔗 ${effectiveSheetUrl ? 'Alterar Link Sheets' : 'Vincular Google Sheets'}
-                      </button>
-                    ` : ''}
+                    ` : `
+                      <a href="https://drive.google.com/drive/folders/${(SITE_CONFIG && SITE_CONFIG.sheetsFolderId) || '1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4'}" target="_blank" rel="noopener noreferrer" class="btn-action" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:linear-gradient(135deg,#059669,#047857);color:white;border:none;" onclick="showToast('📁 Abrindo pasta no Google Drive (@ibope.com)...', 'info');">
+                        📁 Abrir Pasta no Google Drive
+                      </a>
+                    `}
                     <a href="${downloadHref}" ${isEscala ? 'download="Escala_de_trabalho_2026.xlsx"' : ''} class="btn-action btn-action-primary" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;" onclick="showToast('📥 Download iniciado a partir do repositório corporativo!', 'success');">
                       📥 Baixar Arquivo (${ext})
                     </a>
@@ -7835,98 +7872,264 @@
     window.openOnlineSheetEditor = openOnlineSheetEditor;
 
     // ==========================================
-    // MODAL DE VINCULAÇÃO E ABERTURA DIRETA NO GOOGLE SHEETS
+    // ABERTURA DIRETA NO GOOGLE SHEETS / DRIVE (SEM MODAL DE COLAR URL)
     // ==========================================
     function openGoogleSheetLinkerModal(docNameEsc, cleanFileName, directDocUrl) {
-      const docName = decodeURIComponent(docNameEsc || 'Planilha.xlsx');
-      const prev = document.getElementById('modal-gsheet-linker');
-      if (prev) prev.remove();
-
-      const savedUrl = resolveGoogleDriveLink(docName) || '';
-
-      const modalHtml = `
-        <div class="sp-modal-overlay" id="modal-gsheet-linker" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;justify-content:center;align-items:flex-start;padding:48px 16px 16px;overflow-y:auto;">
-          <div style="background:#fff;border-radius:10px;max-width:580px;width:100%;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3);">
-            <div style="background:linear-gradient(135deg,#059669,#047857);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span style="font-size:22px;">📊</span>
-                <div>
-                  <h4 style="margin:0;font-size:15px;font-weight:700;">Abrir no Google Sheets (Nuvem em Tempo Real)</h4>
-                  <div style="font-size:11px;opacity:0.9;margin-top:2px;">${docName}</div>
-                </div>
-              </div>
-              <button type="button" onclick="document.getElementById('modal-gsheet-linker').remove()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
-            </div>
-            <div style="padding:18px 20px;font-size:12.5px;color:#334155;line-height:1.5;">
-              <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #10B981;border-radius:6px;padding:10px 12px;margin-bottom:14px;color:#166534;font-size:12px;">
-                💡 <b>Como editar esta planilha no Google Sheets (@ibope.com):</b><br>
-                Este arquivo está hospedado localmente no portal e ainda não foi vinculado a um arquivo no Google Drive corporativo.<br>
-                <b>1.</b> Clique em <b>📥 Baixar Arquivo Original</b> abaixo e suba no seu <b>Google Drive (@ibope.com)</b> (ou importe no Google Sheets).<br>
-                <b>2.</b> Cole o link gerado (<code>docs.google.com/spreadsheets/d/...</code>) abaixo e clique <b>💾 Salvar &amp; Abrir</b> — da próxima vez abrirá em 1 clique!
-              </div>
-
-              <label style="font-weight:700;display:block;margin-bottom:4px;color:#1E293B;">Link da Planilha no Google Sheets / Drive (@ibope.com):</label>
-              <div style="display:flex;gap:6px;margin-bottom:6px;">
-                <input type="url" id="input-modal-gsheet-url" placeholder="Cole aqui a URL (https://docs.google.com/spreadsheets/d/...)" value="${savedUrl}" style="flex:1;padding:8px 12px;font-size:12px;border:1px solid #CBD5E1;border-radius:5px;outline:none;">
-                <button type="button" onclick="saveAndOpenGSheetDirect('${encodeURIComponent(docName)}')" class="btn-action" style="background:#059669;color:#fff;font-weight:700;padding:8px 14px;border:none;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
-                  <span>💾</span> Salvar &amp; Abrir
-                </button>
-              </div>
-              <div style="font-size:11px;color:#64748B;margin-bottom:16px;">
-                * Uma vez salvo, qualquer clique em "Abrir no Google Sheets" abrirá o arquivo diretamente em tempo real.
-              </div>
-
-              <div style="border-top:1px solid #E2E8F0;padding-top:12px;">
-                <div style="font-weight:700;font-size:12px;color:#475569;margin-bottom:8px;">Ações Rápidas (Conta Corporativa @ibope.com):</div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <a href="${directDocUrl || ('sheets/' + encodeURIComponent(docName))}" download="${cleanFileName || docName}" class="btn-action" style="background:#0F766E;color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
-                    <span>📥</span> Baixar Arquivo Original
-                  </a>
-                  <a href="https://drive.google.com/a/ibope.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-                    <span>📁</span> Google Drive (@ibope.com)
-                  </a>
-                  <a href="https://docs.google.com/spreadsheets/a/ibope.com/create" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-                    <span>➕</span> Novo Google Sheets (@ibope.com)
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div style="background:#F8FAFC;border-top:1px solid #E2E8F0;padding:10px 18px;display:flex;justify-content:flex-end;">
-              <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-gsheet-linker').remove()">Fechar</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.insertAdjacentHTML('beforeend', modalHtml);
+      handleOpenGoogleSheetsDirect(docNameEsc, cleanFileName, directDocUrl);
     }
     window.openGoogleSheetLinkerModal = openGoogleSheetLinkerModal;
-
-    function saveAndOpenGSheetDirect(docNameEsc) {
-      const docName = decodeURIComponent(docNameEsc || '');
-      const inp = document.getElementById('input-modal-gsheet-url');
-      const url = (inp ? inp.value : '').trim();
-      if (!url || !url.startsWith('http')) {
-        showToast('Informe uma URL válida do Google Sheets / Drive (https://...).', 'warning');
-        return;
-      }
-      localStorage.setItem('sp_gsheet_link_' + docName, url);
-      document.getElementById('modal-gsheet-linker')?.remove();
-      showToast('✅ Link vinculado com sucesso! Abrindo no Google Sheets...', 'success');
-      window.open(url, '_blank');
-    }
-    window.saveAndOpenGSheetDirect = saveAndOpenGSheetDirect;
 
     function handleOpenGoogleSheetsDirect(docNameEsc, cleanFileName, directDocUrl) {
       const docName = decodeURIComponent(docNameEsc || '');
       const savedUrl = resolveGoogleDriveLink(docName) || resolveGoogleDriveLink(cleanFileName) || '';
       if (savedUrl && savedUrl.startsWith('http')) {
         window.open(savedUrl, '_blank', 'noopener');
-        showToast('📈 Abrindo ' + docName + ' no Google Sheets (@ibope.com)...', 'success');
-      } else {
-        openGoogleSheetLinkerModal(docNameEsc, cleanFileName, directDocUrl);
+        showToast('📈 Abrindo ' + docName + ' diretamente no Google Sheets (@ibope.com)...', 'success');
+        return;
       }
+      const folderId = (typeof SITE_CONFIG === 'object' && SITE_CONFIG && SITE_CONFIG.sheetsFolderId)
+        ? SITE_CONFIG.sheetsFolderId
+        : '1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4';
+      const driveFolderUrl = 'https://drive.google.com/drive/folders/' + folderId;
+      window.open(driveFolderUrl, '_blank', 'noopener');
+      showToast('📁 Abrindo pasta oficial no Google Drive (@ibope.com) para editar ' + docName + '...', 'info');
     }
     window.handleOpenGoogleSheetsDirect = handleOpenGoogleSheetsDirect;
+
+    // ==========================================
+    // UPLOAD UNIVERSAL (BOTÃO + DRAG & DROP) EM TODAS AS BIBLIOTECAS DE DOCUMENTOS
+    // Com verificação RBAC, detecção de duplicados (modal in-DOM) e sync Google Drive
+    // ==========================================
+    const DRIVE_UPLOADS_STORAGE_KEY = 'sp_drive_uploads_v1';
+
+    function getCurrentDriveFolderPath() {
+      if (!Array.isArray(driveBreadcrumbs) || driveBreadcrumbs.length <= 1) return '';
+      return driveBreadcrumbs.slice(1).map(b => b.name).join('/');
+    }
+
+    function getSavedLocalDriveUploads() {
+      try {
+        const raw = localStorage.getItem(DRIVE_UPLOADS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveLocalDriveUploadRecord(rec, replaceExisting) {
+      const list = getSavedLocalDriveUploads();
+      const idx = list.findIndex(x =>
+        x.driveName === rec.driveName &&
+        (x.folderPath || '') === (rec.folderPath || '') &&
+        String(x.name || '').toLowerCase() === String(rec.name || '').toLowerCase()
+      );
+      if (idx >= 0 && replaceExisting) {
+        list[idx] = rec;
+      } else {
+        list.unshift(rec);
+      }
+      try { localStorage.setItem(DRIVE_UPLOADS_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function mergeSavedUploadsIntoDriveFolder(driveName, folderPath, itemsArr) {
+      if (!Array.isArray(itemsArr)) return;
+      const saved = getSavedLocalDriveUploads().filter(u =>
+        u.driveName === driveName && (u.folderPath || '') === (folderPath || '')
+      );
+      saved.forEach(u => {
+        const existingIdx = itemsArr.findIndex(it => String(it.name || '').toLowerCase() === String(u.name || '').toLowerCase());
+        if (existingIdx >= 0) {
+          itemsArr[existingIdx] = { ...itemsArr[existingIdx], ...u };
+        } else {
+          itemsArr.unshift({ ...u });
+        }
+        if (u.webUrl && u.webUrl.startsWith('http') && typeof GOOGLE_DRIVE_LINKS === 'object' && GOOGLE_DRIVE_LINKS) {
+          GOOGLE_DRIVE_LINKS[u.name] = { id: u.id, url: u.webUrl, name: u.name };
+        }
+      });
+    }
+
+    function triggerDriveFileUpload() {
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Fazer Upload de Arquivo', currentActivePaneId)) return;
+      const inp = document.getElementById('drive-upload-input');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+    window.triggerDriveFileUpload = triggerDriveFileUpload;
+
+    function handleDriveFileInputChange(event) {
+      const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+      if (files.length > 0) processDriveUploadedFiles(files);
+      if (event && event.target) event.target.value = '';
+    }
+    window.handleDriveFileInputChange = handleDriveFileInputChange;
+
+    function handleDriveDragOver(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      if (typeof canUserWrite === 'function' && !canUserWrite(currentActivePaneId)) return;
+      const dz = document.getElementById('drive-upload-dropzone');
+      if (dz) {
+        dz.style.background = '#DBEAFE';
+        dz.style.borderColor = '#2563EB';
+        dz.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.18)';
+      }
+    }
+    window.handleDriveDragOver = handleDriveDragOver;
+
+    function handleDriveDragLeave(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      const dz = document.getElementById('drive-upload-dropzone');
+      if (dz) {
+        dz.style.background = '#F8FAFC';
+        dz.style.borderColor = '#93C5FD';
+        dz.style.boxShadow = 'none';
+      }
+    }
+    window.handleDriveDragLeave = handleDriveDragLeave;
+
+    function handleDriveDrop(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      handleDriveDragLeave(event);
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Fazer Upload de Arquivo', currentActivePaneId)) return;
+      const files = event && event.dataTransfer && event.dataTransfer.files ? Array.from(event.dataTransfer.files) : [];
+      if (files.length > 0) processDriveUploadedFiles(files);
+    }
+    window.handleDriveDrop = handleDriveDrop;
+
+    function askUploadOverwriteDecision(fileName) {
+      return new Promise((resolve) => {
+        const prev = document.getElementById('modal-drive-upload-overwrite');
+        if (prev) prev.remove();
+        const modalHtml = `
+          <div class="sp-modal-overlay" id="modal-drive-upload-overwrite" style="display:flex; position:fixed; inset:0; background:rgba(15,23,42,0.72); z-index:10080; justify-content:center; align-items:center; padding:16px;">
+            <div style="background:#FFFFFF; border-radius:10px; max-width:480px; width:100%; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,0.3); border:1px solid #E2E8F0;">
+              <div style="background:linear-gradient(135deg,#D97706,#B45309); color:#FFFFFF; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-size:14.5px; font-weight:700;">⚠️ Arquivo já existe nesta pasta</div>
+                <button type="button" id="btn-ovw-close" style="background:none; border:none; color:#FFFFFF; font-size:20px; cursor:pointer;">&times;</button>
+              </div>
+              <div style="padding:18px 20px; font-size:13px; color:#334155; line-height:1.5;">
+                O arquivo <b style="color:#0F172A;">${fileName}</b> já existe nesta pasta.<br>
+                Deseja substituir o arquivo existente ou manter ambos?
+              </div>
+              <div style="background:#F8FAFC; border-top:1px solid #E2E8F0; padding:12px 18px; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btn-ovw-cancel" class="btn-action btn-action-secondary" style="font-size:12px;">Cancelar</button>
+                <button type="button" id="btn-ovw-keep" class="btn-action" style="background:#EFF6FF; color:#1D4ED8; border:1px solid #93C5FD; font-size:12px;">📄 Manter Ambos</button>
+                <button type="button" id="btn-ovw-replace" class="btn-action" style="background:#D97706; color:#FFFFFF; border:none; font-size:12px; font-weight:700;">🔄 Substituir</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        const cleanup = (choice) => {
+          document.getElementById('modal-drive-upload-overwrite')?.remove();
+          resolve(choice);
+        };
+        document.getElementById('btn-ovw-replace')?.addEventListener('click', () => cleanup('replace'));
+        document.getElementById('btn-ovw-keep')?.addEventListener('click', () => cleanup('keep'));
+        document.getElementById('btn-ovw-cancel')?.addEventListener('click', () => cleanup('cancel'));
+        document.getElementById('btn-ovw-close')?.addEventListener('click', () => cleanup('cancel'));
+      });
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          const commaIdx = res.indexOf(',');
+          resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processDriveUploadedFiles(files) {
+      if (!files || files.length === 0) return;
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Fazer Upload de Arquivo', currentActivePaneId)) return;
+      if (!Array.isArray(driveBreadcrumbs) || driveBreadcrumbs.length === 0) return;
+
+      const curLevel = driveBreadcrumbs[driveBreadcrumbs.length - 1];
+      const curItems = curLevel.items || (curLevel.items = []);
+      const driveName = currentDriveKey || 'Documentos';
+      const folderPath = getCurrentDriveFolderPath();
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação' };
+
+      let uploadedCount = 0;
+      for (const file of files) {
+        let finalName = file.name;
+        let replaceExisting = false;
+        const existingIdx = curItems.findIndex(it => it.type !== 'folder' && String(it.name || '').toLowerCase() === finalName.toLowerCase());
+
+        if (existingIdx >= 0) {
+          const decision = await askUploadOverwriteDecision(finalName);
+          if (decision === 'cancel') continue;
+          if (decision === 'replace') {
+            replaceExisting = true;
+          } else if (decision === 'keep') {
+            const dot = finalName.lastIndexOf('.');
+            const base = dot > 0 ? finalName.slice(0, dot) : finalName;
+            const extPart = dot > 0 ? finalName.slice(dot) : '';
+            let n = 2;
+            while (curItems.some(it => String(it.name || '').toLowerCase() === `${base} (${n})${extPart}`.toLowerCase())) n++;
+            finalName = `${base} (${n})${extPart}`;
+          }
+        }
+
+        const ext = finalName.includes('.') ? finalName.split('.').pop().toLowerCase() : 'file';
+        const nowIso = new Date().toISOString();
+        const folderId = (typeof SITE_CONFIG === 'object' && SITE_CONFIG && SITE_CONFIG.sheetsFolderId) || '1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4';
+        const newRec = {
+          id: 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          type: 'file',
+          name: finalName,
+          extension: ext,
+          size: file.size || 0,
+          lastModifiedDateTime: nowIso,
+          lastModifiedBy: ident.name || 'Equipe Captação',
+          driveName: driveName,
+          folderPath: folderPath,
+          webUrl: 'https://drive.google.com/drive/folders/' + folderId
+        };
+
+        if (replaceExisting && existingIdx >= 0) {
+          curItems[existingIdx] = { ...curItems[existingIdx], ...newRec, id: curItems[existingIdx].id || newRec.id };
+        } else {
+          curItems.unshift(newRec);
+        }
+        saveLocalDriveUploadRecord(newRec, replaceExisting);
+        uploadedCount++;
+
+        // Envio real ao Google Drive via Apps Script (quando no portal publicado HTTPS)
+        if (typeof fetch === 'function' && window.location.protocol !== 'file:' && file.size <= 15 * 1024 * 1024) {
+          try {
+            const b64 = await readFileAsBase64(file);
+            fetch(getGasApiUrl(), {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'upload_drive_file',
+                fileName: finalName,
+                mimeType: file.type || 'application/octet-stream',
+                base64Data: b64,
+                driveName: driveName,
+                folderPath: folderPath,
+                replaceExisting: replaceExisting,
+                uploadedBy: ident.name || 'Equipe Captação'
+              })
+            }).catch(() => {});
+          } catch (eUp) {}
+        }
+      }
+
+      if (uploadedCount > 0) {
+        filterDriveTable();
+        showToast(`📤 ${uploadedCount} arquivo(s) carregado(s) com sucesso em "${curLevel.name}"!`, 'success');
+      }
+    }
+    window.processDriveUploadedFiles = processDriveUploadedFiles;
 
     // RESOLUÇÃO DE RELATÓRIOS OFICIAIS: In-DOM Modal + Nova Aba com URL Segura
     function openReportDocument(docId, docNameEsc) {

@@ -263,6 +263,99 @@ function getOrCreateRedmineSheet(ss) {
 const PERMISSIONS_HEADERS = ["id", "name", "type", "email", "sp_role", "google_role", "scope", "cargo", "scope_map_json", "updated_at"];
 const ACCESS_REQ_HEADERS = ["id", "requesterName", "requesterEmail", "requesterCurrentRole", "scopeId", "scopeLabel", "requestedLevel", "reason", "status", "createdAt", "reviewedBy", "reviewedAt"];
 const SITE_CONFIG_HEADERS = ["key", "config_json", "updated_at", "updated_by"];
+const DRIVE_UPLOADS_HEADERS = ["id", "driveName", "folderPath", "fileName", "extension", "size", "url", "uploadedBy", "uploadedAt"];
+
+function getOrCreateDriveUploadsSheet(ss) {
+  let sheet = ss.getSheetByName("Drive_Uploads");
+  if (!sheet) {
+    sheet = ss.insertSheet("Drive_Uploads");
+    sheet.getRange(1, 1, 1, DRIVE_UPLOADS_HEADERS.length).setValues([DRIVE_UPLOADS_HEADERS]);
+    sheet.getRange(1, 1, 1, DRIVE_UPLOADS_HEADERS.length).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getOrCreateSubfolder_(parentFolder, name) {
+  const clean = String(name || "").trim().replace(/[\\/:*?"<>|]/g, "_");
+  if (!clean) return parentFolder;
+  const it = parentFolder.getFoldersByName(clean);
+  if (it.hasNext()) return it.next();
+  return parentFolder.createFolder(clean);
+}
+
+function handleUploadDriveFile_(data, ss) {
+  const fileName = String(data.fileName || "arquivo_sem_nome").trim();
+  const mimeType = String(data.mimeType || "application/octet-stream").trim();
+  const base64Data = String(data.base64Data || "").trim();
+  const driveName = String(data.driveName || "Documentos").trim();
+  const folderPath = String(data.folderPath || "").trim();
+  const replaceExisting = data.replaceExisting !== false;
+  const uploadedBy = String(data.uploadedBy || "Equipe Captação").trim();
+
+  if (!base64Data) {
+    return { status: "error", message: "Conteúdo base64 do arquivo não fornecido." };
+  }
+
+  const cfg = loadPortalFlowConfig(ss);
+  const rootFolderId = extractDriveId_(cfg.sheetsFolderId || DEFAULT_DRIVE_SHEETS_FOLDER_ID);
+  const rootFolder = DriveApp.getFolderById(rootFolderId);
+  let targetFolder = getOrCreateSubfolder_(rootFolder, driveName);
+  if (folderPath) {
+    folderPath.split("/").forEach(seg => {
+      if (seg && seg.trim()) targetFolder = getOrCreateSubfolder_(targetFolder, seg.trim());
+    });
+  }
+
+  let replaced = false;
+  if (replaceExisting) {
+    const existingIt = targetFolder.getFilesByName(fileName);
+    while (existingIt.hasNext()) {
+      existingIt.next().setTrashed(true);
+      replaced = true;
+    }
+  }
+
+  const rawBytes = Utilities.base64Decode(base64Data);
+  const blob = Utilities.newBlob(rawBytes, mimeType, fileName);
+  const createdFile = targetFolder.createFile(blob);
+  const fileId = createdFile.getId();
+  const fileUrl = createdFile.getUrl();
+  const ext = fileName.includes(".") ? fileName.split(".").pop().toLowerCase() : "";
+  const nowIso = new Date().toISOString();
+
+  const sheetUp = getOrCreateDriveUploadsSheet(ss);
+  const lastR = sheetUp.getLastRow();
+  let updatedRow = null;
+  if (replaceExisting && lastR > 1) {
+    const rows = sheetUp.getRange(2, 1, lastR - 1, 4).getValues();
+    for (let r = 0; r < rows.length; r++) {
+      if (String(rows[r][1]) === driveName && String(rows[r][2]) === folderPath && String(rows[r][3]).toLowerCase() === fileName.toLowerCase()) {
+        updatedRow = r + 2;
+        break;
+      }
+    }
+  }
+  const rowArr = [fileId, driveName, folderPath, fileName, ext, rawBytes.length, fileUrl, uploadedBy, nowIso];
+  if (updatedRow) {
+    sheetUp.getRange(updatedRow, 1, 1, DRIVE_UPLOADS_HEADERS.length).setValues([rowArr]);
+  } else {
+    sheetUp.appendRow(rowArr);
+  }
+
+  return {
+    status: "success",
+    fileId: fileId,
+    url: fileUrl,
+    fileName: fileName,
+    extension: ext,
+    size: rawBytes.length,
+    driveName: driveName,
+    folderPath: folderPath,
+    replaced: replaced,
+    uploadedAt: nowIso
+  };
+}
 
 const DEFAULT_DRIVE_SHEETS_FOLDER_ID = "1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4";
 const DEFAULT_DRIVE_LEGACY_FOLDER_ID = "1o9cDh9tl17dBod7Tq1T_vk_c40pLxA91";
@@ -942,6 +1035,12 @@ function doPost(e) {
       return ContentService.createTextOutput(JSON.stringify(resDrive)).setMimeType(ContentService.MimeType.JSON);
     }
 
+    // -0.7. Upload Real de Arquivos em Bibliotecas de Documentos (com substituição opcional)
+    if (data.action === "upload_drive_file" || data.resource === "drive_uploads") {
+      const resUp = handleUploadDriveFile_(data, ss);
+      return ContentService.createTextOutput(JSON.stringify(resUp)).setMimeType(ContentService.MimeType.JSON);
+    }
+
     // -0.5. Manipulação de Solicitações de Acesso na Nuvem (Portal Web)
     if (data.resource === "access_requests") {
       const sheetReq = getOrCreateAccessRequestsSheet(ss);
@@ -1525,6 +1624,28 @@ function doGet(e) {
     let cfg = null;
     try { cfg = JSON.parse(rawJson || "{}"); } catch (err) {}
     return ContentService.createTextOutput(JSON.stringify({ status: "success", config: cfg })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 0.8. Consulta de Arquivos Enviados via Upload nas Bibliotecas de Documentos
+  if (e && e.parameter && e.parameter.resource === "drive_uploads") {
+    const sheetUp = getOrCreateDriveUploadsSheet(ss);
+    const lastUpRow = sheetUp.getLastRow();
+    if (lastUpRow < 2) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", items: [] })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const valsUp = sheetUp.getRange(2, 1, lastUpRow - 1, DRIVE_UPLOADS_HEADERS.length).getValues();
+    const upItems = valsUp.map(r => ({
+      id: String(r[0] || ""),
+      driveName: String(r[1] || ""),
+      folderPath: String(r[2] || ""),
+      name: String(r[3] || ""),
+      extension: String(r[4] || ""),
+      size: Number(r[5] || 0),
+      webUrl: String(r[6] || ""),
+      lastModifiedBy: String(r[7] || "Equipe Captação"),
+      lastModifiedDateTime: String(r[8] || "")
+    })).filter(it => it.name);
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", items: upItems })).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1. Ação Especial: Disparo ou consulta da Agenda do Google Chat via GET

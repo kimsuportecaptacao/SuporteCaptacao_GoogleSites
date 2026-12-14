@@ -259,3 +259,58 @@ def test_dev_config_site_admin_only_and_live_reflection_e2e():
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
+
+
+def test_drive_upload_overwrite_rbac_and_no_url_modal_e2e(tmp_path):
+    assert PORTAL_HTML.exists(), f"Portal não encontrado em {PORTAL_HTML}"
+    sample_file = tmp_path / "Relatorio_Teste_Upload.xlsx"
+    sample_file.write_bytes(b"PK\x03\x04dummy-xlsx-content")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
+        page.on("console", lambda msg: errors.append(f"CONSOLE.error: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri())
+        page.wait_for_timeout(500)
+        page.evaluate("() => localStorage.clear()")
+        page.reload()
+        page.wait_for_timeout(500)
+
+        # 1. Como Admin (Cleber), abrir biblioteca Metas e verificar Upload + Dropzone visíveis
+        page.evaluate("() => handleMenuClick('metas', 'Metas & OKRs da Equipe')")
+        page.wait_for_timeout(350)
+        assert page.locator("#pane-drive-viewer.active").count() == 1
+        assert page.locator("#btn-upload-drive-file").is_visible(), "Botão Upload deve estar visível para escrita/admin"
+        assert page.locator("#drive-upload-dropzone").is_visible(), "Dropzone deve estar visível para escrita/admin"
+
+        # 2. Fazer upload de um novo arquivo
+        page.set_input_files("#drive-upload-input", str(sample_file))
+        page.wait_for_timeout(350)
+        assert page.locator("#drive-viewer-tbody tr", has_text="Relatorio_Teste_Upload.xlsx").count() == 1
+
+        # 3. Fazer upload do MESMO arquivo -> deve abrir modal in-DOM perguntando se quer substituir
+        page.set_input_files("#drive-upload-input", str(sample_file))
+        page.wait_for_timeout(350)
+        assert page.locator("#modal-drive-upload-overwrite").is_visible(), "Modal de substituição deve abrir para arquivo duplicado"
+        page.locator("#btn-ovw-replace").click()
+        page.wait_for_timeout(300)
+        assert not page.locator("#modal-drive-upload-overwrite").is_visible()
+        assert page.locator("#drive-viewer-tbody tr", has_text="Relatorio_Teste_Upload.xlsx").count() == 1
+
+        # 4. Como Visitante (somente leitura), Upload e Dropzone devem ficar OCULTOS
+        page.select_option("#user-role-select", "leitor")
+        page.wait_for_timeout(300)
+        assert not page.locator("#btn-upload-drive-file").is_visible(), "Visitante não pode ver botão Upload"
+        assert not page.locator("#drive-upload-dropzone").is_visible(), "Visitante não pode ver Dropzone"
+
+        # 5. Garantir que o modal antigo inútil #modal-gsheet-linker NÃO existe mais ao abrir documento
+        page.evaluate("() => handleOpenGoogleSheetsDirect('Metas%20-%202026%20N1.docx', 'Metas - 2026 N1.docx', '')")
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-gsheet-linker").count() == 0, "Modal inútil de colar URL não deve mais existir"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()
+
