@@ -3701,54 +3701,6 @@
       }
     },
     {
-      "id": "PORTAL_1870109B9E0D",
-      "name": "Relatorio_NBA_LAL_at_GSW_20261124.pdf",
-      "type": "file",
-      "extension": "pdf",
-      "mime_type": "application/pdf",
-      "size": 69,
-      "lastModifiedDateTime": "2026-12-04T15:57:40Z",
-      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
-      "webUrl": "reports/nba/Relatorio_NBA_LAL_at_GSW_20261124.pdf",
-      "childCount": null,
-      "fields": {
-        "Data_Hora": "04/12/2026 12:57",
-        "Data_Jogo": "04/12/2026 12:57",
-        "Campeonato": "NBA Regular Season",
-        "Partida": "Los Angeles Lakers @ Golden State Warriors",
-        "Plataforma": "Amazon Prime Video",
-        "Canal": "Amazon Prime Video",
-        "Confiança": "99.9%",
-        "Confianca": "99.9%",
-        "Auditado": true,
-        "Placar": "",
-        "Criado_Por": "svc.captacao",
-        "partida": "Los Angeles Lakers @ Golden State Warriors",
-        "campeonato": "NBA Regular Season",
-        "plataforma": "Amazon Prime Video",
-        "canal": "Amazon Prime Video",
-        "confianca": "99.9%"
-      },
-      "meta": {
-        "Data_Hora": "04/12/2026 12:57",
-        "Data_Jogo": "04/12/2026 12:57",
-        "Campeonato": "NBA Regular Season",
-        "Partida": "Los Angeles Lakers @ Golden State Warriors",
-        "Plataforma": "Amazon Prime Video",
-        "Canal": "Amazon Prime Video",
-        "Confiança": "99.9%",
-        "Confianca": "99.9%",
-        "Auditado": true,
-        "Placar": "",
-        "Criado_Por": "svc.captacao",
-        "partida": "Los Angeles Lakers @ Golden State Warriors",
-        "campeonato": "NBA Regular Season",
-        "plataforma": "Amazon Prime Video",
-        "canal": "Amazon Prime Video",
-        "confianca": "99.9%"
-      }
-    },
-    {
       "id": "PORTAL_15D74D0564C5",
       "name": "Relatorio_NBA_UTA_at_POR_20261203.pdf",
       "type": "file",
@@ -15892,5 +15844,6 @@
         "confianca": "99.0%"
       }
     }
-  ]
+  ],
+  "count": 330
 }

@@ -9566,7 +9566,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const input = document.getElementById("chat-webhook-url-input");
       const webhookUrl = input ? input.value.trim() : "";
       if (!webhookUrl || !webhookUrl.startsWith("http")) {
-        alert("Por favor, cole a URL válida do Webhook do Google Chat gerada no espaço 'Streaming - Gravações'.");
+        showToast("Por favor, cole a URL válida do Webhook do Google Chat gerada no espaço 'Streaming - Gravações'.", "warning");
         if (input) input.focus();
         return;
       }
@@ -11906,14 +11906,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           if (Array.isArray(freshEvents) && freshEvents.length > 0) {
             allEvents = freshEvents;
             renderTable();
-            alert("✅ Portal atualizado com sucesso! Total: " + freshEvents.length + " eventos sincronizados.");
+            showToast("✅ Portal atualizado com sucesso! Total: " + freshEvents.length + " eventos sincronizados.", "success");
           }
         } else {
-          alert("⚠️ Não foi possível obter dados remotos (Status " + resp.status + "). Mantendo dados locais.");
+          showToast("⚠️ Não foi possível obter dados remotos (Status " + resp.status + "). Mantendo dados locais.", "warning");
         }
       } catch (e) {
         console.warn("Erro ao buscar dados remotos:", e);
-        alert("ℹ️ Base local mantida ativa.");
+        showToast("ℹ️ Base local mantida ativa.", "info");
       } finally {
         btn.innerText = originalText;
         btn.disabled = false;
@@ -11948,6 +11948,37 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     // Exposição global explícita no window
     window.showPane = showPane;
     window.selectEscalaMonth = selectEscalaMonth;
+
+    function switchEscalaViewMode(mode) {
+      const exactEl = document.getElementById('escala-view-excel-exact');
+      const cardsEl = document.getElementById('escala-view-cards');
+      const btnExact = document.getElementById('btn-escala-mode-exact');
+      const btnCards = document.getElementById('btn-escala-mode-cards');
+      const isCards = mode === 'cards';
+      if (exactEl) exactEl.style.display = isCards ? 'none' : 'block';
+      if (cardsEl) cardsEl.style.display = isCards ? 'block' : 'none';
+      if (btnExact) btnExact.classList.toggle('active', !isCards);
+      if (btnCards) btnCards.classList.toggle('active', isCards);
+    }
+    window.switchEscalaViewMode = switchEscalaViewMode;
+
+    function setEscalaExcelZoom(val) {
+      const vp = document.getElementById('escala-excel-exact-viewport');
+      const lbl = document.getElementById('escala-zoom-label');
+      if (!vp) return;
+      let pct = 100;
+      if (val === 'auto') {
+        const tbl = vp.querySelector('table');
+        if (tbl && tbl.scrollWidth > vp.clientWidth && vp.clientWidth > 200) {
+          pct = Math.max(55, Math.min(100, Math.floor((vp.clientWidth / tbl.scrollWidth) * 100)));
+        }
+      } else {
+        pct = Math.max(50, Math.min(160, parseInt(val, 10) || 100));
+      }
+      vp.style.zoom = (pct / 100).toString();
+      if (lbl) lbl.textContent = pct + '%';
+    }
+    window.setEscalaExcelZoom = setEscalaExcelZoom;
     window.toggleDarkMode = toggleDarkMode;
     window.onRoleChange = onRoleChange;
     window.sortStreamBy = sortStreamBy;
@@ -14569,6 +14600,20 @@ def generate_portal():
         with open(master_data_path, "r", encoding="utf-8") as f:
             master_data = json.load(f)
     master_data_json_str = json.dumps(master_data, ensure_ascii=False)
+    # Garantir ZERO links residuais para adgbl.sharepoint.com (Regra de Ouro #1)
+    import re
+    master_data_json_str = re.sub(
+        r'https?://adgbl\.sharepoint\.com/sites/suportecaptacao/LogosEmissoras/([^"\'\\]+)',
+        r'assets/logos/\1',
+        master_data_json_str,
+        flags=re.IGNORECASE,
+    )
+    master_data_json_str = re.sub(
+        r'https?://[a-zA-Z0-9.-]*sharepoint\.com[^"\'\\]*',
+        '#',
+        master_data_json_str,
+        flags=re.IGNORECASE,
+    )
 
     # 5b. Mapa global Google Drive / Google Sheets (editável por toda a equipe @ibope.com)
     gdrive_links_path = resolve_config_path(base_dir, "google_drive_links.json")
