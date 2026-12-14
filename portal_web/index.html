@@ -1898,6 +1898,61 @@
     .owner-bell-btn:hover {
       filter: brightness(1.06);
     }
+    .owner-bell-btn.is-idle {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: none;
+      animation: none;
+      font-weight: 600;
+    }
+    .owner-bell-btn.is-idle:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .owner-notif-drawer {
+      display: none;
+      position: fixed;
+      top: 52px;
+      right: 18px;
+      width: 430px;
+      max-width: calc(100vw - 24px);
+      max-height: 78vh;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      z-index: 99995;
+      flex-direction: column;
+      overflow: hidden;
+      color: #0F172A;
+    }
+    .owner-notif-drawer.open {
+      display: flex;
+    }
+    .owner-notif-drawer-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .owner-notif-drawer-body {
+      padding: 12px;
+      overflow-y: auto;
+      max-height: 55vh;
+      background: #F8FAFC;
+    }
+    .owner-notif-drawer-footer {
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     @keyframes pulseOwnerAlert {
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
       50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
@@ -2227,9 +2282,23 @@
     </div>
 
     <div class="suite-nav-right">
-      <button type="button" id="owner-access-requests-bell" class="owner-bell-btn" style="display: none;" onclick="openOwnerRequestsFocus()" title="Solicitações de acesso pendentes para aprovação do Proprietário">
-        🔔 Solicitações (<span id="owner-requests-count">0</span>)
+      <button type="button" id="owner-access-requests-bell" class="owner-bell-btn is-idle" style="display: none;" onclick="toggleOwnerNotifDrawer(event)" title="Central de Notificações de Permissão (Exclusivo Administradores)">
+        🔔 Notificações (<span id="owner-requests-count">0</span>)
       </button>
+      <div id="owner-notif-drawer" class="owner-notif-drawer" role="dialog" aria-label="Notificações de Permissão">
+        <div class="owner-notif-drawer-header">
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700;">🔔 Solicitações de Permissão</div>
+            <div style="font-size: 11px; color: #94A3B8;">Aprovação sincroniza Portal + Google Drive automaticamente</div>
+          </div>
+          <button type="button" onclick="closeOwnerNotifDrawer()" style="background:none; border:none; color:#FFFFFF; font-size:18px; cursor:pointer; line-height:1;">&times;</button>
+        </div>
+        <div id="owner-notif-drawer-body" class="owner-notif-drawer-body"></div>
+        <div class="owner-notif-drawer-footer">
+          <button type="button" class="btn-action btn-action-secondary" style="padding: 5px 10px; font-size: 11.5px;" onclick="syncRbacFromCloud(true)">↺ Verificar Agora</button>
+          <button type="button" class="btn-action btn-action-primary" style="padding: 5px 10px; font-size: 11.5px;" onclick="closeOwnerNotifDrawer(); openOwnerRequestsFocus();">🔐 Abrir Aba Permissões</button>
+        </div>
+      </div>
       <button type="button" id="btn-topbar-request-access" class="req-access-top-btn" style="display: none;" onclick="openRequestAccessModal()" title="Solicitar acesso ou permissão de escrita aos proprietários">
         🔑 Solicitar Acesso
       </button>
@@ -3713,6 +3782,9 @@
           <button class="sp-btn-cmd" onclick="renderPermsTable()">
             <span>↺</span> Atualizar
           </button>
+          <button id="btn-sync-gdrive-perms" class="sp-btn-cmd action-admin-only" onclick="syncDrivePermissionsNow()" title="Aplicar permissões de Leitura/Escrita diretamente nas pastas e planilhas do Google Drive">
+            <span>☁️</span> Sincronizar Google Drive
+          </button>
           <button class="sp-btn-cmd" onclick="exportPermsCSV()">
             <span>📥</span> Exportar CSV
           </button>
@@ -5099,16 +5171,119 @@
       } catch (e) {}
     }
 
+    const SCOPE_TO_DRIVE_KEYS = {
+      procedimentos: ['Procedimentos N1', 'Procedimentos'],
+      documentos: ['Documentos', 'Documentos Compartilhados'],
+      capacitacao: ['Ficha de Capacitação'],
+      tratativa: ['Tratativa de Problemas de Captação'],
+      doctecnicos: ['Documentos Técnicos', 'Documentos Técnicos (PayTV)'],
+      drive_escala: ['Escala', 'Escala de Trabalho'],
+      metas: ['Metas', 'Metas & OKRs'],
+      contratos: ['Contratos'],
+      fornecedores: ['Fornecedores'],
+      projetos: ['Projetos'],
+      sla: ['SLA', 'SLA Interno', 'SLA de Atendimento'],
+      dashboard: ['Dashboard', 'Indicadores'],
+      notificacoes: ['Notificações', 'Análise de Notificações'],
+      backup: ['Backup', 'Validação de Backup'],
+      analisedados: ['Análise de Dados'],
+      falhas: ['Confirmação de Falhas', 'Falhas'],
+      hospedeiros: ['Hospedeiros'],
+      antenistas: ['Antenistas'],
+      remoto: ['Acesso Remoto'],
+      remoto_latam: ['Acesso Remoto'],
+      mapacampeonatos: ['Mapa Campeonatos']
+    };
+
+    function collectWriteDriveFileIdsForScopeMap(scopeMap) {
+      const ids = new Set();
+      try {
+        if (!scopeMap || typeof scopeMap !== 'object') return [];
+        const drivesObj = (typeof SP_MASTER_DATA === 'object' && SP_MASTER_DATA && SP_MASTER_DATA.drives) ? SP_MASTER_DATA.drives : {};
+        const gLinks = (typeof GOOGLE_DRIVE_LINKS === 'object' && GOOGLE_DRIVE_LINKS) ? GOOGLE_DRIVE_LINKS : {};
+
+        const walkItems = (arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach(doc => {
+            if (!doc) return;
+            const name = String(doc.name || doc.Name || doc.Title || '').trim();
+            if (name) {
+              const entry = gLinks[name] || gLinks[name.replace(/\.xlsx?$/i, '')] || gLinks[name.replace(/\s+/g, '_')];
+              if (entry && entry.id) ids.add(entry.id);
+            }
+            if (Array.isArray(doc.children)) walkItems(doc.children);
+          });
+        };
+
+        Object.keys(SCOPE_TO_DRIVE_KEYS).forEach(scopeId => {
+          const lvl = scopeMap[scopeId];
+          if (lvl !== 'write' && lvl !== 'owner') return;
+          const hints = SCOPE_TO_DRIVE_KEYS[scopeId].map(h => h.toLowerCase());
+          Object.keys(drivesObj).forEach(dKey => {
+            const dLow = dKey.toLowerCase();
+            if (hints.some(h => dLow.includes(h) || h.includes(dLow))) {
+              const drv = drivesObj[dKey];
+              if (drv && Array.isArray(drv.items)) walkItems(drv.items);
+            }
+          });
+        });
+      } catch (e) {}
+      return Array.from(ids);
+    }
+
     function pushPermToCloud(item) {
       if (!item || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
       try {
+        const emailVal = String(item.email || '').trim();
+        const writeFileIds = collectWriteDriveFileIdsForScopeMap(item.scope_map || {});
+        const payload = {
+          resource: 'permissions',
+          item: item,
+          drive_sync: {
+            email: emailVal,
+            folder_id: (SITE_CONFIG && SITE_CONFIG.sheetsFolderId) || '1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4',
+            escala_id: (SITE_CONFIG && SITE_CONFIG.escalaSheetId) || '1VOIcgEBtHdtMvd2nS-RzVjNE1BBCgiZGqlSohCk4eIY',
+            write_file_ids: writeFileIds
+          }
+        };
         fetch(getGasApiUrl(), {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ resource: 'permissions', item: item })
+          body: JSON.stringify(payload)
         }).catch(() => {});
       } catch (e) {}
+    }
+
+    async function syncDrivePermissionsNow(emailFilter) {
+      if (!requireOwnerAccess('Sincronizar Google Drive')) return;
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+        showToast("ℹ️ Sincronização com Google Drive disponível apenas no portal publicado (HTTPS).", "info");
+        return;
+      }
+      const btn = document.getElementById("btn-sync-gdrive-perms");
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = "<span>⏳</span> Sincronizando Drive...";
+      }
+      try {
+        const qs = "?action=sync_drive_permissions" + (emailFilter ? "&email=" + encodeURIComponent(emailFilter) : "") + "&t=" + Date.now();
+        const resp = await fetch(getGasApiUrl() + qs);
+        const data = await resp.json().catch(() => null);
+        if (data && data.status === "success") {
+          showToast(`☁️ Google Drive sincronizado: ${data.syncedCount ?? data.total}/${data.total} usuário(s) atualizados com acesso real às planilhas!`, "success");
+        } else {
+          showToast("⚠️ Apps Script ainda não atualizado com DriveApp ou sem resposta JSON. Reimplante a versão mais recente do Apps Script.", "warning");
+        }
+      } catch (e) {
+        showToast("⚠️ Erro ao conectar ao Apps Script para sincronizar Google Drive.", "warning");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml || "<span>☁️</span> Sincronizar Google Drive";
+        }
+      }
     }
 
     function pushAccessRequestToCloud(req) {
@@ -5163,13 +5338,22 @@
         if (reqResp && reqResp.ok) {
           const rData = await reqResp.json().catch(() => null);
           if (rData && rData.status === 'success' && Array.isArray(rData.items) && rData.items.length > 0) {
+            const prevPendingIds = new Set(allAccessRequests.filter(r => r.status === 'pending').map(r => r.id));
+            let newlyArrivedPending = [];
             rData.items.forEach(cr => {
               const idx = allAccessRequests.findIndex(r => r.id === cr.id);
               if (idx >= 0) allAccessRequests[idx] = cr;
-              else allAccessRequests.push(cr);
+              else {
+                allAccessRequests.unshift(cr);
+                if (cr.status === 'pending' && !prevPendingIds.has(cr.id)) newlyArrivedPending.push(cr);
+              }
             });
             saveAccessRequestsToStorage();
             changed = true;
+            if (!forceManual && newlyArrivedPending.length > 0 && isCurrentUserOwner()) {
+              const firstReq = newlyArrivedPending[0];
+              showToast(`🔔 Nova solicitação de acesso: ${firstReq.requesterName} (${firstReq.scopeLabel || firstReq.scopeId})`, "warning");
+            }
           }
         }
         if (changed) {
@@ -5440,6 +5624,8 @@
 
       const bell = document.getElementById("owner-access-requests-bell");
       const bellCount = document.getElementById("owner-requests-count");
+      const drawer = document.getElementById("owner-notif-drawer");
+      const drawerBody = document.getElementById("owner-notif-drawer-body");
       const alertBar = document.getElementById("owner-pending-alert-bar");
       const alertText = document.getElementById("owner-pending-alert-text");
       const alertActions = document.getElementById("owner-pending-alert-actions");
@@ -5449,15 +5635,58 @@
 
       if (!isOwner) {
         if (bell) bell.style.display = "none";
+        if (drawer) drawer.classList.remove("open");
         if (alertBar) alertBar.style.display = "none";
         if (reqPanel) reqPanel.style.display = "none";
         return;
       }
 
       if (bell) {
-        bell.style.display = pending.length > 0 ? "inline-flex" : "none";
+        bell.style.display = "inline-flex";
+        bell.classList.toggle("is-idle", pending.length === 0);
       }
       if (bellCount) bellCount.innerText = pending.length;
+
+      if (drawerBody) {
+        if (allAccessRequests.length === 0) {
+          drawerBody.innerHTML = `<div style="text-align:center; padding:22px 10px; color:#64748B; font-size:12.5px;">✅ Nenhuma solicitação de permissão pendente.<br><span style="font-size:11px;">Quando um colaborador solicitar acesso, a notificação aparecerá aqui em tempo real.</span></div>`;
+        } else {
+          const ordered = [
+            ...allAccessRequests.filter(r => r.status === 'pending'),
+            ...allAccessRequests.filter(r => r.status !== 'pending').slice(0, 5)
+          ];
+          drawerBody.innerHTML = ordered.map(r => {
+            const scMeta = getScopeMeta(r.scopeId);
+            const lvlTxt = LEVEL_LABEL[r.requestedLevel] || r.requestedLevel;
+            const dtStr = formatDate(r.createdAt);
+            const isPend = r.status === 'pending';
+            const pill = isPend
+              ? `<span class="badge" style="background:#FEF3C7; color:#92400E;">⏳ Pendente</span>`
+              : (r.status === 'approved'
+                ? `<span class="badge" style="background:#DCFCE7; color:#166534;">✅ Aprovado</span>`
+                : `<span class="badge" style="background:#FEE2E2; color:#991B1B;">❌ Recusado</span>`);
+            const btns = isPend ? `
+              <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-action" style="background:#059669; color:#fff; padding:4px 9px; font-size:11px;" onclick="approveAccessRequest('${r.id}')">✅ Aprovar (+ Drive)</button>
+                <button type="button" class="btn-action btn-action-secondary" style="padding:4px 9px; font-size:11px;" onclick="closeOwnerNotifDrawer(); openEditPermForRequest('${r.id}')">✏️ Ajustar</button>
+                <button type="button" class="btn-action" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5; padding:4px 9px; font-size:11px;" onclick="rejectAccessRequest('${r.id}')">❌ Recusar</button>
+              </div>
+            ` : `<div style="font-size:11px; color:#64748B; margin-top:4px;">Por ${r.reviewedBy || 'Proprietário'} em ${formatDate(r.reviewedAt)}</div>`;
+            return `
+              <div style="background:#FFFFFF; border:1px solid ${isPend ? '#FDE68A' : '#E2E8F0'}; border-left:3px solid ${isPend ? '#D97706' : '#94A3B8'}; border-radius:6px; padding:10px 11px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <b style="font-size:12.5px; color:#0F172A;">${r.requesterName}</b>
+                  ${pill}
+                </div>
+                <div style="font-size:11px; color:#64748B;">${r.requesterEmail} &bull; ${dtStr}</div>
+                <div style="font-size:12px; color:#334155; margin-top:4px;">Solicitou <b>${lvlTxt}</b> em <b>${scMeta.label}</b></div>
+                ${r.reason ? `<div style="font-size:11px; color:#475569; margin-top:3px; font-style:italic;">"${r.reason}"</div>` : ''}
+                ${btns}
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
       if (alertBar) {
         if (pending.length > 0) {
@@ -5528,8 +5757,36 @@
       }
     }
 
+    function toggleOwnerNotifDrawer(event) {
+      if (event) event.stopPropagation();
+      if (!isCurrentUserOwner()) return;
+      const drawer = document.getElementById('owner-notif-drawer');
+      if (!drawer) {
+        openOwnerRequestsFocus();
+        return;
+      }
+      renderOwnerAccessAlerts();
+      drawer.classList.toggle('open');
+    }
+
+    function closeOwnerNotifDrawer() {
+      const drawer = document.getElementById('owner-notif-drawer');
+      if (drawer) drawer.classList.remove('open');
+    }
+
+    document.addEventListener('click', function(ev) {
+      const drawer = document.getElementById('owner-notif-drawer');
+      const bell = document.getElementById('owner-access-requests-bell');
+      if (drawer && drawer.classList.contains('open')) {
+        if (!drawer.contains(ev.target) && (!bell || !bell.contains(ev.target))) {
+          drawer.classList.remove('open');
+        }
+      }
+    });
+
     function openOwnerRequestsFocus() {
       if (!isCurrentUserOwner()) return;
+      closeOwnerNotifDrawer();
       showPane('permissoes', '🔐 Permissões');
       const panel = document.getElementById('owner-requests-panel');
       if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -10867,7 +11124,7 @@ administrative session:i:1
       renderOwnerAccessAlerts();
       renderPermsTable();
       onRoleChange();
-      showToast(`✅ Acesso aprovado para '${req.requesterName}' em ${req.scopeLabel} (${LEVEL_LABEL[lvl]})!`, "success");
+      showToast(`✅ Acesso aprovado para '${req.requesterName}' em ${req.scopeLabel} (${LEVEL_LABEL[lvl]}) e sincronizado no Google Drive!`, "success");
     }
 
     function rejectAccessRequest(reqId) {
@@ -11701,6 +11958,20 @@ administrative session:i:1
     window.rejectAccessRequest = rejectAccessRequest;
     window.openEditPermForRequest = openEditPermForRequest;
     window.openOwnerRequestsFocus = openOwnerRequestsFocus;
+    window.toggleOwnerNotifDrawer = toggleOwnerNotifDrawer;
+    window.closeOwnerNotifDrawer = closeOwnerNotifDrawer;
+    window.syncDrivePermissionsNow = syncDrivePermissionsNow;
+
+    // Auto-polling de notificações de acesso para Administradores (a cada 30s)
+    if (window.location.protocol !== 'file:') {
+      setInterval(() => {
+        try {
+          if (typeof isCurrentUserOwner === 'function' && isCurrentUserOwner() && document.visibilityState === 'visible') {
+            syncRbacFromCloud(false);
+          }
+        } catch (e) {}
+      }, 30000);
+    }
     window.getPaneAccessLevel = getPaneAccessLevel;
     window.isCurrentUserOwner = isCurrentUserOwner;
     window.openAutonomousDocViewer = openAutonomousDocViewer;

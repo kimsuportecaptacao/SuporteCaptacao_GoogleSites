@@ -37,8 +37,11 @@ def test_rbac_scope_editor_maria_simone_and_access_requests_e2e():
         assert maria_row.locator(".rbac-scope-cell-btn").count() == 1
         assert maria_row.locator("button", has_text="Editar").count() == 1
 
-        # Verificar que alertas de solicitação NÃO aparecem sem solicitações pendentes
-        assert not page.locator("#owner-access-requests-bell").is_visible()
+        # Verificar que o sino de notificações fica sempre visível para Admin (em estado idle com 0), e o banner de alerta só aparece com pendências
+        assert page.locator("#owner-access-requests-bell").is_visible()
+        assert "is-idle" in (page.locator("#owner-access-requests-bell").get_attribute("class") or "")
+        assert page.locator("#owner-requests-count").inner_text().strip() == "0"
+        assert page.locator("#btn-sync-gdrive-perms").is_visible()
         assert not page.locator("#owner-pending-alert-bar").is_visible()
 
         # 2. Abrir o seletor da coluna "Escopo" direto na linha da Maria Simone e confirmar que lista TODO o conteúdo do site (47 itens)
@@ -111,12 +114,14 @@ def test_rbac_scope_editor_maria_simone_and_access_requests_e2e():
 
         page.locator("#owner-access-requests-bell").click()
         page.wait_for_timeout(300)
-        assert page.locator("#pane-permissoes.active").count() == 1
-        assert page.locator("#owner-requests-panel").is_visible()
-        page.locator("#owner-requests-list button", has_text="Aprovar").first.click()
+        assert page.locator("#owner-notif-drawer.open").is_visible(), "Drawer de notificações do Admin deve abrir ao clicar no sino"
+        assert "Maria Simone" in page.locator("#owner-notif-drawer-body").inner_text()
+        page.locator("#owner-notif-drawer-body button", has_text="Aprovar").first.click()
         page.wait_for_timeout(300)
 
-        assert not page.locator("#owner-access-requests-bell").is_visible()
+        assert page.locator("#owner-access-requests-bell").is_visible()
+        assert "is-idle" in (page.locator("#owner-access-requests-bell").get_attribute("class") or "")
+        assert page.locator("#owner-requests-count").inner_text().strip() == "0"
         assert not page.locator("#owner-pending-alert-bar").is_visible()
 
         # 6. Testar que a aprovação refletiu de fato em Painel de Ocorrências para Maria Simone + persiste no reload!

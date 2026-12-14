@@ -38,6 +38,8 @@ function onOpen() {
       .addSeparator()
       .addItem("📢 Enviar Agenda de Transmissões para o Google Chat", "menuEnviarAgendaGoogleChat")
       .addItem("⏰ Configurar Disparo Diário Automático (09:00)", "configurarDisparoDiarioAgenda")
+      .addSeparator()
+      .addItem("☁️ Sincronizar Permissões Reais no Google Drive", "sincronizarPermissoesGoogleDrive")
       .addToUi();
   } catch (e) {
     // Modo headless / sem UI
@@ -261,6 +263,221 @@ function getOrCreateRedmineSheet(ss) {
 const PERMISSIONS_HEADERS = ["id", "name", "type", "email", "sp_role", "google_role", "scope", "cargo", "scope_map_json", "updated_at"];
 const ACCESS_REQ_HEADERS = ["id", "requesterName", "requesterEmail", "requesterCurrentRole", "scopeId", "scopeLabel", "requestedLevel", "reason", "status", "createdAt", "reviewedBy", "reviewedAt"];
 const SITE_CONFIG_HEADERS = ["key", "config_json", "updated_at", "updated_by"];
+
+const DEFAULT_DRIVE_SHEETS_FOLDER_ID = "1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4";
+const DEFAULT_DRIVE_LEGACY_FOLDER_ID = "1o9cDh9tl17dBod7Tq1T_vk_c40pLxA91";
+const DEFAULT_ESCALA_SHEET_ID = "1VOIcgEBtHdtMvd2nS-RzVjNE1BBCgiZGqlSohCk4eIY";
+const DRIVE_SCOPE_IDS = [
+  "procedimentos", "documentos", "capacitacao", "tratativa", "doctecnicos",
+  "drive_escala", "metas", "contratos", "fornecedores", "projetos",
+  "sla", "dashboard", "notificacoes", "backup", "analisedados", "falhas",
+  "hospedeiros", "antenistas", "remoto", "remoto_latam", "mapacampeonatos"
+];
+
+function extractDriveId_(val) {
+  const s = String(val || "").trim();
+  if (!s) return "";
+  const m = s.match(/\/(?:d|folders)\/([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  return s;
+}
+
+function applyDriveAccessToEntity_(entity, email, targetRole) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  if (!entity || !cleanEmail || !cleanEmail.includes("@")) {
+    return { ok: false, action: "skipped", reason: "invalid_entity_or_email" };
+  }
+  try {
+    const owner = entity.getOwner();
+    if (owner && String(owner.getEmail() || "").trim().toLowerCase() === cleanEmail) {
+      return { ok: true, action: "owner_unchanged" };
+    }
+  } catch (eOwner) {}
+
+  try {
+    const editors = entity.getEditors().map(u => String(u.getEmail() || "").trim().toLowerCase());
+    const viewers = entity.getViewers().map(u => String(u.getEmail() || "").trim().toLowerCase());
+    const isEd = editors.indexOf(cleanEmail) >= 0;
+    const isVw = viewers.indexOf(cleanEmail) >= 0;
+
+    if (targetRole === "editor") {
+      if (!isEd) {
+        entity.addEditor(cleanEmail);
+        return { ok: true, action: "added_editor" };
+      }
+      return { ok: true, action: "already_editor" };
+    }
+    if (targetRole === "viewer") {
+      if (isEd) {
+        try { entity.removeEditor(cleanEmail); } catch (eRem) {}
+      }
+      if (!isVw) {
+        entity.addViewer(cleanEmail);
+        return { ok: true, action: isEd ? "downgraded_to_viewer" : "added_viewer" };
+      }
+      return { ok: true, action: "already_viewer" };
+    }
+    // targetRole === "none"
+    let removed = false;
+    if (isEd) { try { entity.removeEditor(cleanEmail); removed = true; } catch (e1) {} }
+    if (isVw) { try { entity.removeViewer(cleanEmail); removed = true; } catch (e2) {} }
+    return { ok: true, action: removed ? "removed_access" : "already_none" };
+  } catch (err) {
+    return { ok: false, action: "error", error: String(err) };
+  }
+}
+
+function syncUserGoogleDrivePermissions(item, driveSyncHint, ssOverride) {
+  const email = String((item && item.email) || (driveSyncHint && driveSyncHint.email) || "").trim().toLowerCase();
+  if (!email || !email.includes("@") || email === "-") {
+    return { synced: false, email: email, reason: "no_valid_email" };
+  }
+
+  const ss = ssOverride || SpreadsheetApp.getActiveSpreadsheet();
+  const cfg = loadPortalFlowConfig(ss);
+  const sheetsFolderId = extractDriveId_((driveSyncHint && driveSyncHint.folder_id) || cfg.sheetsFolderId || DEFAULT_DRIVE_SHEETS_FOLDER_ID);
+  const legacyFolderId = extractDriveId_(cfg.legacyFolderId || DEFAULT_DRIVE_LEGACY_FOLDER_ID);
+  const escalaSheetId = extractDriveId_((driveSyncHint && driveSyncHint.escala_id) || cfg.escalaSheetId || DEFAULT_ESCALA_SHEET_ID);
+
+  let scopeMap = (item && item.scope_map) || {};
+  if (typeof scopeMap === "string") {
+    try { scopeMap = JSON.parse(scopeMap || "{}"); } catch (e) { scopeMap = {}; }
+  }
+
+  const spRoleLow = String((item && item.sp_role) || "").toLowerCase();
+  const gRoleLow = String((item && item.google_role) || "").toLowerCase();
+  const isOwner = gRoleLow.includes("admin") || spRoleLow.includes("propriet") || Object.keys(scopeMap).some(k => scopeMap[k] === "owner");
+
+  const writeScopes = DRIVE_SCOPE_IDS.filter(k => scopeMap[k] === "write" || scopeMap[k] === "owner");
+  const readScopes = DRIVE_SCOPE_IDS.filter(k => scopeMap[k] === "read");
+
+  let folderRole = "none";
+  if (isOwner || writeScopes.length >= 2) {
+    folderRole = "editor";
+  } else if (writeScopes.length === 1) {
+    const hintIds = (driveSyncHint && Array.isArray(driveSyncHint.write_file_ids)) ? driveSyncHint.write_file_ids : [];
+    folderRole = (hintIds.length > 0 && hintIds.length <= 40) ? "viewer" : "editor";
+  } else if (readScopes.length > 0 || gRoleLow.includes("leitor") || gRoleLow.includes("operador")) {
+    folderRole = "viewer";
+  }
+
+  const escalaLvl = scopeMap.escala || (isOwner ? "owner" : (gRoleLow.includes("operador") ? "write" : "read"));
+  const escalaRole = (escalaLvl === "owner" || escalaLvl === "write") ? "editor" : (escalaLvl === "read" ? "viewer" : "none");
+
+  const report = {
+    synced: true,
+    email: email,
+    folderRole: folderRole,
+    escalaRole: escalaRole,
+    folderResult: null,
+    legacyResult: null,
+    escalaResult: null,
+    filesUpdated: 0,
+    errors: []
+  };
+
+  // 1. Pasta principal de planilhas editáveis (propaga automaticamente para as 295 planilhas filhas)
+  if (sheetsFolderId) {
+    try {
+      const folder = DriveApp.getFolderById(sheetsFolderId);
+      report.folderResult = applyDriveAccessToEntity_(folder, email, folderRole);
+      if (!report.folderResult.ok) report.errors.push("folder:" + (report.folderResult.error || report.folderResult.reason));
+    } catch (eF) {
+      report.errors.push("folder_open:" + String(eF));
+    }
+  }
+
+  // 2. Pasta pai Legacy (garante navegação sem bloqueio quando usuário tem qualquer acesso)
+  if (legacyFolderId && folderRole !== "none") {
+    try {
+      const legacyFolder = DriveApp.getFolderById(legacyFolderId);
+      report.legacyResult = applyDriveAccessToEntity_(legacyFolder, email, isOwner ? "editor" : "viewer");
+    } catch (eL) {
+      report.errors.push("legacy_open:" + String(eL));
+    }
+  }
+
+  // 3. Planilha Escala de Trabalho 2026 (controle independente via scope_map.escala)
+  if (escalaSheetId) {
+    try {
+      const escalaFile = DriveApp.getFileById(escalaSheetId);
+      report.escalaResult = applyDriveAccessToEntity_(escalaFile, email, escalaRole);
+      if (!report.escalaResult.ok) report.errors.push("escala:" + (report.escalaResult.error || report.escalaResult.reason));
+    } catch (eE) {
+      report.errors.push("escala_open:" + String(eE));
+    }
+  }
+
+  // 4. Arquivos específicos (quando usuário tem escrita apenas em 1 escopo específico ou arquivos avulsos)
+  const writeFileIds = (driveSyncHint && Array.isArray(driveSyncHint.write_file_ids)) ? driveSyncHint.write_file_ids : [];
+  if (folderRole !== "editor" && writeFileIds.length > 0) {
+    const capped = writeFileIds.slice(0, 40);
+    capped.forEach(rawId => {
+      const fid = extractDriveId_(rawId);
+      if (!fid || fid === escalaSheetId) return;
+      try {
+        const f = DriveApp.getFileById(fid);
+        const r = applyDriveAccessToEntity_(f, email, "editor");
+        if (r.ok) report.filesUpdated++;
+        else report.errors.push("file_" + fid + ":" + (r.error || r.reason));
+      } catch (eFile) {
+        report.errors.push("file_open_" + fid + ":" + String(eFile));
+      }
+    });
+  }
+
+  report.synced = report.errors.length === 0;
+  return report;
+}
+
+function syncAllUsersGoogleDrivePermissions(emailFilter) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheetPerm = getOrCreatePermissionsSheet(ss);
+  const lastR = sheetPerm.getLastRow();
+  if (lastR < 2) {
+    return { status: "success", total: 0, results: [] };
+  }
+  const vals = sheetPerm.getRange(2, 1, lastR - 1, PERMISSIONS_HEADERS.length).getValues();
+  const filterLow = String(emailFilter || "").trim().toLowerCase();
+  const results = [];
+
+  vals.forEach(r => {
+    const email = String(r[3] || "").trim().toLowerCase();
+    if (!email || !email.includes("@")) return;
+    if (filterLow && email !== filterLow) return;
+    let parsedMap = {};
+    try { parsedMap = JSON.parse(r[8] || "{}"); } catch (e) {}
+    const item = {
+      id: String(r[0] || ""),
+      name: String(r[1] || ""),
+      type: String(r[2] || "Usuário"),
+      email: email,
+      sp_role: String(r[4] || ""),
+      google_role: String(r[5] || ""),
+      scope_map: parsedMap
+    };
+    results.push(syncUserGoogleDrivePermissions(item, null, ss));
+  });
+
+  return {
+    status: "success",
+    total: results.length,
+    syncedCount: results.filter(x => x.synced).length,
+    results: results
+  };
+}
+
+function sincronizarPermissoesGoogleDrive() {
+  const res = syncAllUsersGoogleDrivePermissions();
+  try {
+    SpreadsheetApp.getUi().alert(
+      "☁️ Google Drive Sincronizado",
+      `Permissões reais aplicadas no Google Drive para ${res.syncedCount}/${res.total} usuário(s) cadastrados em Permissoes_RBAC.`,
+      SpreadsheetApp.getUi().ButtonSet.OK
+    );
+  } catch (e) {}
+  return res;
+}
 
 function getOrCreateSiteConfigSheet(ss) {
   let sheet = ss.getSheetByName("Config_Portal");
@@ -680,6 +897,7 @@ function doPost(e) {
         }
       }
       const nowIso = new Date().toISOString();
+      const driveSyncResults = [];
       itemsList.forEach(item => {
         const keyId = String(item.id || item.email || item.name || "").trim();
         const emailVal = String(item.email || "-").trim();
@@ -702,8 +920,26 @@ function doPost(e) {
           sheetPerm.appendRow(rowArr);
           rowByKey[keyId.toLowerCase()] = sheetPerm.getLastRow();
         }
+        if (data.skip_drive_sync !== true && emailVal && emailVal.includes("@")) {
+          try {
+            driveSyncResults.push(syncUserGoogleDrivePermissions(item, data.drive_sync || null, ss));
+          } catch (eDrive) {
+            driveSyncResults.push({ synced: false, email: emailVal, errors: [String(eDrive)] });
+          }
+        }
       });
-      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "permissions", total: itemsList.length })).setMimeType(ContentService.MimeType.JSON);
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        resource: "permissions",
+        total: itemsList.length,
+        drive_sync: driveSyncResults
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.8. Sincronização Sob Demanda de Permissões Reais no Google Drive (Pasta + Planilhas)
+    if (data.action === "sync_drive_permissions") {
+      const resDrive = syncAllUsersGoogleDrivePermissions(data.email || "");
+      return ContentService.createTextOutput(JSON.stringify(resDrive)).setMimeType(ContentService.MimeType.JSON);
     }
 
     // -0.5. Manipulação de Solicitações de Acesso na Nuvem (Portal Web)
@@ -1307,6 +1543,12 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action === "send_indicadores_perdas") {
     const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(e.parameter.webhook_url, e.parameter.sheet_id, e.parameter.teams_webhook_url);
     return ContentService.createTextOutput(JSON.stringify(resInd)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 1.4. Sincronização sob demanda das Permissões Reais no Google Drive (via GET)
+  if (e && e.parameter && e.parameter.action === "sync_drive_permissions") {
+    const resDrive = syncAllUsersGoogleDrivePermissions(e.parameter.email || "");
+    return ContentService.createTextOutput(JSON.stringify(resDrive)).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1.5. Consulta da Lista Redmine (47 Colunas PascalCase - API REST PowerShell / Cássio)
