@@ -264,6 +264,110 @@ const PERMISSIONS_HEADERS = ["id", "name", "type", "email", "sp_role", "google_r
 const ACCESS_REQ_HEADERS = ["id", "requesterName", "requesterEmail", "requesterCurrentRole", "scopeId", "scopeLabel", "requestedLevel", "reason", "status", "createdAt", "reviewedBy", "reviewedAt"];
 const SITE_CONFIG_HEADERS = ["key", "config_json", "updated_at", "updated_by"];
 const DRIVE_UPLOADS_HEADERS = ["id", "driveName", "folderPath", "fileName", "extension", "size", "url", "uploadedBy", "uploadedAt"];
+const GENERIC_LISTS_HEADERS = ["listName", "itemId", "itemJson", "updatedBy", "updatedAt", "deleted"];
+const AUDIT_LOG_HEADERS = ["id", "timestamp", "actor", "actorEmail", "action", "target", "details"];
+const RECYCLE_BIN_HEADERS = ["id", "sourceType", "sourceName", "itemId", "itemName", "itemJson", "deletedBy", "deletedAt", "restored"];
+
+function getOrCreateSheetWithHeaders_(ss, sheetName, headers) {
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sheet.getRange(1, 1, 1, headers.length).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function logPortalAudit_(ss, actor, actorEmail, action, target, details) {
+  try {
+    const sh = getOrCreateSheetWithHeaders_(ss, "Auditoria_Portal", AUDIT_LOG_HEADERS);
+    sh.appendRow([
+      "aud_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      new Date().toISOString(),
+      String(actor || "Sistema"),
+      String(actorEmail || "-"),
+      String(action || ""),
+      String(target || ""),
+      String(details || "")
+    ]);
+  } catch (e) {}
+}
+
+function handleCreateDriveFolder_(data, ss) {
+  const folderName = String(data.folderName || "").trim();
+  const driveName = String(data.driveName || "Documentos").trim();
+  const folderPath = String(data.folderPath || "").trim();
+  const createdBy = String(data.createdBy || "Equipe Captação").trim();
+  if (!folderName) return { status: "error", message: "Nome da pasta obrigatório." };
+
+  const cfg = loadPortalFlowConfig(ss);
+  const rootFolderId = extractDriveId_(cfg.sheetsFolderId || DEFAULT_DRIVE_SHEETS_FOLDER_ID);
+  let targetFolder = getOrCreateSubfolder_(DriveApp.getFolderById(rootFolderId), driveName);
+  if (folderPath) {
+    folderPath.split("/").forEach(seg => { if (seg && seg.trim()) targetFolder = getOrCreateSubfolder_(targetFolder, seg.trim()); });
+  }
+  const newFolder = getOrCreateSubfolder_(targetFolder, folderName);
+  const nowIso = new Date().toISOString();
+  const sheetUp = getOrCreateDriveUploadsSheet(ss);
+  sheetUp.appendRow([newFolder.getId(), driveName, folderPath, folderName, "folder", 0, newFolder.getUrl(), createdBy, nowIso]);
+  logPortalAudit_(ss, createdBy, data.actorEmail || "-", "create_folder", driveName + (folderPath ? "/" + folderPath : ""), folderName);
+  return { status: "success", folderId: newFolder.getId(), url: newFolder.getUrl(), folderName: folderName };
+}
+
+function handleRenameDriveItem_(data, ss) {
+  const itemId = String(data.itemId || "").trim();
+  const oldName = String(data.oldName || "").trim();
+  const newName = String(data.newName || "").trim();
+  const driveName = String(data.driveName || "").trim();
+  const actor = String(data.updatedBy || "Equipe Captação").trim();
+  if (!newName) return { status: "error", message: "Novo nome obrigatório." };
+
+  let driveRenamed = false;
+  if (itemId && itemId.length >= 15 && !itemId.startsWith("up_") && !itemId.startsWith("fld_")) {
+    try {
+      DriveApp.getFileById(itemId).setName(newName);
+      driveRenamed = true;
+    } catch (e1) {
+      try {
+        DriveApp.getFolderById(itemId).setName(newName);
+        driveRenamed = true;
+      } catch (e2) {}
+    }
+  }
+  const sheetUp = getOrCreateDriveUploadsSheet(ss);
+  const lr = sheetUp.getLastRow();
+  if (lr > 1) {
+    const vals = sheetUp.getRange(2, 1, lr - 1, 4).getValues();
+    for (let r = 0; r < vals.length; r++) {
+      if ((itemId && String(vals[r][0]) === itemId) || (oldName && String(vals[r][3]).toLowerCase() === oldName.toLowerCase() && String(vals[r][1]) === driveName)) {
+        sheetUp.getRange(r + 2, 4).setValue(newName);
+        break;
+      }
+    }
+  }
+  logPortalAudit_(ss, actor, data.actorEmail || "-", "rename_item", driveName || "Biblioteca", `${oldName} -> ${newName}`);
+  return { status: "success", itemId: itemId, oldName: oldName, newName: newName, driveRenamed: driveRenamed };
+}
+
+function handleUploadListAttachment_(data, ss) {
+  const listName = String(data.listName || "Lista").trim();
+  const itemId = String(data.itemId || "").trim();
+  const fileName = String(data.fileName || "anexo").trim();
+  const mimeType = String(data.mimeType || "application/octet-stream").trim();
+  const base64Data = String(data.base64Data || "").trim();
+  const uploadedBy = String(data.uploadedBy || "Equipe Captação").trim();
+  if (!base64Data) return { status: "error", message: "Conteúdo base64 ausente." };
+
+  const cfg = loadPortalFlowConfig(ss);
+  const rootFolderId = extractDriveId_(cfg.sheetsFolderId || DEFAULT_DRIVE_SHEETS_FOLDER_ID);
+  const attachRoot = getOrCreateSubfolder_(DriveApp.getFolderById(rootFolderId), "Anexos_Listas");
+  const listFolder = getOrCreateSubfolder_(attachRoot, listName);
+  const bytes = Utilities.base64Decode(base64Data);
+  const file = listFolder.createFile(Utilities.newBlob(bytes, mimeType, fileName));
+  logPortalAudit_(ss, uploadedBy, data.actorEmail || "-", "upload_attachment", `${listName} #${itemId}`, fileName);
+  return { status: "success", fileId: file.getId(), url: file.getUrl(), fileName: fileName, size: bytes.length };
+}
 
 function getOrCreateDriveUploadsSheet(ss) {
   let sheet = ss.getSheetByName("Drive_Uploads");
@@ -1274,7 +1378,97 @@ function doPost(e) {
     // -0.7. Upload Real de Arquivos em Bibliotecas de Documentos (com substituição opcional)
     if (data.action === "upload_drive_file" || data.resource === "drive_uploads") {
       const resUp = handleUploadDriveFile_(data, ss);
+      logPortalAudit_(ss, data.uploadedBy || "Equipe", data.actorEmail || "-", data.replaceExisting ? "replace_file" : "upload_file", data.driveName || "Drive", data.fileName || "");
       return ContentService.createTextOutput(JSON.stringify(resUp)).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.68. Criar Nova Pasta / Renomear / Anexo de Lista
+    if (data.action === "create_drive_folder") {
+      return ContentService.createTextOutput(JSON.stringify(handleCreateDriveFolder_(data, ss))).setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === "rename_drive_item") {
+      return ContentService.createTextOutput(JSON.stringify(handleRenameDriveItem_(data, ss))).setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === "upload_list_attachment") {
+      return ContentService.createTextOutput(JSON.stringify(handleUploadListAttachment_(data, ss))).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.65. Persistência na Nuvem para TODAS as 46 Listas Genéricas
+    if (data.resource === "generic_list") {
+      const shGen = getOrCreateSheetWithHeaders_(ss, "Listas_Genericas_Sync", GENERIC_LISTS_HEADERS);
+      const listName = String(data.listName || "").trim();
+      const itemsList = Array.isArray(data.items) ? data.items : [data.item || data];
+      const updatedBy = String(data.updatedBy || "Equipe Captação").trim();
+      const nowIso = new Date().toISOString();
+      const lr = shGen.getLastRow();
+      const rowByKey = {};
+      if (lr > 1) {
+        const existing = shGen.getRange(2, 1, lr - 1, 2).getValues();
+        for (let r = 0; r < existing.length; r++) {
+          rowByKey[String(existing[r][0]) + "::" + String(existing[r][1])] = r + 2;
+        }
+      }
+      itemsList.forEach(it => {
+        const lName = String(it.listName || listName).trim();
+        const itemId = String(it.id || it.itemId || ("item_" + Date.now())).trim();
+        if (!lName || !itemId) return;
+        const rowArr = [lName, itemId, JSON.stringify(it), updatedBy, nowIso, it._deleted ? "SIM" : "NÃO"];
+        const k = lName + "::" + itemId;
+        if (rowByKey[k]) {
+          shGen.getRange(rowByKey[k], 1, 1, GENERIC_LISTS_HEADERS.length).setValues([rowArr]);
+        } else {
+          shGen.appendRow(rowArr);
+          rowByKey[k] = shGen.getLastRow();
+        }
+      });
+      logPortalAudit_(ss, updatedBy, data.actorEmail || "-", "edit_list", listName || "Lista", `${itemsList.length} item(ns) salvo(s)`);
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "generic_list", listName: listName, total: itemsList.length })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.62. Log de Auditoria na Nuvem
+    if (data.resource === "audit_log") {
+      logPortalAudit_(ss, data.actor || "Admin", data.actorEmail || "-", data.actionType || data.action || "event", data.target || "", data.details || "");
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "audit_log" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -0.60. Lixeira Centralizada na Nuvem
+    if (data.resource === "recycle_bin") {
+      const shBin = getOrCreateSheetWithHeaders_(ss, "Lixeira_Portal", RECYCLE_BIN_HEADERS);
+      const binAction = String(data.action || "add").toLowerCase();
+      if (binAction === "clear") {
+        if (shBin.getLastRow() > 1) shBin.getRange(2, 1, shBin.getLastRow() - 1, RECYCLE_BIN_HEADERS.length).clearContent();
+        logPortalAudit_(ss, data.actor || "Admin", data.actorEmail || "-", "empty_recycle_bin", "Lixeira", "Lixeira esvaziada");
+        return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "recycle_bin", action: "clear" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      if (binAction === "restore" && data.id) {
+        const lr = shBin.getLastRow();
+        if (lr > 1) {
+          const ids = shBin.getRange(2, 1, lr - 1, 1).getValues();
+          for (let r = 0; r < ids.length; r++) {
+            if (String(ids[r][0]) === String(data.id)) {
+              shBin.getRange(r + 2, 9).setValue("SIM");
+              break;
+            }
+          }
+        }
+        logPortalAudit_(ss, data.actor || "Admin", data.actorEmail || "-", "restore_item", "Lixeira", String(data.itemName || data.id));
+        return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "recycle_bin", action: "restore", id: data.id })).setMimeType(ContentService.MimeType.JSON);
+      }
+      const item = data.item || data;
+      const binId = String(item.id || ("bin_" + Date.now()));
+      shBin.appendRow([
+        binId,
+        String(item.sourceType || "drive"),
+        String(item.sourceName || ""),
+        String(item.itemId || ""),
+        String(item.itemName || ""),
+        JSON.stringify(item.itemData || {}),
+        String(item.deletedBy || "Equipe Captação"),
+        String(item.deletedAt || new Date().toISOString()),
+        "NÃO"
+      ]);
+      logPortalAudit_(ss, item.deletedBy || "Equipe", data.actorEmail || "-", "delete_item", String(item.sourceName || "Portal"), String(item.itemName || item.itemId || ""));
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", resource: "recycle_bin", id: binId })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // -0.5. Manipulação de Solicitações de Acesso na Nuvem (Portal Web)
@@ -1892,6 +2086,57 @@ function doGet(e) {
       lastModifiedDateTime: String(r[8] || "")
     })).filter(it => it.name);
     return ContentService.createTextOutput(JSON.stringify({ status: "success", items: upItems })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 0.85. Consulta de Todas as 46 Listas Genéricas Salvas na Nuvem
+  if (e && e.parameter && e.parameter.resource === "generic_list") {
+    const shGen = getOrCreateSheetWithHeaders_(ss, "Listas_Genericas_Sync", GENERIC_LISTS_HEADERS);
+    const lr = shGen.getLastRow();
+    if (lr < 2) return ContentService.createTextOutput(JSON.stringify({ status: "success", items: [] })).setMimeType(ContentService.MimeType.JSON);
+    const vals = shGen.getRange(2, 1, lr - 1, GENERIC_LISTS_HEADERS.length).getValues();
+    const filterList = String(e.parameter.listName || "").trim();
+    const out = [];
+    vals.forEach(r => {
+      const lName = String(r[0] || "").trim();
+      if (!lName) return;
+      if (filterList && lName !== filterList) return;
+      let parsed = {};
+      try { parsed = JSON.parse(r[2] || "{}"); } catch (err) {}
+      out.push({ listName: lName, itemId: String(r[1] || ""), item: parsed, updatedBy: String(r[3] || ""), updatedAt: String(r[4] || ""), deleted: String(r[5] || "") === "SIM" });
+    });
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", items: out })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 0.87. Consulta do Log de Auditoria na Nuvem
+  if (e && e.parameter && e.parameter.resource === "audit_log") {
+    const shAud = getOrCreateSheetWithHeaders_(ss, "Auditoria_Portal", AUDIT_LOG_HEADERS);
+    const lr = shAud.getLastRow();
+    if (lr < 2) return ContentService.createTextOutput(JSON.stringify({ status: "success", items: [] })).setMimeType(ContentService.MimeType.JSON);
+    const startRow = Math.max(2, lr - 299);
+    const vals = shAud.getRange(startRow, 1, lr - startRow + 1, AUDIT_LOG_HEADERS.length).getValues();
+    const out = vals.map(r => ({
+      id: String(r[0] || ""), timestamp: String(r[1] || ""), actor: String(r[2] || ""),
+      actorEmail: String(r[3] || ""), action: String(r[4] || ""), target: String(r[5] || ""), details: String(r[6] || "")
+    })).filter(x => x.id).reverse();
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", items: out })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 0.89. Consulta da Lixeira Centralizada na Nuvem
+  if (e && e.parameter && e.parameter.resource === "recycle_bin") {
+    const shBin = getOrCreateSheetWithHeaders_(ss, "Lixeira_Portal", RECYCLE_BIN_HEADERS);
+    const lr = shBin.getLastRow();
+    if (lr < 2) return ContentService.createTextOutput(JSON.stringify({ status: "success", items: [] })).setMimeType(ContentService.MimeType.JSON);
+    const vals = shBin.getRange(2, 1, lr - 1, RECYCLE_BIN_HEADERS.length).getValues();
+    const out = vals.map(r => {
+      let dataObj = {};
+      try { dataObj = JSON.parse(r[5] || "{}"); } catch (err) {}
+      return {
+        id: String(r[0] || ""), sourceType: String(r[1] || "drive"), sourceName: String(r[2] || ""),
+        itemId: String(r[3] || ""), itemName: String(r[4] || ""), itemData: dataObj,
+        deletedBy: String(r[6] || ""), deletedAt: String(r[7] || ""), restored: String(r[8] || "") === "SIM"
+      };
+    }).filter(x => x.id && !x.restored).reverse();
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", items: out })).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1. Ação Especial: Disparo ou consulta da Agenda do Google Chat via GET

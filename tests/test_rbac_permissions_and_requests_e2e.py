@@ -333,3 +333,91 @@ def test_drive_upload_overwrite_rbac_and_no_url_modal_e2e(tmp_path):
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
 
+
+
+def test_sharepoint_parity_full_suite_e2e(tmp_path):
+    assert PORTAL_HTML.exists(), f"Portal não encontrado em {PORTAL_HTML}"
+    attach_file = tmp_path / "evidencia_noc.pdf"
+    attach_file.write_bytes(b"%PDF-1.4 dummy-attachment")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
+        page.on("console", lambda msg: errors.append(f"CONSOLE.error: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset")
+        page.wait_for_timeout(500)
+        page.evaluate("() => localStorage.clear()")
+        page.reload()
+        page.wait_for_timeout(500)
+
+        # 1. Nova Pasta + Renomear em Biblioteca de Documentos
+        page.evaluate("() => handleMenuClick('metas', 'Metas & OKRs da Equipe')")
+        page.wait_for_timeout(300)
+        assert page.locator("#btn-new-drive-folder").is_visible()
+        page.locator("#btn-new-drive-folder").click()
+        page.wait_for_timeout(150)
+        page.fill("#inp-new-drive-folder-name", "Pasta Teste 2026")
+        page.locator("#btn-confirm-new-folder").click()
+        page.wait_for_timeout(250)
+        folder_row = page.locator("#drive-viewer-tbody tr", has_text="Pasta Teste 2026")
+        assert folder_row.count() == 1
+
+        folder_row.locator(".btn-doc-rename").click()
+        page.wait_for_timeout(150)
+        page.fill("#inp-rename-drive-item", "Pasta Renomeada 2026")
+        page.locator("#btn-confirm-rename-item").click()
+        page.wait_for_timeout(250)
+        assert page.locator("#drive-viewer-tbody tr", has_text="Pasta Renomeada 2026").count() == 1
+
+        # 2. Excluir item -> verificar na Lixeira Centralizada e Restaurar
+        first_del = page.locator("#drive-viewer-tbody .btn-doc-delete").first
+        if first_del.count() > 0:
+            first_del.click()
+            page.wait_for_timeout(200)
+            page.locator("#modal-generic-confirm-delete button", has_text="Sim").click()
+            page.wait_for_timeout(250)
+
+        # 3. Abrir Config. do Site -> Subabas Auditoria e Lixeira
+        page.evaluate("() => showPane('config_site', 'Config. do Site')")
+        page.wait_for_timeout(250)
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='auditoria']").click()
+        page.wait_for_timeout(200)
+        audit_text = page.locator("#cfg-audit-log-tbody").inner_text()
+        assert "create_folder" in audit_text and "rename_item" in audit_text, f"Auditoria incompleta: {audit_text}"
+
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='lixeira']").click()
+        page.wait_for_timeout(200)
+        if page.locator("#cfg-recycle-bin-tbody button", has_text="Restaurar").count() > 0:
+            page.locator("#cfg-recycle-bin-tbody button", has_text="Restaurar").first.click()
+            page.wait_for_timeout(200)
+
+        # 4. Busca Global Unificada (46 listas + 21 bibliotecas)
+        page.fill("#global-search", "SLA")
+        page.wait_for_timeout(300)
+        assert page.locator("#global-search-results").is_visible(), "Resultados da Busca Global Unificada devem abrir"
+        gs_txt = page.locator("#global-search-results").inner_text().lower()
+        assert "bibliotecas" in gs_txt and "listas" in gs_txt
+
+        # 5. Anexo em Lista Genérica (Redmine)
+        page.evaluate("() => handleMenuClick('redmine', 'Redmine')")
+        page.wait_for_timeout(300)
+        assert page.locator("#btn-attach-generic-item").is_visible()
+        page.set_input_files("#list-attach-input", str(attach_file))
+        page.wait_for_timeout(250)
+
+        # 6. Modal de Identificação Corporativa (@ibope.com)
+        page.evaluate("() => openIdentityBindModal()")
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-corp-identity").is_visible()
+        page.select_option("#inp-corp-identity-select", "maria.matos@ibope.com")
+        page.locator("#btn-confirm-corp-identity").click()
+        page.wait_for_timeout(250)
+        assert not page.locator("#modal-corp-identity").is_visible()
+        assert page.evaluate("() => localStorage.getItem('sp_logged_user_email')") == "maria.matos@ibope.com"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()
+

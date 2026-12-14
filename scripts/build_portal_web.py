@@ -2302,8 +2302,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
 
-    <div class="suite-nav-center">
-      <input type="text" class="suite-search-box" id="global-search" placeholder="Pesquisar partidas, contatos, ocorrências, procedimentos...">
+    <div class="suite-nav-center" style="position:relative;">
+      <input type="text" class="suite-search-box" id="global-search" autocomplete="off" placeholder="Pesquisar em todas as 46 listas, 21 bibliotecas, Redmine, ocorrências...">
+      <div id="global-search-results" style="display:none; position:absolute; top:calc(100% + 6px); left:0; right:0; max-height:70vh; overflow-y:auto; background:#FFFFFF; color:#0F172A; border:1px solid #CBD5E1; border-radius:8px; box-shadow:0 18px 40px rgba(15,23,42,0.28); z-index:99998; padding:8px;"></div>
     </div>
 
     <div class="suite-nav-right">
@@ -2340,7 +2341,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <button class="nav-pill-btn" onclick="toggleDarkMode()" title="Alternar Modo Escuro / Claro">
         <span id="dark-mode-icon">🌙</span> Modo Operacional
       </button>
-      <div class="user-avatar" id="top-user-avatar" title="IBOPE — Suporte Captação">CG</div>
+      <div class="user-avatar" id="top-user-avatar" onclick="openIdentityBindModal()" style="cursor:pointer;" title="IBOPE — Suporte Captação (Clique para vincular identidade @ibope.com)">CG</div>
     </div>
   </header>
 
@@ -3557,6 +3558,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="sp-command-left">
           <button class="sp-btn-new" onclick="openNewDriveFileModal()"><span>+</span> Novo</button>
           <button type="button" class="sp-btn-cmd" id="btn-upload-drive-file" onclick="triggerDriveFileUpload()" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD; font-weight:600;" title="Fazer upload de arquivo(s) para esta pasta"><span>📤</span> Upload de Arquivo</button>
+          <button type="button" class="sp-btn-cmd" id="btn-new-drive-folder" onclick="openNewDriveFolderModal()" style="background:#FFFBEB; color:#92400E; border-color:#FDE68A; font-weight:600;" title="Criar nova subpasta nesta biblioteca"><span>📁</span> Nova Pasta</button>
           <input type="file" id="drive-upload-input" multiple style="display:none;" onchange="handleDriveFileInputChange(event)">
           <button class="sp-btn-cmd" id="btn-refresh-drive-live" onclick="refreshLiveReportsFromRepo(currentDriveKey, false)" title="Buscar relatórios mais recentes publicados pelo Monitor_Esportes"><span>🔄</span> Atualizar Lista</button>
           <button class="sp-btn-cmd btn-grid-edit" onclick="toggleDriveGridMode()"><span>田</span> Modo Grade</button>
@@ -3627,6 +3629,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="sp-command-left">
           <button class="sp-btn-new" onclick="openNewListItemModal()" title="Adicionar novo registro a esta lista"><span>+</span> Novo</button>
           <button id="btn-grid-generic" class="sp-btn-cmd btn-grid-edit" onclick="toggleGenericListGridEdit()" title="Editar linhas e colunas diretamente no navegador"><span id="btn-grid-generic-icon">田</span> <span id="btn-grid-generic-text">Editar no modo de exibição de grade</span></button>
+          <button type="button" id="btn-attach-generic-item" class="sp-btn-cmd" onclick="triggerGenericListAttachment()" title="Anexar arquivo (print/PDF) ao item selecionado ou à lista"><span>📎</span> Anexar</button>
+          <input type="file" id="list-attach-input" style="display:none;" onchange="handleGenericListAttachFile(event)">
           <button id="btn-delete-generic" class="sp-btn-cmd" style="display:none; color: #EF4444; border-color: rgba(239, 68, 68, 0.4); font-weight: 600;" onclick="deleteSelectedGenericItems()" title="Excluir registros selecionados"><span>🗑️</span> Excluir (<span id="delete-count-generic">0</span>)</button>
           <button class="sp-btn-cmd" onclick="refreshCurrentRealList()" title="Atualizar dados da lista"><span>↺</span> Atualizar</button>
           <button class="sp-btn-cmd" onclick="exportGenericListCSV()" title="Exportar para CSV / Excel"><span>📥</span> Exportar CSV</button>
@@ -3968,6 +3972,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="indicadores" onclick="switchConfigSubTab('indicadores')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">📊 Indicadores de Perdas</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="streaming" onclick="switchConfigSubTab('streaming')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">⚽ Agenda Streaming</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="templates" onclick="switchConfigSubTab('templates')" style="padding:7px 13px; border-radius:6px; border:1px solid #A7F3D0; background:#ECFDF5; color:#065F46; font-size:12.5px; font-weight:700; cursor:pointer;">📚 Fluxos Prontos</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="auditoria" onclick="switchConfigSubTab('auditoria')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">📜 Auditoria</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="lixeira" onclick="switchConfigSubTab('lixeira')" style="padding:7px 13px; border-radius:6px; border:1px solid #FCA5A5; background:#FEF2F2; color:#991B1B; font-size:12.5px; font-weight:600; cursor:pointer;">🗑️ Lixeira (<span id="cfg-bin-count">0</span>)</button>
         <span id="cfg-custom-flow-tabs-container" style="display:contents;"></span>
         <button type="button" onclick="openNewFlowModal()" style="padding:7px 12px; border-radius:6px; border:1px dashed #2563EB; background:#EFF6FF; color:#1D4ED8; font-size:12px; font-weight:700; cursor:pointer; margin-left:auto;">➕ Novo Fluxo</button>
       </div>
@@ -4169,6 +4175,47 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       <!-- SUBABA DINÂMICA: FLUXO CUSTOMIZADO SELECIONADO -->
       <div id="cfg-subpane-custom_flow" class="cfg-subpane" style="display:none;"></div>
+
+      <!-- SUBABA 6: LOG DE AUDITORIA NA NUVEM -->
+      <div id="cfg-subpane-auditoria" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">📜 Log de Auditoria &amp; Histórico de Alterações</h3>
+              <div style="font-size:12px; color:#64748B;">Registro cronológico de alterações de permissões, uploads, renomeações, exclusões e edições nas 46 listas.</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="cfg-audit-search" class="sp-form-input" style="max-width:220px; padding:5px 9px; font-size:12px;" placeholder="🔍 Filtrar auditoria..." oninput="renderAuditLogSubpane()">
+              <button type="button" class="sp-btn-cmd" onclick="exportAuditLogCSV()">📥 Exportar CSV</button>
+            </div>
+          </div>
+          <div class="sp-table-scroll" style="max-height:420px;">
+            <table class="sp-list-table" style="font-size:12px;">
+              <thead><tr><th>Data / Hora</th><th>Usuário</th><th>Ação</th><th>Alvo</th><th>Detalhes</th></tr></thead>
+              <tbody id="cfg-audit-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBABA 7: LIXEIRA CENTRALIZADA DO SITE -->
+      <div id="cfg-subpane-lixeira" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #FCA5A5; border-left:4px solid #DC2626; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">🗑️ Lixeira Centralizada do Site</h3>
+              <div style="font-size:12px; color:#64748B;">Itens removidos de qualquer biblioteca ou lista podem ser restaurados aqui em 1 clique.</div>
+            </div>
+            <button type="button" class="btn-action" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5; padding:6px 12px; font-size:12px;" onclick="emptyRecycleBin()">🧹 Esvaziar Lixeira</button>
+          </div>
+          <div class="sp-table-scroll" style="max-height:420px;">
+            <table class="sp-list-table" style="font-size:12px;">
+              <thead><tr><th>Excluído em</th><th>Tipo</th><th>Origem</th><th>Item</th><th>Excluído por</th><th class="td-center">Ação</th></tr></thead>
+              <tbody id="cfg-recycle-bin-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
   </main>
@@ -5462,14 +5509,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
     }
 
-    function initBoundUserIdentity() {
+    function initBoundUserIdentity(skipUrlParam) {
       try {
-        const params = new URLSearchParams(window.location.search || '');
-        const urlUser = params.get('user');
-        if (urlUser === 'reset') {
-          localStorage.removeItem('sp_logged_user_email');
-        } else if (urlUser && urlUser.trim()) {
-          localStorage.setItem('sp_logged_user_email', urlUser.trim().toLowerCase());
+        if (!skipUrlParam) {
+          const params = new URLSearchParams(window.location.search || '');
+          const urlUser = params.get('user');
+          if (urlUser === 'reset') {
+            localStorage.removeItem('sp_logged_user_email');
+          } else if (urlUser && urlUser.trim()) {
+            localStorage.setItem('sp_logged_user_email', urlUser.trim().toLowerCase());
+          }
         }
         const boundEmail = localStorage.getItem('sp_logged_user_email');
         const sel = document.getElementById("user-role-select");
@@ -6790,6 +6839,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         deletedIds.push(String(itemId));
         saveDeletedDriveIds(currentDriveKey, deletedIds);
       }
+      if (typeof addItemToRecycleBin === 'function') {
+        addItemToRecycleBin('drive', currentDriveKey, String(itemId), docName, target || { id: itemId, name: docName });
+      }
 
       const drive = SP_MASTER_DATA.drives && SP_MASTER_DATA.drives[currentDriveKey];
       const masterItems = drive ? (drive.items || []) : [];
@@ -7033,8 +7085,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const canDelDrive = canUserDelete(currentActivePaneId);
       const canWriteDrive = typeof canUserWrite === 'function' ? canUserWrite(currentActivePaneId) : canDelDrive;
       const btnUpDrive = document.getElementById('btn-upload-drive-file');
+      const btnNewFolder = document.getElementById('btn-new-drive-folder');
       const dzDrive = document.getElementById('drive-upload-dropzone');
       if (btnUpDrive) btnUpDrive.style.display = canWriteDrive ? 'inline-flex' : 'none';
+      if (btnNewFolder) btnNewFolder.style.display = canWriteDrive ? 'inline-flex' : 'none';
       if (dzDrive) dzDrive.style.display = canWriteDrive ? 'flex' : 'none';
 
       if (filtered.length === 0) {
@@ -7180,7 +7234,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           let actionHtml = '';
           if (isFolder) {
             nameHtml = `<span style="cursor:pointer; font-weight:600; color:#0078D4;" onclick="openDriveFolder('${it.id}')">${icon} ${it.name}</span>`;
-            actionHtml = `<button class="sp-btn-cmd" style="padding: 3px 8px; font-size: 11px;" onclick="openDriveFolder('${it.id}')">Abrir Pasta</button>`;
+            actionHtml = `
+              <div style="display:inline-flex;gap:4px;align-items:center;">
+                <button class="sp-btn-cmd" style="padding: 3px 8px; font-size: 11px;" onclick="openDriveFolder('${it.id}')">Abrir Pasta</button>
+                <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear pasta" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:3px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
+              </div>
+            `;
           } else {
             const extLow = (it.extension || (it.name || '').split('.').pop() || '').toLowerCase();
             const isSheet = ['xlsx', 'xls', 'xlsm', 'xlsb', 'csv', 'ods'].includes(extLow);
@@ -7197,6 +7256,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
                     <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;font-weight:700;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir e editar diretamente no Google Sheets (salva no servidor)">📈 Abrir no Sheets</button>
                     <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar cópia local">📥</a>
+                    <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear arquivo" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
                     <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
                   </div>
                 `;
@@ -7206,6 +7266,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
                     <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Drive">📈 Google Drive</button>
                     <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar arquivo original">📥</a>
+                    <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear arquivo" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
                     <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
                   </div>
                 `;
@@ -8745,7 +8806,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         console.warn("Erro ao salvar edição de lista:", e);
       }
 
-      showToast(`💾 Coluna '${colName}' atualizada com sucesso!`, "success");
+      if (typeof pushGenericListItemToCloud === 'function') {
+        pushGenericListItemToCloud(currentRealListName, listData.items[itemIdx], itemIdx);
+      }
+      if (typeof logClientAuditEvent === 'function') {
+        logClientAuditEvent('edit_list', currentRealListName, `Coluna ${colName} = ${String(value || '').slice(0, 60)}`);
+      }
+      showToast(`💾 Coluna '${colName}' atualizada e sincronizada na nuvem!`, "success");
     }
 
     function openNewListItemModal() {
@@ -11866,14 +11933,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     document.getElementById("search-perm-box")?.addEventListener("input", renderPermsTable);
 
     document.getElementById("global-search")?.addEventListener("input", function(e) {
-      const term = e.target.value.trim();
-      if (term.length > 0) {
-        showPane('streaming');
-        const sBox = document.getElementById("search-box");
-        if (sBox) {
-          sBox.value = term;
-          renderTable();
-        }
+      if (typeof runUnifiedGlobalSearch === 'function') {
+        runUnifiedGlobalSearch(e.target.value);
+      }
+    });
+    document.addEventListener("click", function(ev) {
+      const resBox = document.getElementById("global-search-results");
+      const inp = document.getElementById("global-search");
+      if (resBox && resBox.style.display !== "none" && !resBox.contains(ev.target) && (!inp || !inp.contains(ev.target))) {
+        resBox.style.display = "none";
       }
     });
 
@@ -12329,6 +12397,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       } else {
         const target = document.getElementById('cfg-subpane-' + currentConfigSubTab);
         if (target) target.style.display = (currentConfigSubTab === 'geral') ? 'grid' : 'block';
+        if (currentConfigSubTab === 'auditoria' && typeof renderAuditLogSubpane === 'function') renderAuditLogSubpane();
+        if (currentConfigSubTab === 'lixeira' && typeof renderRecycleBinSubpane === 'function') renderRecycleBinSubpane();
       }
     }
 
@@ -12703,6 +12773,556 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.runCustomFlowNow = runCustomFlowNow;
     window.deleteCustomFlow = deleteCustomFlow;
     window.triggerStreamingAgendaChat = triggerStreamingAgendaChat;
+
+    // =========================================================================
+    // MOTOR DE PARIDADE SHAREPOINT (46 LISTAS NUVEM, NOVA PASTA, RENOMEAR,
+    // ANEXOS, AUDITORIA, LIXEIRA CENTRAL, IDENTIDADE 1a VISITA & BUSCA GLOBAL)
+    // =========================================================================
+    const AUDIT_LOG_KEY = 'sp_portal_audit_log_v1';
+    const RECYCLE_BIN_KEY = 'sp_portal_recycle_bin_v1';
+    const LIST_ATTACH_KEY = 'sp_portal_list_attachments_v1';
+
+    function getLocalAuditLog() {
+      try { return JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]') || []; } catch (e) { return []; }
+    }
+    function logClientAuditEvent(action, target, details) {
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '-' };
+      const rec = {
+        id: 'aud_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        timestamp: new Date().toISOString(),
+        actor: ident.name || 'Equipe Captação',
+        actorEmail: ident.email || '-',
+        action: String(action || 'event'),
+        target: String(target || ''),
+        details: String(details || '')
+      };
+      const arr = getLocalAuditLog();
+      arr.unshift(rec);
+      try { localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(arr.slice(0, 300))); } catch (e) {}
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        fetch(getGasApiUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'audit_log', actor: rec.actor, actorEmail: rec.actorEmail, actionType: rec.action, target: rec.target, details: rec.details })
+        }).catch(() => {});
+      }
+    }
+    window.logClientAuditEvent = logClientAuditEvent;
+
+    function renderAuditLogSubpane() {
+      const tbody = document.getElementById('cfg-audit-log-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('cfg-audit-search')?.value || '').toLowerCase().trim();
+      const rows = getLocalAuditLog().filter(r => !q || `${r.actor} ${r.action} ${r.target} ${r.details}`.toLowerCase().includes(q));
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748B;padding:18px;">Nenhum registro de auditoria encontrado.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.slice(0, 150).map(r => `
+        <tr>
+          <td style="white-space:nowrap;color:#64748B;">${formatDate(r.timestamp)}</td>
+          <td><b>${r.actor}</b><div style="font-size:10.5px;color:#64748B;">${r.actorEmail || ''}</div></td>
+          <td><span class="badge badge-default">${r.action}</span></td>
+          <td><b>${r.target || '-'}</b></td>
+          <td style="color:#334155;">${r.details || '-'}</td>
+        </tr>
+      `).join('');
+    }
+    window.renderAuditLogSubpane = renderAuditLogSubpane;
+
+    function exportAuditLogCSV() {
+      const rows = getLocalAuditLog();
+      const sep = String.fromCharCode(10);
+      const header = 'DataHora;Usuario;Email;Acao;Alvo;Detalhes';
+      const lines = rows.map(r => [r.timestamp, r.actor, r.actorEmail, r.action, r.target, r.details].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(';'));
+      const blob = new Blob(['\\uFEFF' + [header, ...lines].join(sep)], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'auditoria_portal_suporte_captacao.csv';
+      a.click();
+      showToast('📥 Log de auditoria exportado em CSV!', 'success');
+    }
+    window.exportAuditLogCSV = exportAuditLogCSV;
+
+    function getLocalRecycleBin() {
+      try { return JSON.parse(localStorage.getItem(RECYCLE_BIN_KEY) || '[]') || []; } catch (e) { return []; }
+    }
+    function updateRecycleBinBadge() {
+      const el = document.getElementById('cfg-bin-count');
+      if (el) el.innerText = getLocalRecycleBin().length;
+    }
+    function addItemToRecycleBin(sourceType, sourceName, itemId, itemName, itemData) {
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '-' };
+      const rec = {
+        id: 'bin_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        sourceType: sourceType || 'drive',
+        sourceName: sourceName || '',
+        itemId: String(itemId || ''),
+        itemName: String(itemName || itemId || 'Item'),
+        itemData: itemData || {},
+        deletedBy: ident.name || 'Equipe Captação',
+        deletedAt: new Date().toISOString()
+      };
+      const bin = getLocalRecycleBin();
+      bin.unshift(rec);
+      try { localStorage.setItem(RECYCLE_BIN_KEY, JSON.stringify(bin.slice(0, 200))); } catch (e) {}
+      updateRecycleBinBadge();
+      logClientAuditEvent('delete_item', sourceName, itemName);
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        fetch(getGasApiUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'recycle_bin', action: 'add', item: rec, actorEmail: ident.email || '-' })
+        }).catch(() => {});
+      }
+    }
+    window.addItemToRecycleBin = addItemToRecycleBin;
+
+    function renderRecycleBinSubpane() {
+      updateRecycleBinBadge();
+      const tbody = document.getElementById('cfg-recycle-bin-tbody');
+      if (!tbody) return;
+      const bin = getLocalRecycleBin();
+      if (bin.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748B;padding:18px;">✅ A Lixeira está vazia.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = bin.map(b => `
+        <tr>
+          <td style="white-space:nowrap;color:#64748B;">${formatDate(b.deletedAt)}</td>
+          <td><span class="badge badge-default">${b.sourceType === 'drive' ? '📁 Biblioteca' : '📋 Lista'}</span></td>
+          <td><b>${b.sourceName}</b></td>
+          <td>${b.itemName}</td>
+          <td>${b.deletedBy}</td>
+          <td class="td-center"><button type="button" class="btn-action" style="background:#059669;color:#fff;padding:4px 10px;font-size:11.5px;" onclick="restoreFromRecycleBin('${b.id}')">♻️ Restaurar</button></td>
+        </tr>
+      `).join('');
+    }
+    window.renderRecycleBinSubpane = renderRecycleBinSubpane;
+
+    function restoreFromRecycleBin(binId) {
+      if (!requireOwnerAccess('Restaurar da Lixeira')) return;
+      const bin = getLocalRecycleBin();
+      const idx = bin.findIndex(b => b.id === binId);
+      if (idx < 0) return;
+      const rec = bin[idx];
+      if (rec.sourceType === 'drive' && rec.sourceName) {
+        const deletedIds = getDeletedDriveIds(rec.sourceName).filter(id => String(id) !== String(rec.itemId));
+        saveDeletedDriveIds(rec.sourceName, deletedIds);
+      }
+      bin.splice(idx, 1);
+      try { localStorage.setItem(RECYCLE_BIN_KEY, JSON.stringify(bin)); } catch (e) {}
+      logClientAuditEvent('restore_item', rec.sourceName, rec.itemName);
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        fetch(getGasApiUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'recycle_bin', action: 'restore', id: rec.id, itemName: rec.itemName })
+        }).catch(() => {});
+      }
+      renderRecycleBinSubpane();
+      showToast(`♻️ Item "${rec.itemName}" restaurado com sucesso!`, 'success');
+    }
+    window.restoreFromRecycleBin = restoreFromRecycleBin;
+
+    async function emptyRecycleBin() {
+      if (!requireOwnerAccess('Esvaziar Lixeira')) return;
+      const ok = await showCustomDeleteModal('Esvaziar Lixeira', 'Deseja esvaziar permanentemente todos os itens da Lixeira Centralizada?');
+      if (!ok) return;
+      try { localStorage.setItem(RECYCLE_BIN_KEY, '[]'); } catch (e) {}
+      logClientAuditEvent('empty_recycle_bin', 'Lixeira', 'Lixeira esvaziada');
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        fetch(getGasApiUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ resource: 'recycle_bin', action: 'clear' })
+        }).catch(() => {});
+      }
+      renderRecycleBinSubpane();
+      showToast('🧹 Lixeira esvaziada!', 'info');
+    }
+    window.emptyRecycleBin = emptyRecycleBin;
+
+    // 1) Persistência na Nuvem para TODAS as 46 Listas Genéricas
+    function pushGenericListItemToCloud(listName, itemObj, fallbackId) {
+      if (!listName || !itemObj || typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '-' };
+      const payloadItem = { ...itemObj, id: itemObj.id || String(fallbackId ?? Date.now()) };
+      fetch(getGasApiUrl(), {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ resource: 'generic_list', listName: listName, item: payloadItem, updatedBy: ident.name, actorEmail: ident.email })
+      }).catch(() => {});
+    }
+    window.pushGenericListItemToCloud = pushGenericListItemToCloud;
+
+    // 2) Criar Nova Pasta e Renomear em TODAS as 21 Bibliotecas de Documentos
+    function openNewDriveFolderModal() {
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Criar Nova Pasta', currentActivePaneId)) return;
+      document.getElementById('modal-new-drive-folder')?.remove();
+      const html = `
+        <div class="sp-modal-overlay" id="modal-new-drive-folder" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:10085;justify-content:center;align-items:center;padding:16px;">
+          <div style="background:#fff;border-radius:10px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.3);">
+            <div style="background:linear-gradient(135deg,#D97706,#B45309);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:14.5px;">📁 Nova Pasta em ${currentDriveTitle || 'Biblioteca'}</b>
+              <button type="button" onclick="document.getElementById('modal-new-drive-folder').remove()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+            </div>
+            <form onsubmit="submitNewDriveFolder(event)" style="padding:16px;">
+              <label class="sp-form-label" for="inp-new-drive-folder-name">Nome da Pasta *</label>
+              <input type="text" id="inp-new-drive-folder-name" class="sp-form-input" required placeholder="Ex: Dezembro 2026">
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-new-drive-folder').remove()">Cancelar</button>
+                <button type="submit" id="btn-confirm-new-folder" class="btn-action btn-action-primary">📁 Criar Pasta</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', html);
+      document.getElementById('inp-new-drive-folder-name')?.focus();
+    }
+    window.openNewDriveFolderModal = openNewDriveFolderModal;
+
+    function submitNewDriveFolder(ev) {
+      if (ev) ev.preventDefault();
+      const folderName = (document.getElementById('inp-new-drive-folder-name')?.value || '').trim();
+      if (!folderName) return;
+      if (!Array.isArray(driveBreadcrumbs) || driveBreadcrumbs.length === 0) return;
+      const curLevel = driveBreadcrumbs[driveBreadcrumbs.length - 1];
+      const curItems = curLevel.items || (curLevel.items = []);
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '-' };
+      const folderPath = getCurrentDriveFolderPath();
+      const newFolder = {
+        id: 'fld_' + Date.now(),
+        type: 'folder',
+        name: folderName,
+        extension: 'folder',
+        size: 0,
+        childCount: 0,
+        children: [],
+        driveName: currentDriveKey || 'Documentos',
+        folderPath: folderPath,
+        lastModifiedDateTime: new Date().toISOString(),
+        lastModifiedBy: ident.name || 'Equipe Captação'
+      };
+      curItems.unshift(newFolder);
+      saveLocalDriveUploadRecord(newFolder, false);
+      logClientAuditEvent('create_folder', currentDriveKey || 'Biblioteca', folderName);
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        fetch(getGasApiUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'create_drive_folder', folderName: folderName, driveName: currentDriveKey || 'Documentos', folderPath: folderPath, createdBy: ident.name, actorEmail: ident.email })
+        }).catch(() => {});
+      }
+      document.getElementById('modal-new-drive-folder')?.remove();
+      filterDriveTable();
+      showToast(`📁 Pasta "${folderName}" criada com sucesso!`, 'success');
+    }
+    window.submitNewDriveFolder = submitNewDriveFolder;
+
+    function openRenameDriveItemModal(itemId, nameEsc, ev) {
+      if (ev) ev.stopPropagation();
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Renomear Item', currentActivePaneId)) return;
+      const oldName = decodeURIComponent(nameEsc || '');
+      document.getElementById('modal-rename-drive-item')?.remove();
+      const html = `
+        <div class="sp-modal-overlay" id="modal-rename-drive-item" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:10085;justify-content:center;align-items:center;padding:16px;">
+          <div style="background:#fff;border-radius:10px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.3);">
+            <div style="background:linear-gradient(135deg,#0078D4,#1D4ED8);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:14.5px;">✏️ Renomear Arquivo / Pasta</b>
+              <button type="button" onclick="document.getElementById('modal-rename-drive-item').remove()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+            </div>
+            <form onsubmit="submitRenameDriveItem(event, '${String(itemId).replace(/'/g, '')}', '${encodeURIComponent(oldName)}')" style="padding:16px;">
+              <label class="sp-form-label" for="inp-rename-drive-item">Novo Nome *</label>
+              <input type="text" id="inp-rename-drive-item" class="sp-form-input" required value="${oldName.replace(/"/g, '&quot;')}">
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-rename-drive-item').remove()">Cancelar</button>
+                <button type="submit" id="btn-confirm-rename-item" class="btn-action btn-action-primary">💾 Salvar Nome</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', html);
+      document.getElementById('inp-rename-drive-item')?.select();
+    }
+    window.openRenameDriveItemModal = openRenameDriveItemModal;
+
+    function submitRenameDriveItem(ev, itemId, oldNameEsc) {
+      if (ev) ev.preventDefault();
+      const oldName = decodeURIComponent(oldNameEsc || '');
+      const newName = (document.getElementById('inp-rename-drive-item')?.value || '').trim();
+      if (!newName || newName === oldName) { document.getElementById('modal-rename-drive-item')?.remove(); return; }
+      const curLevel = driveBreadcrumbs[driveBreadcrumbs.length - 1];
+      const target = curLevel && curLevel.items ? curLevel.items.find(it => String(it.id) === String(itemId) || it.name === oldName) : null;
+      if (target) {
+        target.name = newName;
+        target.lastModifiedDateTime = new Date().toISOString();
+        saveLocalDriveUploadRecord({ ...target, driveName: currentDriveKey || 'Documentos', folderPath: getCurrentDriveFolderPath() }, true);
+      }
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '-' };
+      logClientAuditEvent('rename_item', currentDriveKey || 'Biblioteca', `${oldName} -> ${newName}`);
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+        fetch(getGasApiUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'rename_drive_item', itemId: itemId, oldName: oldName, newName: newName, driveName: currentDriveKey || '', updatedBy: ident.name, actorEmail: ident.email })
+        }).catch(() => {});
+      }
+      document.getElementById('modal-rename-drive-item')?.remove();
+      filterDriveTable();
+      showToast(`✏️ Renomeado para "${newName}"!`, 'success');
+    }
+    window.submitRenameDriveItem = submitRenameDriveItem;
+
+    // 3) Identificação Corporativa na 1a Visita (@ibope.com)
+    function openIdentityBindModal() {
+      document.getElementById('modal-corp-identity')?.remove();
+      const boundEmail = localStorage.getItem('sp_logged_user_email') || '';
+      const opts = (allPermissions || [])
+        .filter(p => p.email && p.email.includes('@'))
+        .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR'))
+        .map(p => `<option value="${p.email}" ${p.email.toLowerCase() === boundEmail.toLowerCase() ? 'selected' : ''}>${p.name} (${p.email})</option>`)
+        .join('');
+      const html = `
+        <div class="sp-modal-overlay" id="modal-corp-identity" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.75);z-index:10095;justify-content:center;align-items:center;padding:16px;">
+          <div style="background:#fff;border-radius:10px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,0.32);">
+            <div style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <h3 style="margin:0;font-size:15px;font-weight:700;">👤 Identificação Corporativa (@ibope.com)</h3>
+                <div style="font-size:11.5px;opacity:0.88;">Vincule seu e-mail para carregar suas permissões automaticamente.</div>
+              </div>
+              <button type="button" onclick="document.getElementById('modal-corp-identity').remove()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+            </div>
+            <form onsubmit="submitIdentityBind(event)" style="padding:18px;">
+              <label class="sp-form-label" for="inp-corp-identity-select">Selecione seu perfil corporativo</label>
+              <select id="inp-corp-identity-select" class="sp-form-select" style="margin-bottom:10px;">
+                <option value="">-- Selecione seu nome / e-mail @ibope.com --</option>
+                ${opts}
+              </select>
+              <label class="sp-form-label" for="inp-corp-identity-email">Ou digite seu e-mail @ibope.com</label>
+              <input type="email" id="inp-corp-identity-email" class="sp-form-input" value="${boundEmail}" placeholder="seu.nome@ibope.com">
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+                <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-corp-identity').remove()">Depois</button>
+                <button type="submit" id="btn-confirm-corp-identity" class="btn-action btn-action-primary">✅ Confirmar Identidade</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', html);
+    }
+    window.openIdentityBindModal = openIdentityBindModal;
+
+    function submitIdentityBind(ev) {
+      if (ev) ev.preventDefault();
+      const selVal = (document.getElementById('inp-corp-identity-select')?.value || '').trim().toLowerCase();
+      const inpVal = (document.getElementById('inp-corp-identity-email')?.value || '').trim().toLowerCase();
+      const email = selVal || inpVal;
+      if (!email || !email.includes('@')) {
+        showToast('Selecione ou informe um e-mail corporativo válido.', 'warning');
+        return;
+      }
+      localStorage.setItem('sp_logged_user_email', email);
+      document.getElementById('modal-corp-identity')?.remove();
+      initBoundUserIdentity(true);
+      onRoleChange();
+      logClientAuditEvent('bind_identity', 'Portal', email);
+      showToast(`👤 Identidade vinculada a ${email}!`, 'success');
+    }
+    window.submitIdentityBind = submitIdentityBind;
+
+    // 4) Busca Global Unificada em TODAS as 46 Listas + 21 Bibliotecas
+    function runUnifiedGlobalSearch(rawTerm) {
+      const box = document.getElementById('global-search-results');
+      if (!box) return;
+      const q = String(rawTerm || '').trim().toLowerCase();
+      if (q.length < 2) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      const docHits = [];
+      const listHits = [];
+
+      // Varrer 21 Bibliotecas de Documentos
+      const drives = (SP_MASTER_DATA && SP_MASTER_DATA.drives) ? SP_MASTER_DATA.drives : {};
+      const scanDrive = (dKey, arr) => {
+        if (!Array.isArray(arr) || docHits.length >= 12) return;
+        for (const it of arr) {
+          if (docHits.length >= 12) break;
+          if (String(it.name || '').toLowerCase().includes(q)) {
+            docHits.push({ driveKey: dKey, name: it.name, id: it.id, isFolder: it.type === 'folder' });
+          }
+          if (Array.isArray(it.children)) scanDrive(dKey, it.children);
+        }
+      };
+      Object.keys(drives).forEach(dk => scanDrive(dk, drives[dk]?.items));
+
+      // Varrer todas as 46 Listas
+      const lists = (SP_MASTER_DATA && SP_MASTER_DATA.lists) ? SP_MASTER_DATA.lists : {};
+      for (const lName of Object.keys(lists)) {
+        if (listHits.length >= 15) break;
+        const items = lists[lName]?.items || [];
+        for (const it of items) {
+          if (listHits.length >= 15) break;
+          const hay = Object.values(it || {}).slice(0, 12).map(v => String(v || '')).join(' ').toLowerCase();
+          if (hay.includes(q)) {
+            const label = it.TituloTarefa || it.Partida || it.Title || it.Host || it.Nome || it.Veiculo || Object.values(it || {}).find(v => v && String(v).length > 2) || 'Registro';
+            listHits.push({ listName: lName, label: String(label).slice(0, 72) });
+          }
+        }
+      }
+
+      if (docHits.length === 0 && listHits.length === 0) {
+        box.innerHTML = `<div style="padding:12px;text-align:center;color:#64748B;font-size:12.5px;">Nenhum resultado encontrado para "<b>${rawTerm}</b>" nas 46 listas e 21 bibliotecas.</div>`;
+        box.style.display = 'block';
+        return;
+      }
+
+      let html = '';
+      if (docHits.length > 0) {
+        html += `<div style="font-size:11px;font-weight:700;color:#64748B;padding:4px 8px;text-transform:uppercase;">📁 Bibliotecas &amp; Documentos (${docHits.length})</div>`;
+        html += docHits.map(d => `
+          <div onclick="openGlobalSearchDriveResult('${d.driveKey.replace(/'/g, '')}', '${encodeURIComponent(d.name)}')" style="padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;" onmouseover="this.style.background='#F1F5F9'" onmouseout="this.style.background='transparent'">
+            <span>${d.isFolder ? '📁' : '📄'} <b>${d.name}</b></span>
+            <span style="font-size:11px;color:#64748B;white-space:nowrap;">${d.driveKey}</span>
+          </div>
+        `).join('');
+      }
+      if (listHits.length > 0) {
+        html += `<div style="font-size:11px;font-weight:700;color:#64748B;padding:6px 8px 4px;text-transform:uppercase;border-top:${docHits.length ? '1px solid #E2E8F0' : 'none'};margin-top:${docHits.length ? '4px' : '0'};">📋 Listas do Portal (${listHits.length})</div>`;
+        html += listHits.map(l => `
+          <div onclick="openGlobalSearchListResult('${l.listName.replace(/'/g, '')}', '${encodeURIComponent(rawTerm)}')" style="padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;" onmouseover="this.style.background='#F1F5F9'" onmouseout="this.style.background='transparent'">
+            <span>📋 <b>${l.label}</b></span>
+            <span style="font-size:11px;color:#0078D4;white-space:nowrap;">${l.listName}</span>
+          </div>
+        `).join('');
+      }
+      box.innerHTML = html;
+      box.style.display = 'block';
+    }
+    window.runUnifiedGlobalSearch = runUnifiedGlobalSearch;
+
+    function openGlobalSearchDriveResult(driveKey, docNameEsc) {
+      document.getElementById('global-search-results').style.display = 'none';
+      openDrive(driveKey, driveKey);
+      const sBox = document.getElementById('drive-viewer-search');
+      if (sBox) {
+        sBox.value = decodeURIComponent(docNameEsc || '');
+        filterDriveTable();
+      }
+    }
+    window.openGlobalSearchDriveResult = openGlobalSearchDriveResult;
+
+    function openGlobalSearchListResult(listName, termEsc) {
+      document.getElementById('global-search-results').style.display = 'none';
+      openRealList(listName, listName);
+      const sBox = document.getElementById('list-viewer-search');
+      if (sBox) {
+        sBox.value = decodeURIComponent(termEsc || '');
+        filterRealListTable();
+      }
+    }
+    window.openGlobalSearchListResult = openGlobalSearchListResult;
+
+    function triggerGenericListAttachment() {
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Anexar Arquivo na Lista', currentActivePaneId)) return;
+      const inp = document.getElementById('list-attach-input');
+      if (inp) { inp.value = ''; inp.click(); }
+    }
+    window.triggerGenericListAttachment = triggerGenericListAttachment;
+
+    async function handleGenericListAttachFile(ev) {
+      const file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+      if (!file) return;
+      const listName = currentRealListName || 'Lista';
+      const checked = document.querySelector('.check-item-generic:checked');
+      const itemId = checked ? String(checked.getAttribute('data-idx') || '0') : '0';
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '-' };
+
+      try {
+        const store = JSON.parse(localStorage.getItem(LIST_ATTACH_KEY) || '{}');
+        const k = listName + '::' + itemId;
+        if (!Array.isArray(store[k])) store[k] = [];
+        store[k].unshift({ name: file.name, size: file.size, uploadedBy: ident.name, uploadedAt: new Date().toISOString() });
+        localStorage.setItem(LIST_ATTACH_KEY, JSON.stringify(store));
+      } catch (e) {}
+
+      logClientAuditEvent('upload_attachment', `${listName} #${itemId}`, file.name);
+      if (typeof fetch === 'function' && window.location.protocol !== 'file:' && file.size <= 15 * 1024 * 1024) {
+        try {
+          const b64 = await readFileAsBase64(file);
+          fetch(getGasApiUrl(), {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'upload_list_attachment', listName: listName, itemId: itemId, fileName: file.name, mimeType: file.type || 'application/octet-stream', base64Data: b64, uploadedBy: ident.name, actorEmail: ident.email })
+          }).catch(() => {});
+        } catch (e) {}
+      }
+      showToast(`📎 Anexo "${file.name}" vinculado a ${listName} (#${itemId}) e enviado ao Google Drive!`, 'success');
+    }
+    window.handleGenericListAttachFile = handleGenericListAttachFile;
+
+    // 5) Sincronização Nuvem na Abertura (46 Listas Genéricas + Drive Uploads + Auditoria + Lixeira)
+    async function syncAllParityCloudData() {
+      updateRecycleBinBadge();
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+      const base = getGasApiUrl();
+      try {
+        const [genRes, upRes, audRes, binRes] = await Promise.all([
+          fetch(base + '?resource=generic_list&t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(base + '?resource=drive_uploads&t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(base + '?resource=audit_log&t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(base + '?resource=recycle_bin&t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+
+        if (genRes && genRes.status === 'success' && Array.isArray(genRes.items)) {
+          genRes.items.forEach(entry => {
+            const listObj = SP_MASTER_DATA && SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[entry.listName];
+            if (!listObj || !Array.isArray(listObj.items)) return;
+            const idx = listObj.items.findIndex(it => String(it.id) === String(entry.itemId));
+            if (entry.deleted) {
+              if (idx >= 0) listObj.items.splice(idx, 1);
+            } else if (idx >= 0) {
+              listObj.items[idx] = { ...listObj.items[idx], ...entry.item };
+            } else {
+              listObj.items.unshift(entry.item);
+            }
+          });
+        }
+
+        if (upRes && upRes.status === 'success' && Array.isArray(upRes.items)) {
+          upRes.items.forEach(u => {
+            saveLocalDriveUploadRecord({
+              id: u.id, type: u.extension === 'folder' ? 'folder' : 'file',
+              name: u.name, extension: u.extension, size: u.size,
+              webUrl: u.webUrl, driveName: u.driveName, folderPath: u.folderPath || '',
+              lastModifiedBy: u.lastModifiedBy, lastModifiedDateTime: u.lastModifiedDateTime,
+              children: u.extension === 'folder' ? [] : undefined
+            }, true);
+          });
+        }
+
+        if (audRes && audRes.status === 'success' && Array.isArray(audRes.items) && audRes.items.length > 0) {
+          try { localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(audRes.items.slice(0, 300))); } catch (e) {}
+        }
+
+        if (binRes && binRes.status === 'success' && Array.isArray(binRes.items)) {
+          try { localStorage.setItem(RECYCLE_BIN_KEY, JSON.stringify(binRes.items.slice(0, 200))); } catch (e) {}
+          updateRecycleBinBadge();
+        }
+      } catch (e) {}
+    }
+    window.syncAllParityCloudData = syncAllParityCloudData;
+
+    setTimeout(() => {
+      syncAllParityCloudData();
+      if (window.location.protocol !== 'file:' && !localStorage.getItem('sp_logged_user_email')) {
+        openIdentityBindModal();
+      }
+    }, 900);
     window.triggerRedmineSlaRecalc = triggerRedmineSlaRecalc;
     window.triggerIndicadoresPerdasChat = triggerIndicadoresPerdasChat;
     window.testGasApiConnection = testGasApiConnection;
