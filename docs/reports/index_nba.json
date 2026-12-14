@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-14T02:53:11Z",
+  "updated_at": "2026-12-14T02:53:28Z",
   "items_count": 327,
   "items": [
     {
@@ -1306,8 +1306,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3516,
-      "lastModifiedDateTime": "2026-12-13T23:32:30Z",
+      "size": 12668,
+      "lastModifiedDateTime": "2026-12-14T02:53:22Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAC_at_SAS_20261213.pdf",
       "childCount": null,
@@ -1318,16 +1318,16 @@
         "Partida": "LA Clippers @ San Antonio Spurs",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "LA Clippers 106 x 111 San Antonio Spurs",
         "Criado_Por": "svc.captacao",
         "partida": "LA Clippers @ San Antonio Spurs",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "13/12/2026 21:00",
@@ -1336,16 +1336,16 @@
         "Partida": "LA Clippers @ San Antonio Spurs",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "LA Clippers 106 x 111 San Antonio Spurs",
         "Criado_Por": "svc.captacao",
         "partida": "LA Clippers @ San Antonio Spurs",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
