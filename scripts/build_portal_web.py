@@ -12782,8 +12782,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.closeOwnerNotifDrawer = closeOwnerNotifDrawer;
     window.syncDrivePermissionsNow = syncDrivePermissionsNow;
 
-    // Auto-polling de notificações de acesso para Administradores (a cada 30s)
+    // Auto-polling de notificações de acesso (30s) e Redmine ao vivo (60s)
     if (window.location.protocol !== 'file:') {
+      setTimeout(() => {
+        try { if (typeof fetchLiveRedmineFromCloud === 'function') fetchLiveRedmineFromCloud(true); } catch (e) {}
+      }, 600);
       setInterval(() => {
         try {
           if (typeof isCurrentUserOwner === 'function' && isCurrentUserOwner() && document.visibilityState === 'visible') {
@@ -12791,6 +12794,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           }
         } catch (e) {}
       }, 30000);
+      setInterval(() => {
+        try {
+          if (typeof fetchLiveRedmineFromCloud === 'function' && document.visibilityState === 'visible') {
+            fetchLiveRedmineFromCloud(true);
+          }
+        } catch (e) {}
+      }, 60000);
     }
     window.getPaneAccessLevel = getPaneAccessLevel;
     window.isCurrentUserOwner = isCurrentUserOwner;
