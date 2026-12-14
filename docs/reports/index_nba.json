@@ -1,8 +1,8 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-14T20:32:04Z",
-  "items_count": 331,
+  "updated_at": "2026-12-14T20:37:11Z",
+  "items_count": 330,
   "items": [
     {
       "id": "PORTAL_F36A350A5A6F",
@@ -1691,7 +1691,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-14T20:27:44Z",
+      "lastModifiedDateTime": "2026-12-14T20:37:05Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BOS_at_BKN_20261213.pdf",
       "childCount": null,
@@ -15844,6 +15844,5 @@
         "confianca": "99.0%"
       }
     }
-  ],
-  "count": 330
+  ]
 }
