@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-14T02:32:15Z",
+  "updated_at": "2026-12-14T02:32:27Z",
   "items_count": 327,
   "items": [
     {
@@ -1691,7 +1691,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11609,
-      "lastModifiedDateTime": "2026-12-14T02:25:13Z",
+      "lastModifiedDateTime": "2026-12-14T02:32:24Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_MIA_20261212.pdf",
       "childCount": null,
