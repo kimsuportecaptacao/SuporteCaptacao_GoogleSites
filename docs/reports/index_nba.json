@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-14T21:51:01Z",
+  "updated_at": "2026-12-14T21:57:29Z",
   "items_count": 330,
   "items": [
     {
@@ -1595,7 +1595,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11432,
-      "lastModifiedDateTime": "2026-12-14T21:50:05Z",
+      "lastModifiedDateTime": "2026-12-14T21:57:25Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_IND_20261213.pdf",
       "childCount": null,
@@ -1643,7 +1643,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11456,
-      "lastModifiedDateTime": "2026-12-14T21:47:55Z",
+      "lastModifiedDateTime": "2026-12-14T21:57:10Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_OKC_20261213.pdf",
       "childCount": null,
@@ -1691,7 +1691,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-14T21:47:39Z",
+      "lastModifiedDateTime": "2026-12-14T21:56:55Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BOS_at_BKN_20261213.pdf",
       "childCount": null,
