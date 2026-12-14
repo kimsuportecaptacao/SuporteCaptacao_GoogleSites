@@ -3628,7 +3628,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <button class="sp-btn-new" onclick="openNewListItemModal()" title="Adicionar novo registro a esta lista"><span>+</span> Novo</button>
           <button id="btn-grid-generic" class="sp-btn-cmd btn-grid-edit" onclick="toggleGenericListGridEdit()" title="Editar linhas e colunas diretamente no navegador"><span id="btn-grid-generic-icon">田</span> <span id="btn-grid-generic-text">Editar no modo de exibição de grade</span></button>
           <button id="btn-delete-generic" class="sp-btn-cmd" style="display:none; color: #EF4444; border-color: rgba(239, 68, 68, 0.4); font-weight: 600;" onclick="deleteSelectedGenericItems()" title="Excluir registros selecionados"><span>🗑️</span> Excluir (<span id="delete-count-generic">0</span>)</button>
-          <button class="sp-btn-cmd" onclick="filterRealListTable()" title="Atualizar dados da lista"><span>↺</span> Atualizar</button>
+          <button class="sp-btn-cmd" onclick="refreshCurrentRealList()" title="Atualizar dados da lista"><span>↺</span> Atualizar</button>
           <button class="sp-btn-cmd" onclick="exportGenericListCSV()" title="Exportar para CSV / Excel"><span>📥</span> Exportar CSV</button>
           <button class="sp-btn-cmd" onclick="copyGenericListToSheets()" style="background:#107C41;color:#fff;border-color:#107C41;" title="Copia os dados e abre uma planilha no Google Sheets (@ibope.com) para colar com Ctrl+V"><span>📈</span> Abrir no Google Sheets</button>
           <button class="sp-btn-cmd" onclick="handleMenuClick('home', 'Página Inicial')"><span>🏠</span> Voltar ao Início</button>
@@ -3932,13 +3932,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- SUBMENU DEV ADMIN: CONFIGURAÇÕES DO SITE & AUDITORIA -->
+    <!-- SUBMENU DEV ADMIN: CONFIGURAÇÕES DO SITE & AUTOMAÇÕES POR FLUXO -->
     <div id="pane-config_site" class="pane-container">
       <div class="sp-command-bar">
         <div class="sp-command-left">
           <button type="button" class="sp-btn-new" onclick="saveSiteConfigForm()" title="Salvar e aplicar imediatamente em todo o portal"><span>💾</span> Salvar & Aplicar</button>
-          <button type="button" class="sp-btn-cmd" onclick="triggerRedmineSlaRecalc()" title="Disparar recálculo imediato dos SLAs do Redmine no Google Apps Script"><span>⚡</span> Recalcular SLAs Redmine</button>
-          <button type="button" class="sp-btn-cmd" onclick="triggerIndicadoresPerdasChat()" title="Ler planilha de Indicadores de Perdas de Gravação e disparar resumo no Google Chat"><span>📊</span> Enviar Indicadores (Chat)</button>
+          <button type="button" id="btn-open-new-flow-modal" class="sp-btn-cmd" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD; font-weight:700;" onclick="openNewFlowModal()" title="Criar um novo fluxo de automação (Google Chat, E-mail, Teams)"><span>➕</span> Novo Fluxo</button>
           <button type="button" class="sp-btn-cmd" onclick="testGasApiConnection()" title="Testar conexão ao vivo com Google Apps Script"><span>🧪</span> Testar API Nuvem</button>
           <button type="button" class="sp-btn-cmd" onclick="syncRbacFromCloud(true)" title="Forçar sincronização de permissões e config da nuvem"><span>🔄</span> Sincronizar Nuvem</button>
           <button type="button" class="sp-btn-cmd" onclick="exportSiteConfigJson()" title="Exportar arquivo JSON de configurações"><span>📤</span> Exportar JSON</button>
@@ -3950,28 +3949,40 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       <div class="sp-list-header-row">
         <div>
-          <div style="font-size: 12px; color: #64748B; margin-bottom: 4px;">DEV &rsaquo; Administração Técnica</div>
-          <h2 class="sp-list-main-title">⚙️ Configurações do Site & Auditoria <span class="badge" style="background:#EDE9FE; color:#5B21B6; font-size:11px; vertical-align:middle;">EXCLUSIVO ADMINISTRADORES</span></h2>
-          <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;">Central de controle das integrações, endpoints Google Workspace / GitHub, regras de segurança RBAC e auditoria do portal. Alterações aqui refletem imediatamente.</p>
+          <div style="font-size: 12px; color: #64748B; margin-bottom: 4px;">DEV &rsaquo; Administração Técnica &amp; Central de Automações</div>
+          <h2 class="sp-list-main-title">⚙️ Configurações do Site &amp; Fluxos de Automação <span class="badge" style="background:#EDE9FE; color:#5B21B6; font-size:11px; vertical-align:middle;">EXCLUSIVO ADMINISTRADORES</span></h2>
+          <p style="margin: 4px 0 0 0; font-size: 13px; color: #475569;">Gerencie cada fluxo de automação em sua própria subaba, escolha modelos prontos ou crie novos fluxos independentes com regras para Google Chat, E-mail e Teams.</p>
         </div>
       </div>
 
       <!-- CARDS DE AUDITORIA -->
-      <div id="cfg-audit-cards" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin: 14px 0 18px 0;"></div>
+      <div id="cfg-audit-cards" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin: 14px 0 14px 0;"></div>
 
       <!-- STATUS TESTE API -->
       <div id="cfg-api-status-box" style="display:none; padding:10px 14px; border-radius:6px; margin-bottom:14px; font-size:12.5px;"></div>
 
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:16px;">
+      <!-- BARRA DE SUBABAS POR FLUXO -->
+      <div id="cfg-flow-subtabs" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; border-bottom:2px solid #E2E8F0; padding-bottom:10px; margin-bottom:16px;">
+        <button type="button" class="cfg-subtab-btn active" data-cfg-tab="geral" onclick="switchConfigSubTab('geral')" style="padding:7px 13px; border-radius:6px; border:1px solid #0078D4; background:#0078D4; color:#FFFFFF; font-size:12.5px; font-weight:700; cursor:pointer;">🌐 Geral &amp; Segurança</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="sla_redmine" onclick="switchConfigSubTab('sla_redmine')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">⏱️ SLA Redmine</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="indicadores" onclick="switchConfigSubTab('indicadores')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">📊 Indicadores de Perdas</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="streaming" onclick="switchConfigSubTab('streaming')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">⚽ Agenda Streaming</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="templates" onclick="switchConfigSubTab('templates')" style="padding:7px 13px; border-radius:6px; border:1px solid #A7F3D0; background:#ECFDF5; color:#065F46; font-size:12.5px; font-weight:700; cursor:pointer;">📚 Fluxos Prontos</button>
+        <span id="cfg-custom-flow-tabs-container" style="display:contents;"></span>
+        <button type="button" onclick="openNewFlowModal()" style="padding:7px 12px; border-radius:6px; border:1px dashed #2563EB; background:#EFF6FF; color:#1D4ED8; font-size:12px; font-weight:700; cursor:pointer; margin-left:auto;">➕ Novo Fluxo</button>
+      </div>
+
+      <!-- SUBABA 1: GERAL & SEGURANÇA -->
+      <div id="cfg-subpane-geral" class="cfg-subpane" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:16px;">
         <!-- BLOCO 1: INTEGRAÇÕES & ENDPOINTS -->
         <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
-          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🔌 Integrações, APIs & Google Workspace</h3>
+          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🔌 Integrações, APIs &amp; Google Workspace</h3>
           <div class="sp-form-group" style="margin-bottom:10px;">
             <label class="sp-form-label" for="cfg-gas-url">URL Web App do Google Apps Script (Streaming / Redmine / RBAC)</label>
             <input type="url" id="cfg-gas-url" class="sp-form-input" placeholder="https://script.google.com/macros/s/.../exec">
           </div>
           <div class="sp-form-group" style="margin-bottom:10px;">
-            <label class="sp-form-label" for="cfg-raw-url">URL Base Raw GitHub (Relatórios PDF & Índices Ao Vivo)</label>
+            <label class="sp-form-label" for="cfg-raw-url">URL Base Raw GitHub (Relatórios PDF &amp; Índices Ao Vivo)</label>
             <input type="url" id="cfg-raw-url" class="sp-form-input" placeholder="https://raw.githubusercontent.com/.../docs/">
           </div>
           <div class="sp-form-group" style="margin-bottom:10px;">
@@ -3986,7 +3997,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <!-- BLOCO 2: RBAC, SEGURANÇA & OPERAÇÃO -->
         <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
-          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🛡️ Segurança RBAC, Identidade & Aparência</h3>
+          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🛡️ Segurança RBAC, Identidade &amp; Aparência</h3>
           <div class="sp-form-group" style="margin-bottom:10px;">
             <label class="sp-form-label" for="cfg-site-title">Subtítulo no Cabeçalho Superior</label>
             <input type="text" id="cfg-site-title" class="sp-form-input" placeholder="| Suporte Captação">
@@ -4016,10 +4027,29 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- BLOCO 3: PARÂMETROS DOS FLUXOS & AUTOMAÇÕES (SUBSTITUTO POWER AUTOMATE) -->
-        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px; grid-column: 1 / -1;">
-          <h3 style="margin:0 0 12px 0; font-size:14.5px; color:#0F172A; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">🤖 Parâmetros dos Fluxos & Automações (Motor SLA Redmine + Alertas Google Chat)</h3>
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:10px;">
+        <!-- BLOCO 4: GERADOR DE LINK DIRETO POR USUÁRIO -->
+        <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:16px; grid-column: 1 / -1;">
+          <h3 style="margin:0 0 8px 0; font-size:14.5px; color:#0F172A;">🔗 Gerador de Link Personalizado por Usuário (<code>?user=email</code>)</h3>
+          <p style="margin:0 0 10px 0; font-size:12.5px; color:#475569;">Gere links diretos para enviar a um analista/operador. Ao abrir pelo link, o navegador vincula a identidade da pessoa e aplica as permissões reais dela.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="cfg-user-link-select" class="sp-form-select" style="max-width:340px;" onchange="updateGeneratedUserLink()"></select>
+            <input type="text" id="cfg-user-link-output" class="sp-form-input" readonly style="flex:1; min-width:260px; font-family:monospace; font-size:12px;">
+            <button type="button" class="sp-btn-cmd" onclick="copyGeneratedUserLink()">📋 Copiar Link</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBABA 2: FLUXO SLA REDMINE -->
+      <div id="cfg-subpane-sla_redmine" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">⏱️ Fluxo: Motor Automático de SLAs Redmine (24h / 48h / Pendente)</h3>
+              <div style="font-size:12px; color:#64748B; margin-top:2px;">Substitui os 7 fluxos legados do Power Automate e alimenta em tempo real a aba <b>Qualidade &rarr; Redmine</b>.</div>
+            </div>
+            <button type="button" class="btn-action btn-action-primary" onclick="triggerRedmineSlaRecalc()" style="padding:7px 14px; font-size:12px;">⚡ Recalcular SLAs Agora</button>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:12px;">
             <div class="sp-form-group" style="margin:0;">
               <label class="sp-form-label" for="cfg-sla-24h">Limite Prazo SLA 24h (horas úteis)</label>
               <input type="number" id="cfg-sla-24h" class="sp-form-input" min="1" max="240" value="24">
@@ -4054,27 +4084,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               </label>
             </div>
           </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin-top:10px;">
-            <div class="sp-form-group" style="margin:0;">
-              <label class="sp-form-label" for="cfg-indicadores-sheet-id">ID Planilha Indicadores de Perdas de Gravação (Google Sheets)</label>
-              <input type="text" id="cfg-indicadores-sheet-id" class="sp-form-input" placeholder="1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U">
-            </div>
-            <div class="sp-form-group" style="margin:0;">
-              <label class="sp-form-label" for="cfg-indicadores-webhook">Webhook Google Chat (Relatório Indicadores de Perdas — opcional)</label>
-              <input type="url" id="cfg-indicadores-webhook" class="sp-form-input" placeholder="Se vazio, usa o Webhook SLA acima">
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin-top:10px;">
-            <div class="sp-form-group" style="margin:0;">
-              <label class="sp-form-label" for="cfg-sla-teams-webhook">Webhook Microsoft Teams — Canal Alertas Redmine (opcional, espelhamento)</label>
-              <input type="url" id="cfg-sla-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/... (Canal: Alertas Sincronização - Redmine x SharePoint)">
-            </div>
-            <div class="sp-form-group" style="margin:0;">
-              <label class="sp-form-label" for="cfg-indicadores-teams-webhook">Webhook Microsoft Teams — Canal SLA Interno TV Aberta (opcional)</label>
-              <input type="url" id="cfg-indicadores-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/... (Canal: SLA Interno - TV Aberta)">
-            </div>
+          <div class="sp-form-group" style="margin-top:12px; margin-bottom:0;">
+            <label class="sp-form-label" for="cfg-sla-teams-webhook">Webhook Microsoft Teams — Canal Alertas Redmine (opcional, espelhamento)</label>
+            <input type="url" id="cfg-sla-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/... (Canal: Alertas Sincronização - Redmine x SharePoint)">
           </div>
 
           <div style="margin-top:14px; border-top:1px solid #E2E8F0; padding-top:12px;">
@@ -4082,12 +4094,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="sp-table-scroll" style="max-height:220px;">
               <table class="sp-list-table" style="font-size:12px;">
                 <thead>
-                  <tr>
-                    <th>Fluxo Power Automate</th>
-                    <th>Status Origem</th>
-                    <th>Destino no Portal Google</th>
-                    <th>Parâmetro Editável Aqui</th>
-                  </tr>
+                  <tr><th>Fluxo Power Automate</th><th>Status Origem</th><th>Destino no Portal Google</th><th>Parâmetro Editável Aqui</th></tr>
                 </thead>
                 <tbody>
                   <tr><td><b>Redmine_SLA_HorasUteis</b> / <b>HorasSegundaFase</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>recalcularSLAsRedmine()</code> (no <code>doPost</code> + 15min)</td><td>Expediente + Feriados</td></tr>
@@ -4095,25 +4102,73 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   <tr><td><b>Redmine_SLA_Violacao48h_Andamento</b> / <b>Resolvido</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>StatusPrazo48h</code> + Alerta Google Chat</td><td>Limite 48h + Webhook</td></tr>
                   <tr><td><b>Redmine_SLA_StatusPrazoPendente_Pendente</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Apps Script <code>StatusPrazoPendente</code> (5 dias úteis)</td><td>Limite Pendente (dias)</td></tr>
                   <tr><td><b>Alertas Automação - Redmine x SharePoint</b></td><td><span class="badge badge-exibido">Ativo</span></td><td>Webhook Google Chat (substitui Teams Adaptive Card)</td><td>Webhook Google Chat</td></tr>
-                  <tr><td><b>Botão - Relatório Indicadores</b></td><td><span class="badge badge-exibido">Ativo (Compartilhado)</span></td><td>Apps Script <code>enviarRelatorioIndicadoresPerdasGoogleChat()</code> + Botão no Portal</td><td>ID Planilha + Webhook Chat</td></tr>
-                  <tr><td><b>StreamingScheduler_HTTP_to_SP</b></td><td><span class="badge badge-default">Migrado</span></td><td><code>Monitor_Esportes</code> + API Streaming Google</td><td>URL Apps Script / Drive</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- BLOCO 4: GERADOR DE LINK DIRETO POR USUÁRIO -->
-        <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:16px; grid-column: 1 / -1;">
-          <h3 style="margin:0 0 8px 0; font-size:14.5px; color:#0F172A;">🔗 Gerador de Link Personalizado por Usuário (<code>?user=email</code>)</h3>
-          <p style="margin:0 0 10px 0; font-size:12.5px; color:#475569;">Gere links diretos para enviar a um analista/operador. Ao abrir pelo link, o navegador vincula a identidade da pessoa e aplica as permissões reais dela.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="cfg-user-link-select" class="sp-form-select" style="max-width:340px;" onchange="updateGeneratedUserLink()"></select>
-            <input type="text" id="cfg-user-link-output" class="sp-form-input" readonly style="flex:1; min-width:260px; font-family:monospace; font-size:12px;">
-            <button type="button" class="sp-btn-cmd" onclick="copyGeneratedUserLink()">📋 Copiar Link</button>
+      <!-- SUBABA 3: FLUXO INDICADORES DE PERDAS -->
+      <div id="cfg-subpane-indicadores" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">📊 Fluxo: Relatório Indicadores de Perdas de Gravação</h3>
+              <div style="font-size:12px; color:#64748B; margin-top:2px;">Substitui o fluxo <b>Botão - Relatório Indicadores</b> (Tabela 1 + Total Geral por Emissora + Legenda).</div>
+            </div>
+            <button type="button" class="btn-action" style="background:#059669; color:#fff; padding:7px 14px; font-size:12px;" onclick="triggerIndicadoresPerdasChat()">📊 Enviar Indicadores Agora</button>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:12px;">
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-indicadores-sheet-id">ID Planilha Indicadores de Perdas de Gravação (Google Sheets)</label>
+              <input type="text" id="cfg-indicadores-sheet-id" class="sp-form-input" placeholder="1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U">
+            </div>
+            <div class="sp-form-group" style="margin:0;">
+              <label class="sp-form-label" for="cfg-indicadores-webhook">Webhook Google Chat (Relatório Indicadores de Perdas — opcional)</label>
+              <input type="url" id="cfg-indicadores-webhook" class="sp-form-input" placeholder="Se vazio, usa o Webhook SLA Redmine">
+            </div>
+            <div class="sp-form-group" style="margin:0; grid-column: 1 / -1;">
+              <label class="sp-form-label" for="cfg-indicadores-teams-webhook">Webhook Microsoft Teams — Canal SLA Interno TV Aberta (opcional)</label>
+              <input type="url" id="cfg-indicadores-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/... (Canal: SLA Interno - TV Aberta)">
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- SUBABA 4: FLUXO AGENDA STREAMING -->
+      <div id="cfg-subpane-streaming" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">⚽ Fluxo: Agenda Diária de Transmissões (Streaming)</h3>
+              <div style="font-size:12px; color:#64748B; margin-top:2px;">Envia diariamente às 09:00 os jogos de Hoje e Amanhã para o Google Chat (substitui <code>StreamingScheduler_HTTP_to_SP</code>).</div>
+            </div>
+            <button type="button" class="btn-action" style="background:#0284C7; color:#fff; padding:7px 14px; font-size:12px;" onclick="triggerStreamingAgendaChat()">📢 Enviar Agenda Agora</button>
+          </div>
+          <div class="sp-form-group" style="margin:0;">
+            <label class="sp-form-label" for="cfg-streaming-webhook">Webhook Google Chat (Espaço Streaming - Gravações)</label>
+            <input type="url" id="cfg-streaming-webhook" class="sp-form-input" placeholder="https://chat.googleapis.com/v1/spaces/.../messages?key=...">
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBABA 5: GALERIA DE FLUXOS PRONTOS (TEMPLATES) -->
+      <div id="cfg-subpane-templates" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">📚 Galeria de Fluxos Prontos (Modelos Rápidos)</h3>
+              <div style="font-size:12px; color:#64748B; margin-top:2px;">Escolha um modelo pronto abaixo para configurar em segundos — ao aplicar, ele vira automaticamente uma nova subaba aqui em cima.</div>
+            </div>
+            <button type="button" class="btn-action btn-action-primary" onclick="openNewFlowModal()" style="padding:7px 14px; font-size:12px;">➕ Criar Fluxo do Zero</button>
+          </div>
+          <div id="cfg-templates-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap:12px;"></div>
+        </div>
+      </div>
+
+      <!-- SUBABA DINÂMICA: FLUXO CUSTOMIZADO SELECIONADO -->
+      <div id="cfg-subpane-custom_flow" class="cfg-subpane" style="display:none;"></div>
     </div>
 
   </main>
@@ -5156,7 +5211,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       slaTeamsWebhookUrl: "",
       indicadoresSheetId: "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U",
       indicadoresChatWebhookUrl: "",
-      indicadoresTeamsWebhookUrl: ""
+      indicadoresTeamsWebhookUrl: "",
+      streamingChatWebhookUrl: "",
+      customFlows: []
     };
     let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
     try {
@@ -8344,7 +8401,51 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       filterRealListTable();
     }
 
+    let _lastRedmineLiveFetchTs = 0;
+
+    async function fetchLiveRedmineFromCloud(silent) {
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') return false;
+      try {
+        const resp = await fetch(getGasApiUrl() + '?resource=redmine&t=' + Date.now());
+        if (!resp || !resp.ok) return false;
+        const rows = await resp.json().catch(() => null);
+        if (!Array.isArray(rows) || rows.length === 0) return false;
+
+        if (!SP_MASTER_DATA.lists) SP_MASTER_DATA.lists = {};
+        if (!SP_MASTER_DATA.lists['Redmine']) SP_MASTER_DATA.lists['Redmine'] = { columns: [], items: [] };
+        SP_MASTER_DATA.lists['Redmine'].items = rows;
+        _lastRedmineLiveFetchTs = Date.now();
+
+        const badge = document.getElementById('badge-redmine-qualidade');
+        if (badge) badge.innerText = rows.length;
+
+        if (currentRealListName === 'Redmine') {
+          currentRealListData = rows;
+          filterRealListTable();
+        }
+        if (!silent) showToast(`🔄 Redmine atualizado ao vivo da nuvem (${rows.length} chamados)!`, 'success');
+        return true;
+      } catch (e) {
+        if (!silent) showToast('⚠️ Não foi possível consultar o Redmine na nuvem agora.', 'warning');
+        return false;
+      }
+    }
+    window.fetchLiveRedmineFromCloud = fetchLiveRedmineFromCloud;
+
+    async function refreshCurrentRealList() {
+      if (currentRealListName === 'Redmine' && window.location.protocol !== 'file:') {
+        const ok = await fetchLiveRedmineFromCloud(false);
+        if (ok) return;
+      }
+      filterRealListTable();
+      showToast('↺ Lista atualizada!', 'info');
+    }
+    window.refreshCurrentRealList = refreshCurrentRealList;
+
     function openRealList(listName, title) {
+      if (listName === 'Redmine' && window.location.protocol !== 'file:' && (Date.now() - _lastRedmineLiveFetchTs > 15000)) {
+        fetchLiveRedmineFromCloud(true);
+      }
       currentRealListName = listName;
       currentRealListTitle = title || listName;
       currentGenericListView = 'all';
@@ -11859,10 +11960,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const elIndHook = document.getElementById('cfg-indicadores-webhook');
       const elSlaTeams = document.getElementById('cfg-sla-teams-webhook');
       const elIndTeams = document.getElementById('cfg-indicadores-teams-webhook');
+      const elStreamHook = document.getElementById('cfg-streaming-webhook');
       if (elIndSheet) elIndSheet.value = SITE_CONFIG.indicadoresSheetId ?? DEFAULT_SITE_CONFIG.indicadoresSheetId;
       if (elIndHook) elIndHook.value = SITE_CONFIG.indicadoresChatWebhookUrl ?? '';
       if (elSlaTeams) elSlaTeams.value = SITE_CONFIG.slaTeamsWebhookUrl ?? '';
       if (elIndTeams) elIndTeams.value = SITE_CONFIG.indicadoresTeamsWebhookUrl ?? '';
+      if (elStreamHook) elStreamHook.value = SITE_CONFIG.streamingChatWebhookUrl ?? '';
+
+      renderCustomFlowTabs();
+      renderFlowTemplatesGallery();
+      switchConfigSubTab(currentConfigSubTab || 'geral');
 
       const auditEl = document.getElementById('cfg-audit-cards');
       if (auditEl) {
@@ -11950,7 +12057,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         slaTeamsWebhookUrl: (document.getElementById('cfg-sla-teams-webhook')?.value || '').trim(),
         indicadoresSheetId: (document.getElementById('cfg-indicadores-sheet-id')?.value || DEFAULT_SITE_CONFIG.indicadoresSheetId).trim(),
         indicadoresChatWebhookUrl: (document.getElementById('cfg-indicadores-webhook')?.value || '').trim(),
-        indicadoresTeamsWebhookUrl: (document.getElementById('cfg-indicadores-teams-webhook')?.value || '').trim()
+        indicadoresTeamsWebhookUrl: (document.getElementById('cfg-indicadores-teams-webhook')?.value || '').trim(),
+        streamingChatWebhookUrl: (document.getElementById('cfg-streaming-webhook')?.value || '').trim(),
+        customFlows: Array.isArray(SITE_CONFIG.customFlows) ? SITE_CONFIG.customFlows : []
       };
       try {
         localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG));
@@ -12099,9 +12208,501 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
     }
 
+    let currentConfigSubTab = 'geral';
+
+    const FLOW_TEMPLATES = [
+      {
+        id: 'tpl_sla_estourado',
+        icon: '🚨',
+        name: 'Alerta SLA Redmine Estourado',
+        desc: 'Monitora chamados do Redmine com Violação SLA 48h = Sim e envia alerta imediato no Google Chat e E-mail.',
+        source: 'redmine',
+        conditionField: 'ViolacaoSLA48h',
+        conditionOp: 'equals',
+        conditionValue: 'Sim',
+        actionType: 'chat_and_email',
+        schedule: '15min',
+        emailSubject: '[Alerta SLA] Chamados Redmine com SLA 48h Estourado',
+        messageTemplate: '🚨 *{{flowName}}* ({{count}} chamados)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      },
+      {
+        id: 'tpl_redmine_andamento',
+        icon: '🐞',
+        name: 'Resumo Redmine Em Andamento',
+        desc: 'Envia para o Google Chat a relação de chamados atualmente em andamento na aba Qualidade → Redmine.',
+        source: 'redmine',
+        conditionField: 'RedmineStatus',
+        conditionOp: 'contains',
+        conditionValue: 'Em andamento',
+        actionType: 'google_chat',
+        schedule: '1h',
+        emailSubject: '[Redmine] Chamados Em Andamento',
+        messageTemplate: '🐞 *{{flowName}}* — {{count}} chamado(s)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      },
+      {
+        id: 'tpl_ocorrencias_n1',
+        icon: '📡',
+        name: 'Resumo Diário Ocorrências N1',
+        desc: 'Coleta todas as ocorrências com status Em andamento no Painel de Ocorrências e dispara por E-mail.',
+        source: 'ocorrencias',
+        conditionField: 'Status',
+        conditionOp: 'contains',
+        conditionValue: 'andamento',
+        actionType: 'email',
+        schedule: 'daily_09',
+        emailSubject: '[Suporte Captação] Ocorrências em Andamento N1',
+        messageTemplate: '📡 *{{flowName}}* ({{count}} ocorrências)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      },
+      {
+        id: 'tpl_acessos_pendentes',
+        icon: '🔑',
+        name: 'Notificar Solicitações de Acesso',
+        desc: 'Avisa os Administradores no Google Chat sempre que houver solicitações de permissão pendentes.',
+        source: 'access_requests',
+        conditionField: 'status',
+        conditionOp: 'equals',
+        conditionValue: 'pending',
+        actionType: 'google_chat',
+        schedule: '15min',
+        emailSubject: '[RBAC] Solicitações de Acesso Pendentes',
+        messageTemplate: '🔑 *{{flowName}}* ({{count}} pendentes)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      },
+      {
+        id: 'tpl_streaming_pendente',
+        icon: '⚽',
+        name: 'Alerta Streaming Não Programado',
+        desc: 'Verifica jogos na Programação de Streaming que ainda estão com Programado = NÃO e alerta a equipe.',
+        source: 'streaming',
+        conditionField: 'Programado',
+        conditionOp: 'equals',
+        conditionValue: 'NÃO',
+        actionType: 'google_chat',
+        schedule: '1h',
+        emailSubject: '[Streaming] Jogos Pendentes de Programação',
+        messageTemplate: '⚽ *{{flowName}}* ({{count}} jogos)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      },
+      {
+        id: 'tpl_perdas_nao_aceitaveis',
+        icon: '📊',
+        name: 'Perdas de Gravação Não Aceitáveis',
+        desc: 'Filtra a planilha de Indicadores por Classificação contendo "Não aceitável" e envia por E-mail à gestão.',
+        source: 'indicadores',
+        conditionField: 'Classificacao',
+        conditionOp: 'contains',
+        conditionValue: 'Não aceitável',
+        actionType: 'email',
+        schedule: 'daily_09',
+        emailSubject: '[Indicadores] Perdas de Gravação Não Aceitáveis',
+        messageTemplate: '📊 *{{flowName}}* ({{count}} ocorrências)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      }
+    ];
+
+    function switchConfigSubTab(tabId) {
+      currentConfigSubTab = tabId || 'geral';
+      document.querySelectorAll('#cfg-flow-subtabs .cfg-subtab-btn').forEach(btn => {
+        const isAct = btn.getAttribute('data-cfg-tab') === currentConfigSubTab;
+        btn.classList.toggle('active', isAct);
+        if (isAct) {
+          btn.style.background = '#0078D4';
+          btn.style.color = '#FFFFFF';
+          btn.style.borderColor = '#0078D4';
+        } else if (btn.getAttribute('data-cfg-tab') === 'templates') {
+          btn.style.background = '#ECFDF5';
+          btn.style.color = '#065F46';
+          btn.style.borderColor = '#A7F3D0';
+        } else {
+          btn.style.background = '#F8FAFC';
+          btn.style.color = '#334155';
+          btn.style.borderColor = '#CBD5E1';
+        }
+      });
+
+      document.querySelectorAll('#pane-config_site .cfg-subpane').forEach(p => { p.style.display = 'none'; });
+
+      if (currentConfigSubTab.startsWith('flow:')) {
+        const flowId = currentConfigSubTab.slice(5);
+        const customPane = document.getElementById('cfg-subpane-custom_flow');
+        if (customPane) {
+          customPane.style.display = 'block';
+          renderCustomFlowSubpane(flowId);
+        }
+      } else {
+        const target = document.getElementById('cfg-subpane-' + currentConfigSubTab);
+        if (target) target.style.display = (currentConfigSubTab === 'geral') ? 'grid' : 'block';
+      }
+    }
+
+    function renderCustomFlowTabs() {
+      const wrap = document.getElementById('cfg-custom-flow-tabs-container');
+      if (!wrap) return;
+      const flows = Array.isArray(SITE_CONFIG.customFlows) ? SITE_CONFIG.customFlows : [];
+      wrap.innerHTML = flows.map(f => {
+        const tabKey = 'flow:' + f.id;
+        const statusDot = f.enabled === false ? '⚪' : '🟢';
+        return `<button type="button" class="cfg-subtab-btn" data-cfg-tab="${tabKey}" onclick="switchConfigSubTab('${tabKey}')" style="padding:7px 13px; border-radius:6px; border:1px solid #C4B5FD; background:#F5F3FF; color:#5B21B6; font-size:12.5px; font-weight:700; cursor:pointer;">${statusDot} ${f.icon || '⚡'} ${f.name}</button>`;
+      }).join('');
+    }
+
+    function renderFlowTemplatesGallery() {
+      const grid = document.getElementById('cfg-templates-grid');
+      if (!grid) return;
+      const srcLabels = { redmine: 'Redmine', ocorrencias: 'Painel de Ocorrências', streaming: 'Streaming', access_requests: 'Solicitações RBAC', indicadores: 'Indicadores de Perdas' };
+      const actLabels = { google_chat: '💬 Google Chat', email: '📧 E-mail', teams: '🟣 Teams', chat_and_email: '💬 + 📧 Chat e E-mail' };
+      grid.innerHTML = FLOW_TEMPLATES.map(t => `
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+              <div style="font-size:14px; font-weight:700; color:#0F172A;">${t.icon} ${t.name}</div>
+              <span class="badge badge-default" style="font-size:10px;">${srcLabels[t.source] || t.source}</span>
+            </div>
+            <p style="margin:0 0 8px 0; font-size:12px; color:#475569; line-height:1.45;">${t.desc}</p>
+            <div style="font-size:11px; color:#64748B;">
+              <b>Regra:</b> <code>${t.conditionField}</code> (${t.conditionOp}) <code>${t.conditionValue}</code><br>
+              <b>Destino:</b> ${actLabels[t.actionType] || t.actionType}
+            </div>
+          </div>
+          <button type="button" class="btn-action btn-action-primary" style="width:100%; justify-content:center; padding:6px 10px; font-size:12px;" onclick="openNewFlowModal('${t.id}')">⚡ Usar este Modelo</button>
+        </div>
+      `).join('');
+    }
+
+    function openNewFlowModal(templateId) {
+      if (!requireOwnerAccess('Criar Novo Fluxo')) return;
+      const prev = document.getElementById('modal-new-automation-flow');
+      if (prev) prev.remove();
+      const tpl = templateId ? FLOW_TEMPLATES.find(t => t.id === templateId) : null;
+      const d = tpl || {
+        icon: '⚡', name: '', source: 'redmine', conditionField: 'RedmineStatus',
+        conditionOp: 'contains', conditionValue: 'Em andamento', actionType: 'google_chat',
+        schedule: '15min', emailSubject: '[Suporte Captação] Alerta Automático',
+        messageTemplate: '⚡ *{{flowName}}* ({{count}} registros)\\n📅 {{timestamp}}\\n\\n{{items}}'
+      };
+
+      const html = `
+        <div class="sp-modal-overlay" id="modal-new-automation-flow" style="display:flex; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:10090; justify-content:center; align-items:flex-start; padding:28px 16px; overflow-y:auto;">
+          <div style="background:#FFFFFF; border-radius:10px; max-width:680px; width:100%; overflow:hidden; box-shadow:0 24px 48px rgba(0,0,0,0.32); border:1px solid #E2E8F0;">
+            <div style="background:linear-gradient(135deg,#0078D4,#1D4ED8); color:#FFFFFF; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h3 style="margin:0; font-size:15.5px; font-weight:700;">➕ Novo Fluxo de Automação Independente</h3>
+                <div style="font-size:11.5px; opacity:0.9;">Ao salvar, este fluxo vira automaticamente uma nova subaba em Configurações do Site.</div>
+              </div>
+              <button type="button" onclick="document.getElementById('modal-new-automation-flow').remove()" style="background:none; border:none; color:#FFFFFF; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+            </div>
+            <form id="form-new-automation-flow" onsubmit="saveNewFlowFromModal(event)" style="padding:18px 20px;">
+              <div style="display:grid; grid-template-columns: 76px 1fr 150px; gap:10px; margin-bottom:12px;">
+                <div class="sp-form-group" style="margin:0;">
+                  <label class="sp-form-label" for="nf-icon">Ícone</label>
+                  <input type="text" id="nf-icon" class="sp-form-input" value="${d.icon || '⚡'}" maxlength="4" style="text-align:center;">
+                </div>
+                <div class="sp-form-group" style="margin:0;">
+                  <label class="sp-form-label" for="nf-name">Nome do Fluxo *</label>
+                  <input type="text" id="nf-name" class="sp-form-input" required value="${d.name || ''}" placeholder="Ex: Alerta Crítico TV Aberta">
+                </div>
+                <div class="sp-form-group" style="margin:0;">
+                  <label class="sp-form-label" for="nf-schedule">Frequência</label>
+                  <select id="nf-schedule" class="sp-form-select">
+                    <option value="15min" ${d.schedule === '15min' ? 'selected' : ''}>A cada 15 min</option>
+                    <option value="1h" ${d.schedule === '1h' ? 'selected' : ''}>A cada 1 hora</option>
+                    <option value="daily_09" ${d.schedule === 'daily_09' ? 'selected' : ''}>Diário (09:00)</option>
+                    <option value="manual" ${d.schedule === 'manual' ? 'selected' : ''}>Somente Manual</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:12px;">
+                <div style="font-size:12px; font-weight:700; color:#1E293B; margin-bottom:8px;">1️⃣ Gatilho &amp; Regra de Condição</div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px;">
+                  <div>
+                    <label class="sp-form-label" for="nf-source">Fonte de Dados</label>
+                    <select id="nf-source" class="sp-form-select">
+                      <option value="redmine" ${d.source === 'redmine' ? 'selected' : ''}>🐞 Redmine (Chamados)</option>
+                      <option value="ocorrencias" ${d.source === 'ocorrencias' ? 'selected' : ''}>🚨 Painel de Ocorrências</option>
+                      <option value="streaming" ${d.source === 'streaming' ? 'selected' : ''}>⚽ Programação Streaming</option>
+                      <option value="access_requests" ${d.source === 'access_requests' ? 'selected' : ''}>🔑 Solicitações de Acesso</option>
+                      <option value="indicadores" ${d.source === 'indicadores' ? 'selected' : ''}>📊 Indicadores de Perdas</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="sp-form-label" for="nf-cond-field">Campo</label>
+                    <input type="text" id="nf-cond-field" class="sp-form-input" value="${d.conditionField || ''}" placeholder="Ex: RedmineStatus">
+                  </div>
+                  <div>
+                    <label class="sp-form-label" for="nf-cond-op">Condição</label>
+                    <select id="nf-cond-op" class="sp-form-select">
+                      <option value="contains" ${d.conditionOp === 'contains' ? 'selected' : ''}>Contém</option>
+                      <option value="equals" ${d.conditionOp === 'equals' ? 'selected' : ''}>Igual a</option>
+                      <option value="not_equals" ${d.conditionOp === 'not_equals' ? 'selected' : ''}>Diferente de</option>
+                      <option value="gt" ${d.conditionOp === 'gt' ? 'selected' : ''}>Maior que (&gt;)</option>
+                      <option value="always" ${d.conditionOp === 'always' ? 'selected' : ''}>Sempre (todos)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="sp-form-label" for="nf-cond-val">Valor</label>
+                    <input type="text" id="nf-cond-val" class="sp-form-input" value="${d.conditionValue || ''}" placeholder="Ex: Em andamento">
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:12px;">
+                <div style="font-size:12px; font-weight:700; color:#1E293B; margin-bottom:8px;">2️⃣ Ferramenta &amp; Destino da Notificação</div>
+                <div class="sp-form-group" style="margin-bottom:8px;">
+                  <label class="sp-form-label" for="nf-action-type">Canal de Envio</label>
+                  <select id="nf-action-type" class="sp-form-select" onchange="toggleNewFlowActionFields()">
+                    <option value="google_chat" ${d.actionType === 'google_chat' ? 'selected' : ''}>💬 Google Chat (Webhook)</option>
+                    <option value="email" ${d.actionType === 'email' ? 'selected' : ''}>📧 E-mail Corporativo (Gmail / MailApp)</option>
+                    <option value="chat_and_email" ${d.actionType === 'chat_and_email' ? 'selected' : ''}>💬 + 📧 Google Chat e E-mail simultâneos</option>
+                    <option value="teams" ${d.actionType === 'teams' ? 'selected' : ''}>🟣 Microsoft Teams (Webhook)</option>
+                  </select>
+                </div>
+                <div id="nf-wrap-chat" class="sp-form-group" style="margin-bottom:8px;">
+                  <label class="sp-form-label" for="nf-chat-webhook">Webhook Google Chat</label>
+                  <input type="url" id="nf-chat-webhook" class="sp-form-input" placeholder="https://chat.googleapis.com/v1/spaces/.../messages?key=... (se vazio, usa padrão)">
+                </div>
+                <div id="nf-wrap-teams" class="sp-form-group" style="margin-bottom:8px; display:none;">
+                  <label class="sp-form-label" for="nf-teams-webhook">Webhook Microsoft Teams</label>
+                  <input type="url" id="nf-teams-webhook" class="sp-form-input" placeholder="https://.../workflows/...">
+                </div>
+                <div id="nf-wrap-email" style="display:none; grid-template-columns: 1fr 1fr; gap:8px;">
+                  <div class="sp-form-group" style="margin:0;">
+                    <label class="sp-form-label" for="nf-email-to">Destinatários de E-mail (separados por vírgula)</label>
+                    <input type="text" id="nf-email-to" class="sp-form-input" placeholder="cleber.goncalves@ibope.com, equipe@ibope.com">
+                  </div>
+                  <div class="sp-form-group" style="margin:0;">
+                    <label class="sp-form-label" for="nf-email-subject">Assunto do E-mail</label>
+                    <input type="text" id="nf-email-subject" class="sp-form-input" value="${d.emailSubject || '[Suporte Captação] Alerta Automático'}">
+                  </div>
+                </div>
+              </div>
+
+              <div class="sp-form-group" style="margin-bottom:14px;">
+                <label class="sp-form-label" for="nf-template">3️⃣ Modelo da Mensagem (variáveis: <code>{{flowName}}</code>, <code>{{count}}</code>, <code>{{timestamp}}</code>, <code>{{items}}</code>)</label>
+                <textarea id="nf-template" class="sp-form-input" rows="3">${d.messageTemplate || ''}</textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid #E2E8F0; padding-top:12px;">
+                <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-new-automation-flow').remove()">Cancelar</button>
+                <button type="submit" id="btn-submit-new-flow" class="btn-action btn-action-primary" style="font-weight:700;">✅ Criar Fluxo &amp; Abrir Subaba</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', html);
+      toggleNewFlowActionFields();
+    }
+
+    function toggleNewFlowActionFields() {
+      const act = document.getElementById('nf-action-type')?.value || 'google_chat';
+      const wChat = document.getElementById('nf-wrap-chat');
+      const wTeams = document.getElementById('nf-wrap-teams');
+      const wEmail = document.getElementById('nf-wrap-email');
+      if (wChat) wChat.style.display = (act === 'google_chat' || act === 'chat_and_email') ? 'block' : 'none';
+      if (wTeams) wTeams.style.display = (act === 'teams') ? 'block' : 'none';
+      if (wEmail) wEmail.style.display = (act === 'email' || act === 'chat_and_email') ? 'grid' : 'none';
+    }
+
+    function saveNewFlowFromModal(ev) {
+      if (ev) ev.preventDefault();
+      if (!requireOwnerAccess('Salvar Novo Fluxo')) return;
+      const name = (document.getElementById('nf-name')?.value || '').trim();
+      if (!name) { showToast('Informe o nome do fluxo.', 'warning'); return; }
+      const newFlow = {
+        id: 'flow_' + Date.now(),
+        icon: (document.getElementById('nf-icon')?.value || '⚡').trim(),
+        name: name,
+        enabled: true,
+        schedule: document.getElementById('nf-schedule')?.value || '15min',
+        source: document.getElementById('nf-source')?.value || 'redmine',
+        conditionField: (document.getElementById('nf-cond-field')?.value || '').trim(),
+        conditionOp: document.getElementById('nf-cond-op')?.value || 'contains',
+        conditionValue: (document.getElementById('nf-cond-val')?.value || '').trim(),
+        actionType: document.getElementById('nf-action-type')?.value || 'google_chat',
+        chatWebhookUrl: (document.getElementById('nf-chat-webhook')?.value || '').trim(),
+        teamsWebhookUrl: (document.getElementById('nf-teams-webhook')?.value || '').trim(),
+        emailTo: (document.getElementById('nf-email-to')?.value || '').trim(),
+        emailSubject: (document.getElementById('nf-email-subject')?.value || '').trim(),
+        messageTemplate: (document.getElementById('nf-template')?.value || '').trim(),
+        createdAt: new Date().toISOString()
+      };
+      if (!Array.isArray(SITE_CONFIG.customFlows)) SITE_CONFIG.customFlows = [];
+      SITE_CONFIG.customFlows.push(newFlow);
+      try { localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG)); } catch (e) {}
+      pushSiteConfigToCloud(SITE_CONFIG);
+      document.getElementById('modal-new-automation-flow')?.remove();
+      renderCustomFlowTabs();
+      switchConfigSubTab('flow:' + newFlow.id);
+      showToast(`✅ Fluxo "${newFlow.name}" criado e adicionado como nova subaba!`, 'success');
+    }
+
+    function renderCustomFlowSubpane(flowId) {
+      const pane = document.getElementById('cfg-subpane-custom_flow');
+      if (!pane) return;
+      const f = (SITE_CONFIG.customFlows || []).find(x => x.id === flowId);
+      if (!f) { switchConfigSubTab('geral'); return; }
+      pane.innerHTML = `
+        <div style="background:#FFFFFF; border:1px solid #C4B5FD; border-left:4px solid #7C3AED; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">${f.icon || '⚡'} Fluxo Customizado: ${f.name}</h3>
+              <div style="font-size:12px; color:#64748B;">ID: <code>${f.id}</code> &bull; Alterações aqui são salvas na nuvem e executadas pelo Google Apps Script.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-action" style="background:#059669; color:#fff; padding:6px 12px; font-size:12px;" onclick="runCustomFlowNow('${f.id}')">▶️ Testar / Executar Agora</button>
+              <button type="button" class="btn-action btn-action-primary" style="padding:6px 12px; font-size:12px;" onclick="saveCustomFlowSubpane('${f.id}')">💾 Salvar Fluxo</button>
+              <button type="button" class="btn-action" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5; padding:6px 12px; font-size:12px;" onclick="deleteCustomFlow('${f.id}')">🗑️ Excluir</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: 76px 1fr 160px 120px; gap:10px; margin-bottom:12px;">
+            <div><label class="sp-form-label">Ícone</label><input type="text" id="cf-icon" class="sp-form-input" value="${f.icon || '⚡'}" style="text-align:center;"></div>
+            <div><label class="sp-form-label">Nome do Fluxo</label><input type="text" id="cf-name" class="sp-form-input" value="${f.name || ''}"></div>
+            <div><label class="sp-form-label">Frequência</label>
+              <select id="cf-schedule" class="sp-form-select">
+                <option value="15min" ${f.schedule === '15min' ? 'selected' : ''}>A cada 15 min</option>
+                <option value="1h" ${f.schedule === '1h' ? 'selected' : ''}>A cada 1 hora</option>
+                <option value="daily_09" ${f.schedule === 'daily_09' ? 'selected' : ''}>Diário (09:00)</option>
+                <option value="manual" ${f.schedule === 'manual' ? 'selected' : ''}>Somente Manual</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end; padding-bottom:8px;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; cursor:pointer;"><input type="checkbox" id="cf-enabled" ${f.enabled !== false ? 'checked' : ''}> Ativo</label>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-bottom:12px;">
+            <div><label class="sp-form-label">Fonte de Dados</label>
+              <select id="cf-source" class="sp-form-select">
+                <option value="redmine" ${f.source === 'redmine' ? 'selected' : ''}>🐞 Redmine</option>
+                <option value="ocorrencias" ${f.source === 'ocorrencias' ? 'selected' : ''}>🚨 Ocorrências</option>
+                <option value="streaming" ${f.source === 'streaming' ? 'selected' : ''}>⚽ Streaming</option>
+                <option value="access_requests" ${f.source === 'access_requests' ? 'selected' : ''}>🔑 Solicitações RBAC</option>
+                <option value="indicadores" ${f.source === 'indicadores' ? 'selected' : ''}>📊 Indicadores</option>
+              </select>
+            </div>
+            <div><label class="sp-form-label">Campo da Condição</label><input type="text" id="cf-cond-field" class="sp-form-input" value="${f.conditionField || ''}"></div>
+            <div><label class="sp-form-label">Operador</label>
+              <select id="cf-cond-op" class="sp-form-select">
+                <option value="contains" ${f.conditionOp === 'contains' ? 'selected' : ''}>Contém</option>
+                <option value="equals" ${f.conditionOp === 'equals' ? 'selected' : ''}>Igual a</option>
+                <option value="not_equals" ${f.conditionOp === 'not_equals' ? 'selected' : ''}>Diferente de</option>
+                <option value="gt" ${f.conditionOp === 'gt' ? 'selected' : ''}>Maior que (&gt;)</option>
+                <option value="always" ${f.conditionOp === 'always' ? 'selected' : ''}>Sempre</option>
+              </select>
+            </div>
+            <div><label class="sp-form-label">Valor Esperado</label><input type="text" id="cf-cond-val" class="sp-form-input" value="${f.conditionValue || ''}"></div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;">
+            <div><label class="sp-form-label">Canal de Envio</label>
+              <select id="cf-action-type" class="sp-form-select">
+                <option value="google_chat" ${f.actionType === 'google_chat' ? 'selected' : ''}>💬 Google Chat</option>
+                <option value="email" ${f.actionType === 'email' ? 'selected' : ''}>📧 E-mail Corporativo</option>
+                <option value="chat_and_email" ${f.actionType === 'chat_and_email' ? 'selected' : ''}>💬 + 📧 Chat e E-mail</option>
+                <option value="teams" ${f.actionType === 'teams' ? 'selected' : ''}>🟣 Microsoft Teams</option>
+              </select>
+            </div>
+            <div><label class="sp-form-label">Webhook Google Chat</label><input type="url" id="cf-chat-webhook" class="sp-form-input" value="${f.chatWebhookUrl || ''}"></div>
+            <div><label class="sp-form-label">Destinatários E-mail</label><input type="text" id="cf-email-to" class="sp-form-input" value="${f.emailTo || ''}" placeholder="email1@ibope.com, email2@ibope.com"></div>
+            <div><label class="sp-form-label">Assunto do E-mail</label><input type="text" id="cf-email-subject" class="sp-form-input" value="${f.emailSubject || ''}"></div>
+          </div>
+          <div class="sp-form-group" style="margin-bottom:0;">
+            <label class="sp-form-label">Modelo da Mensagem</label>
+            <textarea id="cf-template" class="sp-form-input" rows="3">${f.messageTemplate || ''}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveCustomFlowSubpane(flowId) {
+      if (!requireOwnerAccess('Salvar Fluxo')) return;
+      const f = (SITE_CONFIG.customFlows || []).find(x => x.id === flowId);
+      if (!f) return;
+      f.icon = (document.getElementById('cf-icon')?.value || '⚡').trim();
+      f.name = (document.getElementById('cf-name')?.value || f.name).trim();
+      f.schedule = document.getElementById('cf-schedule')?.value || '15min';
+      f.enabled = Boolean(document.getElementById('cf-enabled')?.checked);
+      f.source = document.getElementById('cf-source')?.value || 'redmine';
+      f.conditionField = (document.getElementById('cf-cond-field')?.value || '').trim();
+      f.conditionOp = document.getElementById('cf-cond-op')?.value || 'contains';
+      f.conditionValue = (document.getElementById('cf-cond-val')?.value || '').trim();
+      f.actionType = document.getElementById('cf-action-type')?.value || 'google_chat';
+      f.chatWebhookUrl = (document.getElementById('cf-chat-webhook')?.value || '').trim();
+      f.emailTo = (document.getElementById('cf-email-to')?.value || '').trim();
+      f.emailSubject = (document.getElementById('cf-email-subject')?.value || '').trim();
+      f.messageTemplate = (document.getElementById('cf-template')?.value || '').trim();
+      try { localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG)); } catch (e) {}
+      pushSiteConfigToCloud(SITE_CONFIG);
+      renderCustomFlowTabs();
+      switchConfigSubTab('flow:' + f.id);
+      showToast(`💾 Fluxo "${f.name}" salvo e sincronizado na nuvem!`, 'success');
+    }
+
+    async function runCustomFlowNow(flowId) {
+      if (!requireOwnerAccess('Executar Fluxo')) return;
+      saveCustomFlowSubpane(flowId);
+      const f = (SITE_CONFIG.customFlows || []).find(x => x.id === flowId);
+      if (!f) return;
+      if (window.location.protocol === 'file:') {
+        showToast(`ℹ️ Em arquivo local (file://), o fluxo "${f.name}" foi salvo; a execução real roda via HTTPS no Apps Script.`, 'info');
+        return;
+      }
+      try {
+        showToast(`▶️ Executando fluxo "${f.name}" no Google Apps Script...`, 'info');
+        const resp = await fetch(getGasApiUrl() + '?action=run_custom_flow&flow_json=' + encodeURIComponent(JSON.stringify(f)) + '&t=' + Date.now());
+        const data = await resp.json().catch(() => null);
+        if (data && (data.status === 'success' || data.status === 'skipped' || data.status === 'partial')) {
+          showToast(`✅ Fluxo "${f.name}": ${data.matchedCount || 0} registro(s) filtrados (${data.chatSent ? 'Chat ✓ ' : ''}${data.emailSent ? 'E-mail ✓ ' : ''}${data.teamsSent ? 'Teams ✓' : ''})`, 'success');
+        } else {
+          showToast('⚠️ Atualize a implantação do Apps Script para executar fluxos customizados na nuvem.', 'warning');
+        }
+      } catch (e) {
+        showToast('⚠️ Falha de conexão ao executar fluxo no Apps Script.', 'warning');
+      }
+    }
+
+    async function deleteCustomFlow(flowId) {
+      if (!requireOwnerAccess('Excluir Fluxo')) return;
+      const f = (SITE_CONFIG.customFlows || []).find(x => x.id === flowId);
+      if (!f) return;
+      const ok = await showCustomDeleteModal('Excluir Fluxo de Automação', `Deseja remover permanentemente o fluxo "${f.name}"?`);
+      if (!ok) return;
+      SITE_CONFIG.customFlows = (SITE_CONFIG.customFlows || []).filter(x => x.id !== flowId);
+      try { localStorage.setItem('sp_site_config', JSON.stringify(SITE_CONFIG)); } catch (e) {}
+      pushSiteConfigToCloud(SITE_CONFIG);
+      renderCustomFlowTabs();
+      switchConfigSubTab('geral');
+      showToast(`🗑️ Fluxo "${f.name}" removido.`, 'info');
+    }
+
+    async function triggerStreamingAgendaChat() {
+      if (!requireOwnerAccess('Enviar Agenda Streaming')) return;
+      saveSiteConfigForm();
+      if (window.location.protocol === 'file:') {
+        showToast('ℹ️ Disparo da Agenda Streaming disponível via HTTPS no portal publicado.', 'info');
+        return;
+      }
+      try {
+        const qs = '?action=send_chat_agenda' + (SITE_CONFIG.streamingChatWebhookUrl ? '&webhook_url=' + encodeURIComponent(SITE_CONFIG.streamingChatWebhookUrl) : '') + '&t=' + Date.now();
+        const resp = await fetch(getGasApiUrl() + qs);
+        const data = await resp.json().catch(() => null);
+        if (data && data.status === 'success') {
+          showToast(`📢 Agenda enviada ao Google Chat! Hoje: ${data.hoje || 0} jogo(s), Amanhã: ${data.amanha || 0} jogo(s).`, 'success');
+        } else {
+          showToast('⚠️ Configure o Webhook do Google Chat na aba Agenda Streaming.', 'warning');
+        }
+      } catch (e) {
+        showToast('⚠️ Erro ao acionar Agenda Streaming no Apps Script.', 'warning');
+      }
+    }
+
     window.renderPermsTable = renderPermsTable;
     window.renderSiteConfigPane = renderSiteConfigPane;
     window.saveSiteConfigForm = saveSiteConfigForm;
+    window.switchConfigSubTab = switchConfigSubTab;
+    window.openNewFlowModal = openNewFlowModal;
+    window.toggleNewFlowActionFields = toggleNewFlowActionFields;
+    window.saveNewFlowFromModal = saveNewFlowFromModal;
+    window.saveCustomFlowSubpane = saveCustomFlowSubpane;
+    window.runCustomFlowNow = runCustomFlowNow;
+    window.deleteCustomFlow = deleteCustomFlow;
+    window.triggerStreamingAgendaChat = triggerStreamingAgendaChat;
     window.triggerRedmineSlaRecalc = triggerRedmineSlaRecalc;
     window.triggerIndicadoresPerdasChat = triggerIndicadoresPerdasChat;
     window.testGasApiConnection = testGasApiConnection;

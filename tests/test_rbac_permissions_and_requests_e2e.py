@@ -227,14 +227,32 @@ def test_dev_config_site_admin_only_and_live_reflection_e2e():
         assert page.locator("#cfg-audit-cards > div").count() == 6
 
         page.fill("#cfg-site-title", "| Suporte Captação NOC")
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='sla_redmine']").click()
+        page.wait_for_timeout(150)
         page.fill("#cfg-sla-24h", "12")
         page.fill("#cfg-sla-48h", "36")
         page.fill("#cfg-sla-pendente-days", "3")
         page.fill("#cfg-sla-teams-webhook", "https://teams.example.com/webhook/redmine")
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='indicadores']").click()
+        page.wait_for_timeout(150)
         page.fill("#cfg-indicadores-teams-webhook", "https://teams.example.com/webhook/indicadores")
         page.locator("#pane-config_site .sp-btn-new").click()
         page.wait_for_timeout(200)
         assert page.locator("#site-header-subtitle").inner_text().strip() == "| Suporte Captação NOC"
+
+        # 1.5 Testar Galeria de Fluxos Prontos + Criação de Novo Fluxo que vira Nova Subaba
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='templates']").click()
+        page.wait_for_timeout(150)
+        assert page.locator("#cfg-templates-grid > div").count() == 6, "Galeria deve exibir 6 fluxos prontos"
+        page.locator("#cfg-templates-grid button", has_text="Usar este Modelo").first.click()
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-new-automation-flow").is_visible()
+        page.fill("#nf-email-to", "cleber.goncalves@ibope.com")
+        page.locator("#btn-submit-new-flow").click()
+        page.wait_for_timeout(250)
+        assert not page.locator("#modal-new-automation-flow").is_visible()
+        assert page.locator("#cfg-custom-flow-tabs-container button").count() == 1, "Novo fluxo deve virar subaba imediatamente"
+        assert page.locator("#cfg-subpane-custom_flow").is_visible()
 
         # Persiste no reload
         page.reload()
@@ -242,6 +260,7 @@ def test_dev_config_site_admin_only_and_live_reflection_e2e():
         assert page.locator("#site-header-subtitle").inner_text().strip() == "| Suporte Captação NOC"
         page.evaluate("() => showPane('config_site', 'Config. do Site')")
         page.wait_for_timeout(200)
+        assert page.locator("#cfg-custom-flow-tabs-container button").count() == 1, "Subaba do fluxo customizado deve persistir no reload"
         assert page.locator("#cfg-sla-24h").input_value() == "12"
         assert page.locator("#cfg-sla-48h").input_value() == "36"
         assert page.locator("#cfg-sla-pendente-days").input_value() == "3"

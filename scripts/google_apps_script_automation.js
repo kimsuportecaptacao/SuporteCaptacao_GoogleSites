@@ -596,7 +596,9 @@ function loadPortalFlowConfig(ss) {
     slaTeamsWebhookUrl: "",
     indicadoresSheetId: "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U",
     indicadoresChatWebhookUrl: "",
-    indicadoresTeamsWebhookUrl: ""
+    indicadoresTeamsWebhookUrl: "",
+    streamingChatWebhookUrl: "",
+    customFlows: []
   };
   try {
     const sheetCfg = ss.getSheetByName("Config_Portal");
@@ -775,9 +777,243 @@ function recalcularSLAsRedmine(configOverride) {
 
 function configurarGatilhoSlaRedmine15Min() {
   ScriptApp.getProjectTriggers().forEach(t => {
-    if (t.getHandlerFunction() === "recalcularSLAsRedmine") ScriptApp.deleteTrigger(t);
+    if (t.getHandlerFunction() === "recalcularSLAsRedmine" || t.getHandlerFunction() === "executarFluxosCustomizadosAgendados") {
+      ScriptApp.deleteTrigger(t);
+    }
   });
   ScriptApp.newTrigger("recalcularSLAsRedmine").timeBased().everyMinutes(15).create();
+  ScriptApp.newTrigger("executarFluxosCustomizadosAgendados").timeBased().everyMinutes(15).create();
+}
+
+function loadSourceRecordsForFlow_(source, ss, cfg, sheetIdOverride) {
+  const src = String(source || "redmine").toLowerCase().trim();
+  if (src === "redmine") {
+    const sh = getOrCreateRedmineSheet(ss);
+    const lr = sh.getLastRow();
+    if (lr < 2) return [];
+    const vals = sh.getRange(2, 1, lr - 1, REDMINE_HEADERS_47.length).getValues();
+    return vals.map(r => {
+      const obj = {};
+      REDMINE_HEADERS_47.forEach((h, i) => { obj[h] = r[i]; });
+      return obj;
+    }).filter(o => o.Redmine || o.TituloTarefa);
+  }
+  if (src === "ocorrencias") {
+    const sh = ss.getSheetByName("Painel de Ocorrências");
+    if (!sh || sh.getLastRow() < 2) return [];
+    const cols = ["ID", "Status", "Criado", "Host", "CS", "Veiculo", "Equipamento", "TipoProblema", "EmRecuperacao", "GravacaoStreaming", "InformarOperacao", "AcoesExecutadas", "AreaResponsavel", "Redmine"];
+    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, cols.length).getValues();
+    return vals.map(r => {
+      const obj = {};
+      cols.forEach((h, i) => { obj[h] = r[i]; });
+      return obj;
+    }).filter(o => o.ID || o.Host);
+  }
+  if (src === "streaming") {
+    const sh = ss.getSheetByName("Programação de eventos - Stream") || ss.getActiveSheet();
+    if (!sh || sh.getLastRow() < 2) return [];
+    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 11).getValues();
+    return vals.map(r => ({
+      Anexos: r[0], Mes: r[1], Data: formatarDataBR(r[2], ss), Horario: r[3],
+      Campeonato: r[4], Partida: r[5], Responsavel: r[6], Canal: r[7],
+      PVID: r[8], StatusEntrega: r[9], Programado: r[10]
+    })).filter(o => o.Partida);
+  }
+  if (src === "access_requests") {
+    const sh = getOrCreateAccessRequestsSheet(ss);
+    if (sh.getLastRow() < 2) return [];
+    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, ACCESS_REQ_HEADERS.length).getValues();
+    return vals.map(r => {
+      const obj = {};
+      ACCESS_REQ_HEADERS.forEach((h, i) => { obj[h] = r[i]; });
+      return obj;
+    }).filter(o => o.id);
+  }
+  if (src === "indicadores") {
+    try {
+      const sid = extractDriveId_(sheetIdOverride || cfg.indicadoresSheetId || "1qvHsScn-6Qh4ekcVcQa_kxnUYyjAl7UGXtwGlaZzJ9U");
+      const indSs = SpreadsheetApp.openById(sid);
+      const sh = indSs.getSheets()[0];
+      if (!sh || sh.getLastRow() < 3) return [];
+      const rows = sh.getRange(3, 1, sh.getLastRow() - 2, 4).getValues();
+      const out = [];
+      for (let i = 0; i < rows.length; i++) {
+        const a = String(rows[i][0] || "").trim();
+        if (a.toLowerCase().includes("total geral")) break;
+        if (a || rows[i][1]) out.push({ Praca: a, Emissora: String(rows[i][1] || ""), Horas: String(rows[i][2] || ""), Classificacao: String(rows[i][3] || "") });
+      }
+      return out;
+    } catch (e) { return []; }
+  }
+  return [];
+}
+
+function matchesFlowCondition_(row, field, op, expected) {
+  const operator = String(op || "always").toLowerCase().trim();
+  if (operator === "always" || !field) return true;
+  let rawVal = row[field];
+  if (rawVal === undefined) {
+    const fLow = String(field).toLowerCase().trim();
+    const key = Object.keys(row).find(k => k.toLowerCase() === fLow);
+    if (key) rawVal = row[key];
+  }
+  const actual = String(rawVal === undefined || rawVal === null ? "" : rawVal).trim();
+  const target = String(expected === undefined || expected === null ? "" : expected).trim();
+  if (operator === "equals") return actual.toLowerCase() === target.toLowerCase();
+  if (operator === "not_equals") return actual.toLowerCase() !== target.toLowerCase();
+  if (operator === "contains") return actual.toLowerCase().includes(target.toLowerCase());
+  if (operator === "gt") {
+    const na = parseFloat(actual.replace(",", "."));
+    const nt = parseFloat(target.replace(",", "."));
+    return !isNaN(na) && !isNaN(nt) && na > nt;
+  }
+  return true;
+}
+
+function formatFlowItemLine_(row, source) {
+  const src = String(source || "").toLowerCase();
+  if (src === "redmine") return `• #${row.Redmine || "-"} | ${row.Praca || "-"} (${row.Veiculo || "-"}) — ${row.TituloTarefa || "-"} [${row.RedmineStatus || "-"}]`;
+  if (src === "ocorrencias") return `• #${row.ID || "-"} | ${row.Host || "-"} (${row.Veiculo || "-"}) — ${row.TipoProblema || "-"} [${row.Status || "-"}]`;
+  if (src === "streaming") return `• ${row.Data || "-"} ${row.Horario || ""} | ${row.Partida || "-"} (${row.Canal || "-"}) [${row.StatusEntrega || "-"}]`;
+  if (src === "access_requests") return `• ${row.requesterName || "-"} (${row.requesterEmail || "-"}) → ${row.scopeLabel || row.scopeId || "-"} [${row.status || "-"}]`;
+  if (src === "indicadores") return `• ${row.Praca || "-"} (${row.Emissora || "-"}) — ${row.Horas || "-"} [${row.Classificacao || "-"}]`;
+  return "• " + Object.keys(row).slice(0, 4).map(k => `${k}: ${row[k]}`).join(" | ");
+}
+
+function executarFluxoCustomizado(flowObj, ssOverride) {
+  if (!flowObj || typeof flowObj !== "object") {
+    return { status: "error", message: "Objeto de fluxo inválido." };
+  }
+  const ss = ssOverride || SpreadsheetApp.getActiveSpreadsheet();
+  const cfg = loadPortalFlowConfig(ss);
+  const flowName = String(flowObj.name || "Fluxo Personalizado").trim();
+  const source = String(flowObj.source || "redmine").toLowerCase().trim();
+  const rows = loadSourceRecordsForFlow_(source, ss, cfg, flowObj.sheetId);
+  const matched = rows.filter(r => matchesFlowCondition_(r, flowObj.conditionField, flowObj.conditionOp, flowObj.conditionValue));
+
+  if (matched.length === 0 && flowObj.sendIfEmpty !== true) {
+    return {
+      status: "skipped",
+      flowId: flowObj.id || "",
+      flowName: flowName,
+      source: source,
+      totalScanned: rows.length,
+      matchedCount: 0,
+      reason: "no_matching_records"
+    };
+  }
+
+  const nowStr = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone() || "America/Sao_Paulo", "dd/MM/yyyy HH:mm");
+  const itemsBlock = matched.slice(0, 20).map(r => formatFlowItemLine_(r, source)).join("\n") || "(Nenhum registro correspondente)";
+  let msgText = String(flowObj.messageTemplate || "").trim();
+  if (!msgText) {
+    msgText = `⚡ *${flowName}*\n📅 ${nowStr} • Fonte: ${source} • Registros: ${matched.length}\n\n${itemsBlock}`;
+  } else {
+    msgText = msgText
+      .replace(/\{\{count\}\}|\{\{total\}\}/gi, String(matched.length))
+      .replace(/\{\{flowName\}\}|\{\{titulo\}\}/gi, flowName)
+      .replace(/\{\{source\}\}/gi, source)
+      .replace(/\{\{timestamp\}\}|\{\{data\}\}/gi, nowStr)
+      .replace(/\{\{items\}\}/gi, itemsBlock);
+  }
+
+  const actionType = String(flowObj.actionType || "google_chat").toLowerCase().trim();
+  const chatUrl = String(flowObj.chatWebhookUrl || flowObj.webhookUrl || cfg.slaChatWebhookUrl || "").trim();
+  const teamsUrl = String(flowObj.teamsWebhookUrl || cfg.slaTeamsWebhookUrl || "").trim();
+  const emailTo = String(flowObj.emailTo || "").trim();
+  const emailSubject = String(flowObj.emailSubject || `[Suporte Captação] ${flowName} (${matched.length} registros)`).trim();
+
+  let chatSent = false;
+  let teamsSent = false;
+  let emailSent = false;
+  const errors = [];
+
+  if ((actionType === "google_chat" || actionType === "chat_and_email") && chatUrl) {
+    try {
+      const resp = UrlFetchApp.fetch(chatUrl, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify({ text: msgText }),
+        muteHttpExceptions: true
+      });
+      chatSent = resp.getResponseCode() >= 200 && resp.getResponseCode() < 300;
+      if (!chatSent) errors.push("google_chat_http_" + resp.getResponseCode());
+    } catch (eC) {
+      errors.push("google_chat:" + String(eC));
+    }
+  }
+
+  if (actionType === "teams" && teamsUrl) {
+    try {
+      const card = {
+        type: "message",
+        attachments: [{
+          contentType: "application/vnd.microsoft.card.adaptive",
+          content: {
+            $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+            type: "AdaptiveCard",
+            version: "1.4",
+            body: [
+              { type: "TextBlock", text: `⚡ ${flowName} (${matched.length} registros)`, weight: "Bolder", size: "Medium" },
+              { type: "TextBlock", text: msgText, wrap: true }
+            ]
+          }
+        }]
+      };
+      const respT = UrlFetchApp.fetch(teamsUrl, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify(card),
+        muteHttpExceptions: true
+      });
+      teamsSent = respT.getResponseCode() >= 200 && respT.getResponseCode() < 300;
+      if (!teamsSent) errors.push("teams_http_" + respT.getResponseCode());
+    } catch (eT) {
+      errors.push("teams:" + String(eT));
+    }
+  }
+
+  if ((actionType === "email" || actionType === "chat_and_email") && emailTo) {
+    try {
+      MailApp.sendEmail({
+        to: emailTo,
+        subject: emailSubject,
+        body: msgText,
+        htmlBody: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#0F172A;line-height:1.5;">${msgText.replace(/\n/g, "<br>")}</div>`
+      });
+      emailSent = true;
+    } catch (eM) {
+      errors.push("email:" + String(eM));
+    }
+  }
+
+  return {
+    status: errors.length === 0 ? "success" : "partial",
+    flowId: flowObj.id || "",
+    flowName: flowName,
+    source: source,
+    totalScanned: rows.length,
+    matchedCount: matched.length,
+    actionType: actionType,
+    chatSent: chatSent,
+    teamsSent: teamsSent,
+    emailSent: emailSent,
+    errors: errors,
+    preview: msgText.slice(0, 400)
+  };
+}
+
+function executarFluxosCustomizadosAgendados() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cfg = loadPortalFlowConfig(ss);
+  const flows = Array.isArray(cfg.customFlows) ? cfg.customFlows : [];
+  const results = [];
+  flows.forEach(f => {
+    if (f && f.enabled !== false && f.schedule && f.schedule !== "manual") {
+      results.push(executarFluxoCustomizado(f, ss));
+    }
+  });
+  return { status: "success", executed: results.length, results: results };
 }
 
 function enviarRelatorioIndicadoresPerdasGoogleChat(webhookUrlOverride, sheetIdOverride, teamsWebhookOverride) {
@@ -1162,6 +1398,16 @@ function doPost(e) {
     if (data.action === "send_indicadores_perdas") {
       const resInd = enviarRelatorioIndicadoresPerdasGoogleChat(data.webhook_url, data.sheet_id, data.teams_webhook_url);
       return ContentService.createTextOutput(JSON.stringify(resInd)).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (data.action === "run_custom_flow") {
+      let flowObj = data.flow || null;
+      if (!flowObj && data.flow_id) {
+        const cfgFlow = loadPortalFlowConfig(ss);
+        flowObj = (cfgFlow.customFlows || []).find(f => String(f.id) === String(data.flow_id)) || null;
+      }
+      const resFlow = flowObj ? executarFluxoCustomizado(flowObj, ss) : { status: "error", message: "Fluxo não encontrado." };
+      return ContentService.createTextOutput(JSON.stringify(resFlow)).setMimeType(ContentService.MimeType.JSON);
     }
 
     // 1. Ação Especial: Disparo da Agenda de Streaming para o Google Chat
@@ -1670,6 +1916,19 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action === "sync_drive_permissions") {
     const resDrive = syncAllUsersGoogleDrivePermissions(e.parameter.email || "");
     return ContentService.createTextOutput(JSON.stringify(resDrive)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 1.45. Execução sob demanda de Fluxo Customizado (via GET)
+  if (e && e.parameter && e.parameter.action === "run_custom_flow") {
+    let flowObj = null;
+    if (e.parameter.flow_json) {
+      try { flowObj = JSON.parse(e.parameter.flow_json); } catch (errF) {}
+    } else if (e.parameter.flow_id) {
+      const cfgFlow = loadPortalFlowConfig(ss);
+      flowObj = (cfgFlow.customFlows || []).find(f => String(f.id) === String(e.parameter.flow_id)) || null;
+    }
+    const resFlow = flowObj ? executarFluxoCustomizado(flowObj, ss) : { status: "error", message: "Fluxo não encontrado." };
+    return ContentService.createTextOutput(JSON.stringify(resFlow)).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 1.5. Consulta da Lista Redmine (47 Colunas PascalCase - API REST PowerShell / Cássio)
