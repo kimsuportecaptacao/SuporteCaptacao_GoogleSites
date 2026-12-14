@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-14T00:47:20Z",
+  "updated_at": "2026-12-14T00:47:36Z",
   "items_count": 327,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3511,
-      "lastModifiedDateTime": "2026-12-13T23:32:23Z",
+      "size": 11432,
+      "lastModifiedDateTime": "2026-12-14T00:47:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_IND_20261213.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Detroit Pistons @ Indiana Pacers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (19:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Detroit Pistons 108 x 122 Indiana Pacers",
         "Criado_Por": "svc.captacao",
         "partida": "Detroit Pistons @ Indiana Pacers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "13/12/2026 19:00",
@@ -1432,16 +1432,16 @@
         "Partida": "Detroit Pistons @ Indiana Pacers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (19:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Detroit Pistons 108 x 122 Indiana Pacers",
         "Criado_Por": "svc.captacao",
         "partida": "Detroit Pistons @ Indiana Pacers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
