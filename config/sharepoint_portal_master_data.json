@@ -82217,7 +82217,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-15T20:53:43Z",
+      "lastModifiedDateTime": "2026-12-15T20:54:02Z",
       "items_count": 341,
       "items": [
         {
@@ -92792,7 +92792,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-15T20:54:14.661932+00:00",
+      "last_sync_utc": "2026-12-15T20:57:07.316217+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
