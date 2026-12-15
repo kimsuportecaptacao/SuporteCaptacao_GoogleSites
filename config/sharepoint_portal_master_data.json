@@ -199495,7 +199495,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-15T00:16:53Z",
+      "lastModifiedDateTime": "2026-12-15T00:21:20Z",
       "items_count": 330,
       "items": [
         {
@@ -204441,7 +204441,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-08T10:16:27Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T00:10:46Z",
+          "Modified": "2026-12-15T00:17:29Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "12668",
@@ -204455,7 +204455,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_LAC_at_SAS_20261213.pdf",
-          "Modificado": "2026-12-15T00:10:46Z",
+          "Modificado": "2026-12-15T00:17:29Z",
           "Criado": "2026-12-08T10:16:27Z"
         },
         {
@@ -204472,7 +204472,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-08T10:16:31Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T00:11:01Z",
+          "Modified": "2026-12-15T00:17:47Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11454",
@@ -204486,7 +204486,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_NOP_at_SAC_20261213.pdf",
-          "Modificado": "2026-12-15T00:11:01Z",
+          "Modificado": "2026-12-15T00:17:47Z",
           "Criado": "2026-12-08T10:16:31Z"
         },
         {
@@ -204503,7 +204503,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-07T06:50:29Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T00:14:41Z",
+          "Modified": "2026-12-15T00:21:13Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11442",
@@ -204517,7 +204517,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_BOS_at_BKN_20261213.pdf",
-          "Modificado": "2026-12-15T00:14:41Z",
+          "Modificado": "2026-12-15T00:21:13Z",
           "Criado": "2026-12-07T06:50:29Z"
         },
         {
@@ -209729,7 +209729,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-15T00:17:11.593026+00:00",
+      "last_sync_utc": "2026-12-15T00:22:05.891802+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
