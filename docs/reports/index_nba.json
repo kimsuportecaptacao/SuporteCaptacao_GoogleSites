@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-15T06:30:39Z",
+  "updated_at": "2026-12-15T06:30:52Z",
   "items_count": 330,
   "items": [
     {
@@ -1355,7 +1355,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11438,
-      "lastModifiedDateTime": "2026-12-15T06:24:30Z",
+      "lastModifiedDateTime": "2026-12-15T06:30:49Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BKN_at_DET_20261214.pdf",
       "childCount": null,
