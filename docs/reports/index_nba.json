@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-15T07:57:20Z",
+  "updated_at": "2026-12-15T07:57:48Z",
   "items_count": 330,
   "items": [
     {
@@ -1067,7 +1067,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11440,
-      "lastModifiedDateTime": "2026-12-15T07:51:44Z",
+      "lastModifiedDateTime": "2026-12-15T07:57:30Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_HOU_20261214.pdf",
       "childCount": null,
