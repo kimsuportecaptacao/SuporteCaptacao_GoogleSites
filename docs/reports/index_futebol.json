@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-15T12:35:05Z",
+  "updated_at": "2026-12-15T12:42:25Z",
   "items_count": 46,
   "items": [
     {
@@ -1738,8 +1738,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1435781,
-      "lastModifiedDateTime": "2026-12-14T11:35:38Z",
+      "size": 1051508,
+      "lastModifiedDateTime": "2026-12-15T12:38:02Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vitória_x_vasco_da_gama_20260903.pdf",
       "childCount": null,
@@ -2074,8 +2074,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3004416,
-      "lastModifiedDateTime": "2026-12-12T12:17:15Z",
+      "size": 3037914,
+      "lastModifiedDateTime": "2026-12-15T12:42:19Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_são_paulo_20260823.pdf",
       "childCount": null,
