@@ -210101,7 +210101,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-15T04:46:54Z",
+      "lastModifiedDateTime": "2026-12-15T04:47:55Z",
       "items_count": 330,
       "items": [
         {
@@ -214241,7 +214241,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:35Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T04:41:46Z",
+          "Modified": "2026-12-15T04:47:22Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11440",
@@ -214255,7 +214255,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_NYK_at_HOU_20261214.pdf",
-          "Modificado": "2026-12-15T04:41:46Z",
+          "Modificado": "2026-12-15T04:47:22Z",
           "Criado": "2026-12-11T10:53:35Z"
         },
         {
@@ -214272,7 +214272,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:38Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T04:42:04Z",
+          "Modified": "2026-12-15T04:47:37Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11430",
@@ -214286,7 +214286,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_ATL_at_PHX_20261214.pdf",
-          "Modificado": "2026-12-15T04:42:04Z",
+          "Modificado": "2026-12-15T04:47:37Z",
           "Criado": "2026-12-11T10:53:38Z"
         },
         {
@@ -214303,7 +214303,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:41Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T04:42:22Z",
+          "Modified": "2026-12-15T04:47:53Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11447",
@@ -214317,7 +214317,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_MIN_at_UTA_20261214.pdf",
-          "Modificado": "2026-12-15T04:42:22Z",
+          "Modificado": "2026-12-15T04:47:53Z",
           "Criado": "2026-12-11T10:53:41Z"
         },
         {
@@ -220335,7 +220335,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-15T04:47:11.495735+00:00",
+      "last_sync_utc": "2026-12-15T04:52:06.629458+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -226438,15 +226438,15 @@
           "StatusTuner": "Connected with tuner. WORKING.",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (25m sem Mídia)",
+          "GravandoMP4": "Sim (⚠️ 0h rest | 1GB)",
           "IDHost": 230.0,
           "IDCS": 3.0,
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#03)",
-          "Atualizacao": "2026-12-15T04:25:17Z",
+          "Atualizacao": "2026-12-15T04:51:33Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#03)",
-          "Modified": "2026-12-15T04:26:29Z",
+          "Modified": "2026-12-15T04:51:35Z",
           "id": "150489",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -226458,7 +226458,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Bandeirantes",
-          "Modificado": "2026-12-15T04:26:29Z",
+          "Modificado": "2026-12-15T04:51:35Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -245614,8 +245614,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-15T04:45:58Z",
-      "last_sync_utc": "2026-12-15T04:47:13.776828+00:00"
+      "lastModifiedDateTime": "2026-12-15T04:51:35Z",
+      "last_sync_utc": "2026-12-15T04:52:08.952061+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
