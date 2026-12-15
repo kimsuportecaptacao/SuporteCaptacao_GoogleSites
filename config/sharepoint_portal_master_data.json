@@ -49496,9 +49496,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-15T08:15:38Z",
-      "items_count": 4013,
+      "lastModifiedDateTime": "2026-12-15T08:21:59Z",
+      "items_count": 4014,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "Zabbix Agent",
+          "Versao_Instalada": "7.0.32.0d6fa36d0a0",
+          "Versao_Desejada": "7.0.32.0d6fa36d0a0",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-15T08:19:55Z",
+          "Url_Comunicacao": "zbxpbr03.kantaribopemedia.com",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-15T08:21:59Z",
+          "id": "414230",
+          "ContentType": "Item",
+          "Created": "2026-12-15T08:21:59Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-15T08:21:59Z",
+          "Criado": "2026-12-15T08:21:59Z"
+        },
         {
           "Title": "Brasil [🔴 Crítico (Serviço Parado)]",
           "Hostname": "BRXX-XXX-DT0X",
@@ -186872,7 +186903,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-15T08:17:06.749097+00:00",
+      "last_sync_utc": "2026-12-15T08:22:06.756945+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -213717,7 +213748,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-15T08:16:57Z",
+      "lastModifiedDateTime": "2026-12-15T08:21:56Z",
       "items_count": 330,
       "items": [
         {
@@ -217640,7 +217671,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-09T10:34:44Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T08:14:23Z",
+          "Modified": "2026-12-15T08:21:55Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11439",
@@ -217654,7 +217685,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_TOR_at_CHA_20261214.pdf",
-          "Modificado": "2026-12-15T08:14:23Z",
+          "Modificado": "2026-12-15T08:21:55Z",
           "Criado": "2026-12-09T10:34:44Z"
         },
         {
@@ -223951,7 +223982,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-15T08:17:09.119206+00:00",
+      "last_sync_utc": "2026-12-15T08:22:09.158396+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
