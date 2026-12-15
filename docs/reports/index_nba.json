@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-15T05:46:03Z",
+  "updated_at": "2026-12-15T05:46:22Z",
   "items_count": 330,
   "items": [
     {
@@ -922,8 +922,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3523,
-      "lastModifiedDateTime": "2026-12-14T23:44:21Z",
+      "size": 11468,
+      "lastModifiedDateTime": "2026-12-15T05:46:16Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NOP_at_LAL_20261214.pdf",
       "childCount": null,
@@ -934,16 +934,16 @@
         "Partida": "New Orleans Pelicans @ Los Angeles Lakers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "New Orleans Pelicans 103 x 111 Los Angeles Lakers",
         "Criado_Por": "svc.captacao",
         "partida": "New Orleans Pelicans @ Los Angeles Lakers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "15/12/2026 00:00",
@@ -952,16 +952,16 @@
         "Partida": "New Orleans Pelicans @ Los Angeles Lakers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "New Orleans Pelicans 103 x 111 Los Angeles Lakers",
         "Criado_Por": "svc.captacao",
         "partida": "New Orleans Pelicans @ Los Angeles Lakers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
