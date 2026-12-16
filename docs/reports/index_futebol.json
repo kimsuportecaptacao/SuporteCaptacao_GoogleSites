@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-16T12:09:19Z",
+  "updated_at": "2026-12-16T12:15:34Z",
   "items_count": 46,
   "items": [
     {
@@ -970,8 +970,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3633544,
-      "lastModifiedDateTime": "2026-12-15T12:11:38Z",
+      "size": 3449769,
+      "lastModifiedDateTime": "2026-12-16T12:15:29Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_corinthians_20261024.pdf",
       "childCount": null,
