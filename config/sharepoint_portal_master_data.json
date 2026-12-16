@@ -49470,9 +49470,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-16T22:36:07Z",
-      "items_count": 5155,
+      "lastModifiedDateTime": "2026-12-16T22:40:25Z",
+      "items_count": 5156,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "Tanium Client",
+          "Versao_Instalada": "7.8.4.1394",
+          "Versao_Desejada": "7.8.4.1394",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-16T22:34:59Z",
+          "Url_Comunicacao": "Nenhuma",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-16T22:40:25Z",
+          "id": "414447",
+          "ContentType": "Item",
+          "Created": "2026-12-16T22:40:25Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-16T22:40:25Z",
+          "Criado": "2026-12-16T22:40:25Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -226529,7 +226560,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T22:37:08.053305+00:00",
+      "last_sync_utc": "2026-12-16T22:42:10.958453+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -276003,7 +276034,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-16T22:34:49Z",
+      "lastModifiedDateTime": "2026-12-16T22:41:57Z",
       "items_count": 343,
       "items": [
         {
@@ -280174,7 +280205,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T22:32:04Z",
+          "Modified": "2026-12-16T22:41:38Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -280188,7 +280219,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_CLE_20261215.pdf",
-          "Modificado": "2026-12-16T22:32:04Z",
+          "Modificado": "2026-12-16T22:41:38Z",
           "Criado": "2026-12-11T10:53:48Z"
         },
         {
@@ -280205,7 +280236,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T22:34:48Z",
+          "Modified": "2026-12-16T22:41:55Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11477",
@@ -280219,7 +280250,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DEN_at_POR_20261215.pdf",
-          "Modificado": "2026-12-16T22:34:48Z",
+          "Modificado": "2026-12-16T22:41:55Z",
           "Criado": "2026-12-11T10:53:51Z"
         },
         {
@@ -286640,7 +286671,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T22:37:11.306113+00:00",
+      "last_sync_utc": "2026-12-16T22:42:14.943819+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -286752,8 +286783,44 @@
           "type": "text"
         }
       ],
-      "items_count": 780,
+      "items_count": 781,
       "items": [
+        {
+          "Title": "Streaming_OBS3",
+          "Pais": "Brasil",
+          "Cidade": "Nacional",
+          "Veiculo": "3694",
+          "MeiodeTransmiss_x00e3_o": "Streaming(UDP)",
+          "Frequencia": "N/A",
+          "TunerID": -1.0,
+          "QualidadeSinal": 0.0,
+          "ForcaSinal": 0.0,
+          "StatusTuner": "Connected with tuner. WORKING.",
+          "VideoCongelado": "Sim",
+          "AudioMudo": "Sim",
+          "GravandoMP4": "Sim",
+          "IDHost": 357.0,
+          "IDCS": 1.0,
+          "GravandoMP3": "Não",
+          "UrlStreaming": "udp://127.0.0.1:1235",
+          "SourceAnalogico": "N/A",
+          "Atualizacao": "2026-12-16T22:40:30Z",
+          "AnalogAudioDevice": "N/A",
+          "Modified": "2026-12-16T22:41:44Z",
+          "id": "182829",
+          "ContentType": "Item",
+          "Created": "2026-12-16T22:41:44Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Streaming_OBS3",
+          "Modificado": "2026-12-16T22:41:44Z",
+          "Criado": "2026-12-16T22:41:44Z"
+        },
         {
           "Title": "Streaming_OBS3",
           "Pais": "Brasil",
@@ -296169,9 +296236,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radio901.webnimbus.cloud/radioalpha/icecast.audio",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-16T22:22:21Z",
+          "Atualizacao": "2026-12-16T22:42:16Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-16T22:22:25Z",
+          "Modified": "2026-12-16T22:42:19Z",
           "id": "47822",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:23Z",
@@ -296183,7 +296250,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Alpha FM",
-          "Modificado": "2026-12-16T22:22:25Z",
+          "Modificado": "2026-12-16T22:42:19Z",
           "Criado": "2026-10-31T09:09:23Z"
         },
         {
@@ -314835,8 +314902,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T22:36:13Z",
-      "last_sync_utc": "2026-12-16T22:37:14.399612+00:00"
+      "lastModifiedDateTime": "2026-12-16T22:41:44Z",
+      "last_sync_utc": "2026-12-16T22:42:20.807774+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
