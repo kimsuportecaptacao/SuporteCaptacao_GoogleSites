@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-16T01:15:06Z",
+  "updated_at": "2026-12-16T01:15:20Z",
   "items_count": 341,
   "items": [
     {
@@ -1547,7 +1547,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11430,
-      "lastModifiedDateTime": "2026-12-16T01:09:00Z",
+      "lastModifiedDateTime": "2026-12-16T01:15:16Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ATL_at_PHX_20261214.pdf",
       "childCount": null,
