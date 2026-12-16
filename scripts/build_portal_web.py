@@ -3809,8 +3809,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <!-- BARRA DE COMANDOS DO SHAREPOINT -->
       <div class="sp-command-bar">
         <div class="sp-command-left">
-          <button class="sp-btn-new action-admin-only" onclick="openNewPermModal()" title="Cadastrar nova permissão ou usuário">
-            <span>+</span> Novo
+          <button class="sp-btn-new action-admin-only" onclick="openNewPermModal()" title="Cadastrar nova permissão ou usuário do AD">
+            <span>+</span> Novo Usuário AD
+          </button>
+          <button type="button" id="btn-create-perm-group" class="sp-btn-cmd action-admin-only" onclick="openGroupPermModal()" style="background:#F5F3FF; color:#5B21B6; border-color:#C4B5FD; font-weight:700;" title="Criar grupo com permissões únicas e adicionar membros facilmente">
+            <span>👥</span> Criar Grupo
           </button>
           <button id="btn-grid-perms" class="sp-btn-cmd btn-grid-edit action-admin-only" onclick="togglePermsGridEdit()" title="Editar linhas e colunas diretamente no navegador">
             <span id="btn-grid-perms-icon">田</span> <span id="btn-grid-perms-text">Editar no modo de exibição de grade</span>
@@ -3826,9 +3829,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </button>
         </div>
         <div class="sp-command-search">
-          <input type="text" id="search-perm-box" placeholder="Pesquisar nesta lista..." oninput="renderPermsTable()">
+          <input type="text" id="search-perm-box" placeholder="Pesquisar usuário/grupo ou incluir do AD..." oninput="renderPermsTable()">
         </div>
       </div>
+
+      <!-- BUSCA & INCLUSÃO RÁPIDA DE USUÁRIOS DO AD -->
+      <div id="perm-ad-quick-add-bar" class="action-admin-only" style="display:none; background:#EFF6FF; border:1px solid #93C5FD; border-left:4px solid #2563EB; border-radius:8px; padding:12px 14px; margin-bottom:12px;"></div>
 
       <div class="sp-list-header-row">
         <h2 class="sp-list-main-title">
@@ -4830,6 +4836,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <input type="hidden" id="edit-perm-id" value="">
         <input type="hidden" id="edit-perm-req-id" value="">
         <div class="modal-body" style="max-height: 76vh; overflow-y: auto;">
+          <div id="new-perm-ad-lookup-wrap" style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:10px 12px; margin-bottom:12px;">
+            <label class="sp-form-label" for="new-perm-ad-search" style="color:#1E3A8A; margin-bottom:4px;">🔍 Buscar Usuário no Diretório AD (@ibope.com / @adgbl.com)</label>
+            <input type="text" id="new-perm-ad-search" class="sp-form-input" placeholder="Digite o nome ou e-mail do colaborador no AD para preencher automaticamente..." oninput="renderAdSearchSuggestions(this.value)">
+            <div id="new-perm-ad-suggestions" style="display:none; margin-top:6px; max-height:150px; overflow-y:auto; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:6px;"></div>
+          </div>
           <div class="sp-form-grid">
             <div class="sp-form-group full-width">
               <label class="sp-form-label">Nome do Usuário ou Grupo *</label>
@@ -4845,6 +4856,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="sp-form-group">
               <label class="sp-form-label">E-mail Corporativo *</label>
               <input type="text" id="new-perm-email" class="sp-form-input" placeholder="Ex: joao.diego@ibope.com (ou '-' para grupo)" required>
+            </div>
+            <div class="sp-form-group full-width">
+              <label class="sp-form-label" for="new-perm-group-select">👥 Vincular a um Grupo de Permissão (opcional — herda as permissões únicas do grupo)</label>
+              <select id="new-perm-group-select" class="sp-form-select" onchange="applySelectedGroupToNewPermModal()">
+                <option value="">-- Nenhum grupo (permissões individuais abaixo) --</option>
+              </select>
             </div>
             <div class="sp-form-group">
               <label class="sp-form-label">Nível SharePoint</label>
@@ -4958,6 +4975,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let allHosts = __HOSTS_JSON__;
     let SP_MASTER_DATA = __SP_MASTER_DATA__;
     const GOOGLE_DRIVE_LINKS = __GOOGLE_DRIVE_LINKS__;
+    const AD_DIRECTORY_USERS = __AD_DIRECTORY_JSON__;
 
     function resolveGoogleDriveLink(docName) {
       if (!docName) return '';
@@ -11116,7 +11134,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       closeScopeCellPopover();
     });
 
-    function openNewPermModal() {
+    function openNewPermModal(prefillUser) {
       if (!requireOwnerAccess('Nova Permissão')) return;
       const form = document.getElementById("form-new-perm");
       if (form) form.reset();
@@ -11124,10 +11142,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const reqIdEl = document.getElementById("edit-perm-req-id");
       const titleEl = document.getElementById("modal-perm-title");
       const btnSubmit = document.getElementById("btn-save-perm-submit");
+      const adSearchEl = document.getElementById("new-perm-ad-search");
+      const adSuggEl = document.getElementById("new-perm-ad-suggestions");
       if (editIdEl) editIdEl.value = "";
       if (reqIdEl) reqIdEl.value = "";
-      if (titleEl) titleEl.innerText = "Nova Permissão / Acesso RBAC";
+      if (titleEl) titleEl.innerText = "Incluir Usuário do AD / Nova Permissão RBAC";
       if (btnSubmit) btnSubmit.innerHTML = "<span>💾</span> Salvar Permissão";
+      if (adSearchEl) adSearchEl.value = "";
+      if (adSuggEl) { adSuggEl.style.display = "none"; adSuggEl.innerHTML = ""; }
+
+      populateNewPermGroupDropdown("");
+
+      if (prefillUser && typeof prefillUser === "object") {
+        const nomeEl = document.getElementById("new-perm-nome");
+        const emailEl = document.getElementById("new-perm-email");
+        const tipoEl = document.getElementById("new-perm-tipo");
+        if (nomeEl && prefillUser.name) nomeEl.value = prefillUser.name;
+        if (emailEl && prefillUser.email) emailEl.value = prefillUser.email;
+        if (tipoEl) tipoEl.value = "user";
+      }
 
       modalEditingScopeMap = buildPresetScopeMap('operacional');
       renderPermScopeMatrix();
@@ -11203,7 +11236,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           google_role: item.google_role,
           scope: item.scope,
           cargo: item.cargo,
-          scope_map: item.scope_map
+          scope_map: item.scope_map,
+          members: item.members,
+          groupId: item.groupId,
+          groupName: item.groupName
         };
         localStorage.setItem('sp_custom_perms_edits', JSON.stringify(customEdits));
       } catch (e) {
@@ -11237,6 +11273,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         ? "Proprietário (owner)"
         : (spRaw === "Visitante" ? "Visitante (read)" : "Edição (write)");
 
+      const selectedGroupId = document.getElementById("new-perm-group-select")?.value || "";
+      const selectedGroupObj = selectedGroupId ? allPermissions.find(g => String(g.id || g.name) === selectedGroupId) : null;
+
       if (editId) {
         const existing = findPermByIdOrEmail(editId);
         if (existing) {
@@ -11247,7 +11286,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           existing.google_role = googleRole;
           existing.scope = escopo;
           existing.scope_map = scopeMapCopy;
+          if (selectedGroupObj) {
+            existing.groupId = selectedGroupObj.id || selectedGroupObj.name;
+            existing.groupName = selectedGroupObj.name;
+          }
           persistPermRecord(existing);
+          if (selectedGroupObj && tipoLabel === "Usuário") {
+            addMemberToGroupRecord(selectedGroupObj, { name: nome, email: email });
+          }
         }
       } else {
         const newPerm = {
@@ -11258,8 +11304,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           sp_role: spRoleLabel,
           google_role: googleRole,
           scope: escopo,
-          cargo: escopo,
-          scope_map: scopeMapCopy
+          cargo: selectedGroupObj ? `Grupo: ${selectedGroupObj.name}` : escopo,
+          scope_map: scopeMapCopy,
+          groupId: selectedGroupObj ? (selectedGroupObj.id || selectedGroupObj.name) : "",
+          groupName: selectedGroupObj ? selectedGroupObj.name : ""
         };
         allPermissions.unshift(newPerm);
         try {
@@ -11270,6 +11318,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           console.warn("Erro ao salvar permissão local:", e);
         }
         pushPermToCloud(newPerm);
+        if (selectedGroupObj && tipoLabel === "Usuário") {
+          addMemberToGroupRecord(selectedGroupObj, { name: nome, email: email });
+        }
+        if (typeof logClientAuditEvent === 'function') {
+          logClientAuditEvent('add_ad_user', 'Permissões', `${nome} (${email}) — ${googleRole}`);
+        }
       }
 
       if (reqId) {
@@ -11572,6 +11626,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       const searchInput = document.getElementById("search-perm-box");
       const q = searchInput ? searchInput.value.toLowerCase().trim() : "";
+      if (typeof renderPermAdQuickAddBar === "function") {
+        renderPermAdQuickAddBar(searchInput ? searchInput.value.trim() : "");
+      }
 
       const filtered = allPermissions.filter(p => {
         if (!q) return true;
@@ -11634,10 +11691,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
 
         const scopeSummary = summarizeScopeMap(p.scope_map);
+        const isGroupRow = String(p.type || "").toLowerCase().includes("grupo") || p.type === "group";
+        const membersCount = Array.isArray(p.members) ? p.members.length : 0;
+        const memberBadgeHtml = isGroupRow
+          ? `<div style="font-size:10.5px; color:#5B21B6; font-weight:600; margin-top:2px;">👥 ${membersCount} membro(s) neste grupo</div>`
+          : (p.groupName ? `<div style="font-size:10.5px; color:#5B21B6; font-weight:600; margin-top:2px;">👥 Grupo: ${p.groupName}</div>` : (p.cargo ? `<div style="font-size:10.5px; color:#64748B;">${p.cargo}</div>` : ''));
         tr.innerHTML = `
           <td class="td-center" style="color: #64748B;">${i+1}</td>
-          <td><b>${p.name}</b>${p.cargo ? `<div style="font-size:10.5px; color:#64748B;">${p.cargo}</div>` : ''}</td>
-          <td><span class="badge badge-default">${p.type}</span></td>
+          <td><b>${p.name}</b>${memberBadgeHtml}</td>
+          <td><span class="badge ${isGroupRow ? 'badge-role-owner' : 'badge-default'}">${p.type}</span></td>
           <td>${p.email}</td>
           <td>${p.sp_role}</td>
           <td><span class="badge ${badgeClass}">${p.google_role}</span></td>
@@ -11648,6 +11710,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </button>
           </td>
           <td class="td-center action-admin-only" style="${isOwner ? '' : 'display:none;'} white-space: nowrap;">
+            ${isGroupRow ? `<button type="button" class="btn-action" style="background:#F5F3FF; color:#5B21B6; border:1px solid #C4B5FD; padding: 4px 9px; font-size: 11px; margin-right: 4px; font-weight:700;" onclick="openGroupPermModal('${safeIdAttr}')" title="Gerenciar membros e permissões únicas do grupo">👥 Membros</button>` : ''}
             <button type="button" class="btn-action btn-action-primary" style="padding: 4px 9px; font-size: 11px; margin-right: 4px;" onclick="openEditPermModal('${safeIdAttr}')" title="Editar acessos e escopo deste usuário/grupo">✏️ Editar</button>
             <button type="button" class="btn-action btn-action-secondary" style="padding: 4px 9px; font-size: 11px;" onclick="testUserPermissions('${safeIdAttr}')" title="Testar o portal com as permissões deste perfil">👤 Testar</button>
           </td>
@@ -11655,6 +11718,420 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         tbody.appendChild(tr);
       });
     }
+
+    // =========================================================================
+    // BUSCA & INCLUSÃO RÁPIDA DE USUÁRIOS DO AD + GRUPOS COM PERMISSÕES ÚNICAS
+    // =========================================================================
+    function getUnifiedAdDirectory() {
+      const map = new Map();
+      const addEntry = (name, email) => {
+        const nm = String(name || '').trim();
+        const em = String(email || '').trim().toLowerCase();
+        if (!nm || !em || !em.includes('@')) return;
+        if (!map.has(em)) map.set(em, { name: nm, email: em });
+      };
+      if (Array.isArray(AD_DIRECTORY_USERS)) {
+        AD_DIRECTORY_USERS.forEach(u => addEntry(u.name, u.email));
+      }
+      (allPermissions || []).forEach(p => {
+        if (p && p.email && p.email.includes('@')) addEntry(p.name, p.email);
+      });
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+    }
+
+    function deriveCorporateEmailFromName(raw) {
+      const s = String(raw || '').trim();
+      if (s.includes('@')) return s.toLowerCase();
+      const parts = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return `${parts[0]}.${parts[parts.length - 1]}@ibope.com`;
+      if (parts.length === 1) return `${parts[0]}@ibope.com`;
+      return '';
+    }
+
+    function renderPermAdQuickAddBar(rawQuery) {
+      const bar = document.getElementById('perm-ad-quick-add-bar');
+      if (!bar) return;
+      if (!isCurrentUserOwner()) { bar.style.display = 'none'; return; }
+      const qRaw = String(rawQuery || '').trim();
+      const q = qRaw.toLowerCase();
+      if (q.length < 2) {
+        bar.style.display = 'none';
+        bar.innerHTML = '';
+        return;
+      }
+
+      const existingEmails = new Set((allPermissions || []).map(p => String(p.email || '').toLowerCase().trim()));
+      const adMatches = getUnifiedAdDirectory()
+        .filter(u => !existingEmails.has(u.email) && (u.name.toLowerCase().includes(q) || u.email.includes(q)))
+        .slice(0, 6);
+
+      const guessedEmail = deriveCorporateEmailFromName(qRaw);
+      const guessedName = qRaw.includes('@')
+        ? qRaw.split('@')[0].split(/[._-]/).map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ')
+        : qRaw;
+
+      const pillsHtml = adMatches.map(u => `
+        <button type="button" class="btn-action" style="background:#FFFFFF; color:#1E3A8A; border:1px solid #93C5FD; padding:5px 10px; font-size:12px; display:inline-flex; align-items:center; gap:6px;" onclick="quickIncludeAdUser('${encodeURIComponent(u.name)}', '${encodeURIComponent(u.email)}')">
+          <span>➕</span> <b>${u.name}</b> <span style="color:#64748B; font-size:11px;">(${u.email})</span>
+        </button>
+      `).join('');
+
+      bar.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:${adMatches.length ? '8px' : '0'};">
+          <div style="font-size:12.5px; color:#1E3A8A;">
+            <b>🔎 Diretório AD (@ibope.com / @adgbl.com):</b>
+            ${adMatches.length > 0 ? `${adMatches.length} colaborador(es) encontrado(s) fora da lista de permissões — clique para incluir e atribuir acessos:` : `Usuário "<b>${qRaw}</b>" ainda não cadastrado — clique ao lado para incluir do AD e definir as permissões:`}
+          </div>
+          <button type="button" id="btn-quick-add-custom-ad" class="btn-action btn-action-primary" style="padding:5px 11px; font-size:12px;" onclick="quickIncludeAdUser('${encodeURIComponent(guessedName)}', '${encodeURIComponent(guessedEmail)}')">
+            ➕ Incluir "${qRaw}" do AD &amp; Atribuir Permissões
+          </button>
+        </div>
+        ${adMatches.length > 0 ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">${pillsHtml}</div>` : ''}
+      `;
+      bar.style.display = 'block';
+    }
+    window.renderPermAdQuickAddBar = renderPermAdQuickAddBar;
+
+    function quickIncludeAdUser(nameEsc, emailEsc) {
+      openNewPermModal({
+        name: decodeURIComponent(nameEsc || ''),
+        email: decodeURIComponent(emailEsc || '')
+      });
+    }
+    window.quickIncludeAdUser = quickIncludeAdUser;
+
+    function renderAdSearchSuggestions(rawVal) {
+      const box = document.getElementById('new-perm-ad-suggestions');
+      if (!box) return;
+      const q = String(rawVal || '').trim().toLowerCase();
+      if (q.length < 2) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      const matches = getUnifiedAdDirectory()
+        .filter(u => u.name.toLowerCase().includes(q) || u.email.includes(q))
+        .slice(0, 8);
+      if (matches.length === 0) {
+        const em = deriveCorporateEmailFromName(rawVal);
+        const nm = rawVal.includes('@') ? rawVal.split('@')[0] : rawVal.trim();
+        box.innerHTML = `<div style="padding:8px 10px; font-size:12px; cursor:pointer; color:#1D4ED8; font-weight:600;" onclick="pickAdUserIntoModal('${encodeURIComponent(nm)}', '${encodeURIComponent(em)}')">➕ Usar "${nm}" (${em})</div>`;
+      } else {
+        box.innerHTML = matches.map(u => `
+          <div style="padding:7px 10px; font-size:12px; cursor:pointer; border-bottom:1px solid #F1F5F9; display:flex; justify-content:space-between; gap:8px;" onmouseover="this.style.background='#EFF6FF'" onmouseout="this.style.background='#FFFFFF'" onclick="pickAdUserIntoModal('${encodeURIComponent(u.name)}', '${encodeURIComponent(u.email)}')">
+            <b>${u.name}</b>
+            <span style="color:#64748B;">${u.email}</span>
+          </div>
+        `).join('');
+      }
+      box.style.display = 'block';
+    }
+    window.renderAdSearchSuggestions = renderAdSearchSuggestions;
+
+    function pickAdUserIntoModal(nameEsc, emailEsc) {
+      const nomeEl = document.getElementById('new-perm-nome');
+      const emailEl = document.getElementById('new-perm-email');
+      const tipoEl = document.getElementById('new-perm-tipo');
+      const suggEl = document.getElementById('new-perm-ad-suggestions');
+      if (nomeEl) nomeEl.value = decodeURIComponent(nameEsc || '');
+      if (emailEl) emailEl.value = decodeURIComponent(emailEsc || '');
+      if (tipoEl) tipoEl.value = 'user';
+      if (suggEl) { suggEl.style.display = 'none'; suggEl.innerHTML = ''; }
+    }
+    window.pickAdUserIntoModal = pickAdUserIntoModal;
+
+    function populateNewPermGroupDropdown(selectedVal) {
+      const sel = document.getElementById('new-perm-group-select');
+      if (!sel) return;
+      const groups = (allPermissions || []).filter(p => String(p.type || '').toLowerCase().includes('grupo') || p.type === 'group');
+      sel.innerHTML = '<option value="">-- Nenhum grupo (permissões individuais abaixo) --</option>' +
+        groups.map(g => {
+          const gid = g.id || g.name;
+          const cnt = Array.isArray(g.members) ? g.members.length : 0;
+          return `<option value="${gid}" ${gid === selectedVal ? 'selected' : ''}>👥 ${g.name} (${cnt} membro(s) • ${g.google_role || 'Operador'})</option>`;
+        }).join('');
+    }
+
+    function applySelectedGroupToNewPermModal() {
+      const gid = document.getElementById('new-perm-group-select')?.value || '';
+      if (!gid) return;
+      const grp = (allPermissions || []).find(g => String(g.id || g.name) === gid);
+      if (!grp) return;
+      modalEditingScopeMap = { ...ensureScopeMap(grp) };
+      renderPermScopeMatrix();
+      syncRoleSelectsFromScopeMap();
+      showToast(`👥 Permissões únicas do grupo "${grp.name}" aplicadas ao usuário!`, 'info');
+    }
+    window.applySelectedGroupToNewPermModal = applySelectedGroupToNewPermModal;
+
+    function addMemberToGroupRecord(groupObj, memberObj) {
+      if (!groupObj || !memberObj || !memberObj.email) return;
+      if (!Array.isArray(groupObj.members)) groupObj.members = [];
+      const em = String(memberObj.email).trim().toLowerCase();
+      if (!groupObj.members.some(m => String(m.email || '').toLowerCase() === em)) {
+        groupObj.members.push({ name: memberObj.name || em, email: em });
+        persistPermRecord(groupObj);
+      }
+    }
+
+    // --- MODAL DE CRIAÇÃO / GESTÃO DE GRUPOS COM PERMISSÕES ÚNICAS ---
+    let activeGroupModalId = null;
+    let activeGroupMembers = [];
+    let activeGroupScopeMap = {};
+
+    function openGroupPermModal(groupId) {
+      if (!requireOwnerAccess('Gerenciar Grupos de Permissão')) return;
+      document.getElementById('modal-perm-group')?.remove();
+      const existing = groupId ? findPermByIdOrEmail(groupId) : null;
+      activeGroupModalId = existing ? (existing.id || existing.name) : null;
+      activeGroupMembers = existing && Array.isArray(existing.members) ? existing.members.map(m => ({ ...m })) : [];
+      activeGroupScopeMap = existing ? { ...ensureScopeMap(existing) } : buildPresetScopeMap('operacional');
+
+      const html = `
+        <div class="sp-modal-overlay" id="modal-perm-group" style="display:flex; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:10092; justify-content:center; align-items:flex-start; padding:24px 16px; overflow-y:auto;">
+          <div style="background:#FFFFFF; border-radius:10px; max-width:820px; width:100%; overflow:hidden; box-shadow:0 24px 48px rgba(0,0,0,0.32); border:1px solid #C4B5FD;">
+            <div style="background:linear-gradient(135deg,#5B21B6,#7C3AED); color:#FFFFFF; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h3 style="margin:0; font-size:15.5px; font-weight:700;">👥 ${existing ? 'Editar Grupo & Membros — ' + existing.name : 'Criar Novo Grupo de Permissão'}</h3>
+                <div style="font-size:11.5px; opacity:0.9;">Defina permissões únicas para o grupo e adicione pessoas do AD em 1 clique — todos os membros herdam automaticamente.</div>
+              </div>
+              <button type="button" onclick="document.getElementById('modal-perm-group').remove()" style="background:none; border:none; color:#FFFFFF; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+            </div>
+            <form id="form-perm-group" onsubmit="saveGroupPermModal(event)" style="padding:18px 20px;">
+              <div style="display:grid; grid-template-columns: 1fr 220px; gap:12px; margin-bottom:14px;">
+                <div class="sp-form-group" style="margin:0;">
+                  <label class="sp-form-label" for="grp-perm-name">Nome do Grupo *</label>
+                  <input type="text" id="grp-perm-name" class="sp-form-input" required value="${existing ? (existing.name || '').replace(/"/g, '&quot;') : ''}" placeholder="Ex: Operação N1, Qualidade TV Aberta, Líderes LATAM">
+                </div>
+                <div class="sp-form-group" style="margin:0;">
+                  <label class="sp-form-label" for="grp-perm-desc">Descrição (opcional)</label>
+                  <input type="text" id="grp-perm-desc" class="sp-form-input" value="${existing ? (existing.cargo || '').replace(/"/g, '&quot;') : ''}" placeholder="Ex: Equipe turno noite">
+                </div>
+              </div>
+
+              <!-- 1. MEMBROS DO GRUPO -->
+              <div style="background:#F5F3FF; border:1px solid #DDD6FE; border-radius:8px; padding:12px; margin-bottom:14px;">
+                <div style="font-size:12.5px; font-weight:700; color:#5B21B6; margin-bottom:8px;">1️⃣ Membros do Grupo (<span id="grp-members-count">0</span> selecionado(s))</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                  <input type="text" id="grp-member-search" class="sp-form-input" style="flex:1; min-width:240px;" placeholder="🔍 Buscar pessoa do AD por nome ou e-mail @ibope.com..." oninput="renderGroupMemberSuggestions(this.value)">
+                  <button type="button" id="btn-grp-add-typed-member" class="btn-action" style="background:#7C3AED; color:#FFFFFF; border:none; padding:6px 12px; font-size:12px; font-weight:700;" onclick="addTypedMemberToGroup()">➕ Adicionar</button>
+                </div>
+                <div id="grp-member-suggestions" style="display:none; max-height:140px; overflow-y:auto; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:6px; margin-bottom:8px;"></div>
+                <div id="grp-members-chips" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+              </div>
+
+              <!-- 2. PERMISSÕES ÚNICAS DO GRUPO -->
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:14px;">
+                <div style="font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:8px;">2️⃣ Permissões Únicas do Grupo (aplicadas a todos os membros)</div>
+                <div class="rbac-preset-bar" style="margin-bottom:8px;">
+                  <button type="button" class="rbac-preset-btn" onclick="applyGroupScopePreset('owner')">👑 Proprietário Total</button>
+                  <button type="button" class="rbac-preset-btn" onclick="applyGroupScopePreset('operacional')">🛠️ Área Operacional (Escrita)</button>
+                  <button type="button" class="rbac-preset-btn" onclick="applyGroupScopePreset('dados')">📊 Qualidade &amp; Dados (Leitura)</button>
+                  <button type="button" class="rbac-preset-btn" onclick="applyGroupScopePreset('read_all')">👁️ Leitura em Tudo</button>
+                  <button type="button" class="rbac-preset-btn" onclick="applyGroupScopePreset('none_all')">🚫 Bloquear Tudo</button>
+                </div>
+                <input type="text" id="grp-scope-search" class="sp-form-input" style="padding:5px 10px; font-size:12px; margin-bottom:8px;" placeholder="🔍 Filtrar lista/biblioteca do site..." oninput="renderGroupScopeMatrix()">
+                <div id="grp-scope-matrix-body" style="max-height:240px; overflow-y:auto; padding:4px; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px;"></div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid #E2E8F0; padding-top:12px;">
+                <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-perm-group').remove()">Cancelar</button>
+                <button type="submit" id="btn-save-perm-group" class="btn-action" style="background:#5B21B6; color:#FFFFFF; border:none; font-weight:700;">💾 Salvar Grupo &amp; Aplicar aos Membros</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', html);
+      renderGroupMembersChips();
+      renderGroupScopeMatrix();
+    }
+    window.openGroupPermModal = openGroupPermModal;
+
+    function renderGroupMembersChips() {
+      const wrap = document.getElementById('grp-members-chips');
+      const cntEl = document.getElementById('grp-members-count');
+      if (cntEl) cntEl.innerText = activeGroupMembers.length;
+      if (!wrap) return;
+      if (activeGroupMembers.length === 0) {
+        wrap.innerHTML = `<span style="font-size:12px; color:#64748B;">Nenhum membro adicionado ainda — busque acima para incluir colaboradores do AD.</span>`;
+        return;
+      }
+      wrap.innerHTML = activeGroupMembers.map((m, idx) => `
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#FFFFFF; border:1px solid #C4B5FD; color:#4C1D95; border-radius:16px; padding:4px 10px; font-size:12px; font-weight:600;">
+          <span>👤 ${m.name}</span>
+          <span style="font-size:10.5px; color:#64748B;">(${m.email})</span>
+          <button type="button" onclick="removeGroupMemberAt(${idx})" style="background:none; border:none; color:#DC2626; font-weight:800; cursor:pointer; padding:0 2px; font-size:13px;" title="Remover membro">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    function removeGroupMemberAt(idx) {
+      activeGroupMembers.splice(idx, 1);
+      renderGroupMembersChips();
+    }
+    window.removeGroupMemberAt = removeGroupMemberAt;
+
+    function renderGroupMemberSuggestions(rawVal) {
+      const box = document.getElementById('grp-member-suggestions');
+      if (!box) return;
+      const q = String(rawVal || '').trim().toLowerCase();
+      if (q.length < 2) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      const already = new Set(activeGroupMembers.map(m => m.email.toLowerCase()));
+      const matches = getUnifiedAdDirectory()
+        .filter(u => !already.has(u.email) && (u.name.toLowerCase().includes(q) || u.email.includes(q)))
+        .slice(0, 8);
+      if (matches.length === 0) {
+        const em = deriveCorporateEmailFromName(rawVal);
+        const nm = rawVal.includes('@') ? rawVal.split('@')[0] : rawVal.trim();
+        box.innerHTML = `<div style="padding:7px 10px; font-size:12px; cursor:pointer; color:#5B21B6; font-weight:600;" onclick="addPickedMemberToGroup('${encodeURIComponent(nm)}', '${encodeURIComponent(em)}')">➕ Adicionar "${nm}" (${em}) ao grupo</div>`;
+      } else {
+        box.innerHTML = matches.map(u => `
+          <div style="padding:7px 10px; font-size:12px; cursor:pointer; border-bottom:1px solid #F1F5F9; display:flex; justify-content:space-between; gap:8px;" onmouseover="this.style.background='#F5F3FF'" onmouseout="this.style.background='#FFFFFF'" onclick="addPickedMemberToGroup('${encodeURIComponent(u.name)}', '${encodeURIComponent(u.email)}')">
+            <span>➕ <b>${u.name}</b></span>
+            <span style="color:#64748B;">${u.email}</span>
+          </div>
+        `).join('');
+      }
+      box.style.display = 'block';
+    }
+    window.renderGroupMemberSuggestions = renderGroupMemberSuggestions;
+
+    function addPickedMemberToGroup(nameEsc, emailEsc) {
+      const nm = decodeURIComponent(nameEsc || '').trim();
+      const em = decodeURIComponent(emailEsc || '').trim().toLowerCase();
+      if (!em || !em.includes('@')) return;
+      if (!activeGroupMembers.some(m => m.email.toLowerCase() === em)) {
+        activeGroupMembers.push({ name: nm || em, email: em });
+      }
+      const inp = document.getElementById('grp-member-search');
+      const box = document.getElementById('grp-member-suggestions');
+      if (inp) inp.value = '';
+      if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+      renderGroupMembersChips();
+    }
+    window.addPickedMemberToGroup = addPickedMemberToGroup;
+
+    function addTypedMemberToGroup() {
+      const inp = document.getElementById('grp-member-search');
+      const raw = (inp ? inp.value : '').trim();
+      if (!raw) return;
+      const em = deriveCorporateEmailFromName(raw);
+      const nm = raw.includes('@') ? raw.split('@')[0].split(/[._-]/).map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ') : raw;
+      addPickedMemberToGroup(encodeURIComponent(nm), encodeURIComponent(em));
+    }
+    window.addTypedMemberToGroup = addTypedMemberToGroup;
+
+    function applyGroupScopePreset(preset) {
+      activeGroupScopeMap = buildPresetScopeMap(preset);
+      renderGroupScopeMatrix();
+    }
+    window.applyGroupScopePreset = applyGroupScopePreset;
+
+    function renderGroupScopeMatrix() {
+      const body = document.getElementById('grp-scope-matrix-body');
+      if (!body) return;
+      const q = (document.getElementById('grp-scope-search')?.value || '').toLowerCase().trim();
+      const filtered = SITE_CONTENT_ITEMS.filter(it => !q || it.label.toLowerCase().includes(q) || it.id.toLowerCase().includes(q));
+      body.innerHTML = filtered.map(it => {
+        const cur = activeGroupScopeMap[it.id] || 'none';
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 8px; border-bottom:1px solid #F1F5F9; font-size:12px;">
+            <span>${it.label}</span>
+            <select data-grp-scope-item="${it.id}" onchange="activeGroupScopeMap['${it.id}']=this.value" style="padding:3px 6px; font-size:11.5px; border:1px solid #CBD5E1; border-radius:4px;">
+              <option value="none" ${cur === 'none' ? 'selected' : ''}>🚫 Sem Acesso</option>
+              <option value="read" ${cur === 'read' ? 'selected' : ''}>👁️ Leitura</option>
+              <option value="write" ${cur === 'write' ? 'selected' : ''}>✏️ Escrita</option>
+              <option value="owner" ${cur === 'owner' ? 'selected' : ''}>👑 Proprietário</option>
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+    window.renderGroupScopeMatrix = renderGroupScopeMatrix;
+
+    function saveGroupPermModal(ev) {
+      if (ev) ev.preventDefault();
+      if (!requireOwnerAccess('Salvar Grupo de Permissão')) return;
+      const name = (document.getElementById('grp-perm-name')?.value || '').trim();
+      const desc = (document.getElementById('grp-perm-desc')?.value || '').trim();
+      if (!name) { showToast('Informe o nome do grupo.', 'warning'); return; }
+
+      const smCopy = { ...activeGroupScopeMap };
+      let grp = activeGroupModalId ? findPermByIdOrEmail(activeGroupModalId) : null;
+      if (grp) {
+        grp.name = name;
+        grp.type = 'Grupo de Segurança';
+        grp.cargo = desc || grp.cargo || 'Grupo de Permissão';
+        grp.members = activeGroupMembers.map(m => ({ ...m }));
+        applyScopeMapToPermRecord(grp, smCopy);
+        persistPermRecord(grp);
+      } else {
+        grp = {
+          id: 'grp_' + Date.now(),
+          name: name,
+          type: 'Grupo de Segurança',
+          email: '-',
+          sp_role: 'Edição (write)',
+          google_role: 'Operador',
+          cargo: desc || 'Grupo de Permissão',
+          scope: '',
+          members: activeGroupMembers.map(m => ({ ...m })),
+          scope_map: smCopy
+        };
+        applyScopeMapToPermRecord(grp, smCopy);
+        allPermissions.unshift(grp);
+        try {
+          let customPerms = JSON.parse(localStorage.getItem('sp_custom_permissions') || '[]');
+          customPerms.unshift(grp);
+          localStorage.setItem('sp_custom_permissions', JSON.stringify(customPerms));
+        } catch (e) {}
+        persistPermRecord(grp);
+      }
+
+      // Propagar automaticamente as permissões únicas do grupo para TODOS os membros!
+      const grpId = grp.id || grp.name;
+      activeGroupMembers.forEach(m => {
+        let userPerm = findPermByIdOrEmail(m.email);
+        if (!userPerm) {
+          userPerm = {
+            id: m.email.toLowerCase(),
+            name: m.name,
+            type: 'Usuário',
+            email: m.email.toLowerCase(),
+            sp_role: grp.sp_role,
+            google_role: grp.google_role,
+            cargo: `Grupo: ${grp.name}`,
+            scope: '',
+            groupId: grpId,
+            groupName: grp.name,
+            scope_map: { ...smCopy }
+          };
+          allPermissions.unshift(userPerm);
+          try {
+            let customPerms = JSON.parse(localStorage.getItem('sp_custom_permissions') || '[]');
+            customPerms.unshift(userPerm);
+            localStorage.setItem('sp_custom_permissions', JSON.stringify(customPerms));
+          } catch (e) {}
+        } else {
+          userPerm.groupId = grpId;
+          userPerm.groupName = grp.name;
+        }
+        applyScopeMapToPermRecord(userPerm, { ...smCopy });
+        persistPermRecord(userPerm);
+      });
+
+      if (typeof logClientAuditEvent === 'function') {
+        logClientAuditEvent('save_perm_group', 'Permissões', `Grupo "${grp.name}" (${activeGroupMembers.length} membro(s))`);
+      }
+
+      document.getElementById('modal-perm-group')?.remove();
+      populateUserRoleSwitcher();
+      renderPermsTable();
+      onRoleChange();
+      showToast(`👥 Grupo "${grp.name}" salvo! Permissões aplicadas a ${activeGroupMembers.length} membro(s) e sincronizadas no Google Drive.`, 'success');
+    }
+    window.saveGroupPermModal = saveGroupPermModal;
 
     // Modal
     function openProcModal(title) {
@@ -14623,6 +15100,34 @@ def generate_portal():
             gdrive_links = json.load(f_gl)
     gdrive_links_json_str = json.dumps(gdrive_links, ensure_ascii=False)
 
+    # 5c. Diretório de Usuários do AD Corporativo (sharepoint_user_lookup.json + equipe)
+    ad_users_list = []
+    seen_ad = set()
+    lookup_path = resolve_config_path(base_dir, "sharepoint_user_lookup.json")
+    if os.path.exists(lookup_path):
+        try:
+            with open(lookup_path, "r", encoding="utf-8") as f_lu:
+                lu_data = json.load(f_lu)
+            import unicodedata
+            for _, raw_name in lu_data.items():
+                nm = str(raw_name or "").strip()
+                if not nm or len(nm) < 3:
+                    continue
+                low = nm.lower()
+                if any(skip in low for skip in ["proprietários", "visitantes", "membros", "suportecaptacao", "system account", "sharepoint app", "svc."]):
+                    continue
+                clean_nm = nm[2:].strip() if low.startswith("x ") else nm
+                parts = [unicodedata.normalize("NFKD", p).encode("ascii", "ignore").decode("ascii").lower() for p in clean_nm.split() if len(p) > 1]
+                derived_email = f"{parts[0]}.{parts[-1]}@ibope.com" if len(parts) >= 2 else (f"{parts[0]}@ibope.com" if parts else "")
+                key = clean_nm.lower()
+                if key not in seen_ad and derived_email:
+                    seen_ad.add(key)
+                    ad_users_list.append({"name": clean_nm, "email": derived_email})
+        except Exception:
+            pass
+    ad_users_list.sort(key=lambda x: x["name"].lower())
+    ad_directory_json_str = json.dumps(ad_users_list, ensure_ascii=False)
+
 
     # Exporta CSV oficial
     os.makedirs(os.path.join(base_dir, "config"), exist_ok=True)
@@ -14645,6 +15150,7 @@ def generate_portal():
     html_content = html_content.replace("__PERMS_JSON__", perms_json_str)
     html_content = html_content.replace("__SP_MASTER_DATA__", master_data_json_str)
     html_content = html_content.replace("__GOOGLE_DRIVE_LINKS__", gdrive_links_json_str)
+    html_content = html_content.replace("__AD_DIRECTORY_JSON__", ad_directory_json_str)
     html_content = html_content.replace("__EVENTS_COUNT__", str(len(events)))
     html_content = html_content.replace("__HOSPEDEIROS_COUNT__", str(len(hospedeiros)))
     html_content = html_content.replace("__OCORRENCIAS_COUNT__", str(len(ocorrencias)))

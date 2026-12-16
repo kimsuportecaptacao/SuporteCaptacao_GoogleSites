@@ -421,3 +421,73 @@ def test_sharepoint_parity_full_suite_e2e(tmp_path):
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
 
+
+def test_ad_user_quick_include_and_permission_groups_e2e():
+    assert PORTAL_HTML.exists(), f"Portal não encontrado em {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
+        page.on("console", lambda msg: errors.append(f"CONSOLE.error: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset")
+        page.wait_for_timeout(500)
+        page.evaluate("() => localStorage.clear()")
+        page.reload()
+        page.wait_for_timeout(500)
+
+        # 1. Abrir aba Permissões e digitar um usuário novo do AD na barra de busca
+        page.evaluate("() => showPane('permissoes', 'Permissões')")
+        page.wait_for_timeout(250)
+        page.fill("#search-perm-box", "Carlos Eduardo")
+        page.wait_for_timeout(250)
+        assert page.locator("#perm-ad-quick-add-bar").is_visible(), "Barra de inclusão rápida do AD deve aparecer ao buscar"
+
+        # Clicar para incluir o usuário do AD e atribuir permissões
+        page.locator("#btn-quick-add-custom-ad").click()
+        page.wait_for_timeout(250)
+        assert page.locator("#modal-new-perm").is_visible()
+        assert page.locator("#new-perm-nome").input_value() == "Carlos Eduardo"
+        assert "carlos.eduardo@ibope.com" in page.locator("#new-perm-email").input_value()
+        page.locator("#btn-save-perm-submit").click()
+        page.wait_for_timeout(300)
+        assert page.locator("#perms-table-body tr", has_text="Carlos Eduardo").count() == 1
+
+        # 2. Criar um novo Grupo de Permissão com permissões únicas e adicionar um membro do AD
+        page.fill("#search-perm-box", "")
+        page.wait_for_timeout(200)
+        page.locator("#btn-create-perm-group").click()
+        page.wait_for_timeout(250)
+        assert page.locator("#modal-perm-group").is_visible()
+        page.fill("#grp-perm-name", "Equipe Qualidade SLA")
+        page.fill("#grp-member-search", "fernanda.silva@ibope.com")
+        page.locator("#btn-grp-add-typed-member").click()
+        page.wait_for_timeout(200)
+        assert "fernanda.silva@ibope.com" in page.locator("#grp-members-chips").inner_text()
+
+        # Definir permissão única do grupo: bloquear tudo, liberar APENAS 'sla' como Escrita
+        page.locator("#modal-perm-group button", has_text="Bloquear Tudo").click()
+        page.wait_for_timeout(150)
+        page.locator("#grp-scope-matrix-body select[data-grp-scope-item='sla']").select_option("write")
+        page.locator("#btn-save-perm-group").click()
+        page.wait_for_timeout(300)
+        assert not page.locator("#modal-perm-group").is_visible()
+        assert page.locator("#perms-table-body tr", has_text="Grupo de Segurança").filter(has_text="Equipe Qualidade SLA").count() == 1
+        assert page.locator("#perms-table-body tr", has_text="fernanda.silva@ibope.com").filter(has_text="Grupo: Equipe Qualidade SLA").count() == 1
+
+        # 3. Verificar herança real das permissões únicas do grupo para o membro (fernanda.silva@ibope.com)
+        page.select_option("#user-role-select", "perm:fernanda.silva@ibope.com")
+        page.wait_for_timeout(300)
+        page.evaluate("() => handleMenuClick('sla', 'SLA de Atendimento')")
+        page.wait_for_timeout(250)
+        assert page.locator("#pane-drive-viewer.active").count() == 1, "Membro do grupo deve acessar SLA"
+        assert page.locator("#btn-upload-drive-file").is_visible(), "Membro do grupo deve herdar Escrita (Upload) em SLA"
+
+        page.evaluate("() => handleMenuClick('ocorrencias', 'Painel de Ocorrências')")
+        page.wait_for_timeout(250)
+        assert page.locator("#pane-access-denied.active").count() == 1, "Membro do grupo deve ter Ocorrências bloqueado conforme permissão única do grupo"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()
+
