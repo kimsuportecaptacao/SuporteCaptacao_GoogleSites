@@ -204705,7 +204705,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-16T03:02:57Z",
+      "lastModifiedDateTime": "2026-12-16T03:51:52Z",
       "items_count": 341,
       "items": [
         {
@@ -208807,17 +208807,17 @@
           "Campeonato": "NBA",
           "Plataforma": "NBA",
           "Data_Hora": "2026-12-16T01:00:00Z",
-          "Auditado": false,
-          "Confianca": "Agendado",
-          "Placar": "Agendado (22:00 BRT)",
+          "Auditado": true,
+          "Confianca": "Game Book Homologado",
+          "Placar": "San Antonio Spurs 117 x 113 Cleveland Cavaliers",
           "id": "410",
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-15T23:51:58Z",
+          "Modified": "2026-12-16T03:51:53Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "3518",
+          "FileSizeDisplay": "11461",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -208828,7 +208828,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_CLE_20261215.pdf",
-          "Modificado": "2026-12-15T23:51:58Z",
+          "Modificado": "2026-12-16T03:51:53Z",
           "Criado": "2026-12-11T10:53:48Z"
         },
         {
@@ -210984,7 +210984,7 @@
           "ContentType": "Documento",
           "Created": "2026-11-16T06:37:22Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-11-18T22:15:09Z",
+          "Modified": "2026-11-19T16:10:55Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "3525",
@@ -210998,7 +210998,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_NYK_at_MIN_20261119.pdf",
-          "Modificado": "2026-11-18T22:15:09Z",
+          "Modificado": "2026-11-19T16:10:55Z",
           "Criado": "2026-11-16T06:37:22Z"
         },
         {
@@ -211015,7 +211015,7 @@
           "ContentType": "Documento",
           "Created": "2026-11-16T06:37:20Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-11-18T22:15:06Z",
+          "Modified": "2026-11-19T16:10:50Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "3522",
@@ -211029,7 +211029,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_MIL_20261119.pdf",
-          "Modificado": "2026-11-18T22:15:06Z",
+          "Modificado": "2026-11-19T16:10:50Z",
           "Criado": "2026-11-16T06:37:20Z"
         },
         {
@@ -211046,7 +211046,7 @@
           "ContentType": "Documento",
           "Created": "2026-11-16T06:37:18Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-11-18T22:15:03Z",
+          "Modified": "2026-11-19T16:10:44Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "3525",
@@ -211060,7 +211060,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_GSW_at_MEM_20261119.pdf",
-          "Modificado": "2026-11-18T22:15:03Z",
+          "Modificado": "2026-11-19T16:10:44Z",
           "Criado": "2026-11-16T06:37:18Z"
         },
         {
@@ -215280,7 +215280,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T03:07:25.152264+00:00",
+      "last_sync_utc": "2026-12-16T03:54:32.721884+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -224701,9 +224701,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radio901.webnimbus.cloud/radioalpha/icecast.audio",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-16T03:28:16Z",
+          "Atualizacao": "2026-12-16T03:49:10Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-16T03:28:20Z",
+          "Modified": "2026-12-16T03:49:14Z",
           "id": "47822",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:23Z",
@@ -224715,7 +224715,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Alpha FM",
-          "Modificado": "2026-12-16T03:28:20Z",
+          "Modificado": "2026-12-16T03:49:14Z",
           "Criado": "2026-10-31T09:09:23Z"
         },
         {
@@ -243367,8 +243367,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T03:42:18Z",
-      "last_sync_utc": "2026-12-16T03:48:15.927352+00:00"
+      "lastModifiedDateTime": "2026-12-16T03:49:14Z",
+      "last_sync_utc": "2026-12-16T03:54:35.018316+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
