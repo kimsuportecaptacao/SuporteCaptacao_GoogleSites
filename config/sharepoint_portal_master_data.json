@@ -49470,9 +49470,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-16T20:36:23Z",
-      "items_count": 5114,
+      "lastModifiedDateTime": "2026-12-16T20:41:12Z",
+      "items_count": 5115,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "DNA.TimeSyncSVC",
+          "Versao_Instalada": "3.1.6040.21436",
+          "Versao_Desejada": "3.1.6040.21436",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-16T20:35:08Z",
+          "Url_Comunicacao": "Nenhuma",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-16T20:41:12Z",
+          "id": "319629",
+          "ContentType": "Item",
+          "Created": "2026-11-03T02:57:21Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-16T20:41:12Z",
+          "Criado": "2026-11-03T02:57:21Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -225149,7 +225180,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T20:37:18.430127+00:00",
+      "last_sync_utc": "2026-12-16T20:42:11.070897+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -274616,14 +274647,14 @@
           "Criado": "2025-11-05T07:58:57Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T20:37:13Z",
-      "last_sync_utc": "2026-12-16T20:37:22.185615+00:00"
+      "lastModifiedDateTime": "2026-12-16T20:37:19Z",
+      "last_sync_utc": "2026-12-16T20:42:14.011526+00:00"
     },
     "Relatorios_de_Jogos_NBA": {
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-16T20:35:49Z",
+      "lastModifiedDateTime": "2026-12-16T20:39:19Z",
       "items_count": 343,
       "items": [
         {
@@ -278794,7 +278825,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T20:35:35Z",
+          "Modified": "2026-12-16T20:39:03Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -278808,7 +278839,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_CLE_20261215.pdf",
-          "Modificado": "2026-12-16T20:35:35Z",
+          "Modificado": "2026-12-16T20:39:03Z",
           "Criado": "2026-12-11T10:53:48Z"
         },
         {
@@ -278825,7 +278856,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T20:35:48Z",
+          "Modified": "2026-12-16T20:39:18Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11477",
@@ -278839,7 +278870,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DEN_at_POR_20261215.pdf",
-          "Modificado": "2026-12-16T20:35:48Z",
+          "Modificado": "2026-12-16T20:39:18Z",
           "Criado": "2026-12-11T10:53:51Z"
         },
         {
@@ -285260,7 +285291,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T20:37:25.147202+00:00",
+      "last_sync_utc": "2026-12-16T20:42:16.983971+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
