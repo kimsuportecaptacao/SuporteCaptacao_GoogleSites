@@ -473,8 +473,16 @@ def test_ad_user_quick_include_and_permission_groups_e2e():
         page.locator("#btn-save-perm-group").click()
         page.wait_for_timeout(300)
         assert not page.locator("#modal-perm-group").is_visible()
-        assert page.locator("#perms-table-body tr", has_text="Grupo de Segurança").filter(has_text="Equipe Qualidade SLA").count() == 1
+        # Após salvar grupo, deve estar na subaba Grupos mostrando APENAS grupos (sem misturar usuários!)
+        assert page.locator("#btn-perms-tab-groups.active").count() == 1
+        assert page.locator("#perms-table-body tr", has_text="Equipe Qualidade SLA").count() == 1
+        assert page.locator("#perms-table-body tr", has_text="fernanda.silva@ibope.com").count() == 0, "Usuários não devem misturar na subaba Grupos"
+
+        # Trocar para a subaba Usuários: mostra o membro com badge do grupo e NENHUM grupo misturado
+        page.locator("#btn-perms-tab-users").click()
+        page.wait_for_timeout(200)
         assert page.locator("#perms-table-body tr", has_text="fernanda.silva@ibope.com").filter(has_text="Grupo: Equipe Qualidade SLA").count() == 1
+        assert page.locator("#perms-table-body tr", has_text="Grupo de Segurança").count() == 0, "Grupos não devem misturar na subaba Usuários"
 
         # 3. Verificar herança real das permissões únicas do grupo para o membro (fernanda.silva@ibope.com)
         page.select_option("#user-role-select", "perm:fernanda.silva@ibope.com")

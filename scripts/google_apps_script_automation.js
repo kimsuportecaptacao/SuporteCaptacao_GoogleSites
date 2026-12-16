@@ -524,6 +524,125 @@ function applyDriveAccessToEntity_(entity, email, targetRole) {
   }
 }
 
+const PORTAL_SCOPE_LABELS_PT = {
+  procedimentos: "Procedimentos N1", documentos: "Documentos Compartilhados", capacitacao: "Ficha de Capacitação",
+  tratativa: "Tratativa de Problemas de Captação", doctecnicos: "Documentos Técnicos (PayTV)",
+  escala: "Escala de Trabalho 2026", drive_escala: "Arquivos da Escala (Drive)", metas: "Metas & OKRs da Equipe",
+  contratos: "Controle de Contratos Parceiros", fornecedores: "Avaliação Técnica de Fornecedores",
+  solicitacoes: "Solicitações de Acesso", projetos: "Projetos & Iniciativas",
+  redmine: "Redmine (Chamados & Demandas)", sla: "SLA de Atendimento", dashboard: "Dashboard & Indicadores",
+  notificacoes: "Análise de Notificações", backup: "Validação de Backup", analisedados: "Análise de Dados",
+  falhas: "Confirmação de Falhas", hospedeiros: "Contato Técnico de Hospedeiros", antenistas: "Contatos de Antenistas",
+  contatos_captacao: "Contatos do Suporte Captação", equipe: "Equipe do Suporte Captação",
+  automacoes: "Repositório de Automações", redmine_json: "Redmine JSON (Sync)", hosts: "Cadastro de Hosts",
+  cidades: "Mapeamento de Cidades e Emissoras", pvs_unificado: "Base Unificada PVs / Cidade",
+  emissoras_base: "Base de Emissoras", relatorio_tecnico: "Relatório Técnico & Arquitetura NOC",
+  ocorrencias: "Painel de Ocorrências", streaming: "Programação Streaming",
+  gestaoservicos: "Painel de Gestão de Serviços dos CS", monitoramentocanais: "Monitoramento de Canais CS",
+  streaming_cgd: "Mapeamento de Streaming CGD", redescs: "Configurações de Rede do CS",
+  redepcd: "Mapeamento de Rede do CPD", remoto_latam: "Acesso Remoto América Central",
+  remoto: "Acesso Remoto & América Central", relatorios_futebol: "Relatórios de Jogos (Futebol)",
+  relatorios_youtube: "Relatório Jogos Youtube", relatorios_nba: "Relatórios de Jogos NBA",
+  mapacampeonatos: "Mapa Campeonatos 2026 SAM", links: "Diretório de Sistemas & Ferramentas",
+  links_parceiros: "Links de Internet dos Parceiros", permissoes: "Administração de Permissões",
+  config_site: "Configurações do Site"
+};
+
+function enviarEmailNotificacaoPermissao_(item, driveResult) {
+  const email = String((item && item.email) || "").trim().toLowerCase();
+  if (!email || !email.includes("@") || email === "-") {
+    return { sent: false, reason: "no_valid_email" };
+  }
+  const typeLow = String((item && item.type) || "").toLowerCase();
+  if (typeLow.includes("grupo") || typeLow === "group") {
+    return { sent: false, reason: "group_record" };
+  }
+
+  let scopeMap = (item && item.scope_map) || {};
+  if (typeof scopeMap === "string") {
+    try { scopeMap = JSON.parse(scopeMap || "{}"); } catch (e) { scopeMap = {}; }
+  }
+
+  const ownerList = [];
+  const writeList = [];
+  const readList = [];
+  Object.keys(scopeMap).forEach(k => {
+    const lvl = String(scopeMap[k] || "none").toLowerCase();
+    const label = PORTAL_SCOPE_LABELS_PT[k] || k;
+    if (lvl === "owner") ownerList.push(label);
+    else if (lvl === "write") writeList.push(label);
+    else if (lvl === "read") readList.push(label);
+  });
+
+  const userName = String((item && item.name) || email).trim();
+  const googleRole = String((item && item.google_role) || "Leitor").trim();
+  const groupName = String((item && item.groupName) || "").trim();
+  const portalUrl = "https://kimsuportecaptacao.github.io/SuporteCaptacao_GoogleSites/?user=" + encodeURIComponent(email);
+  const driveStatus = (driveResult && driveResult.folderRole)
+    ? (driveResult.folderRole === "editor" ? "Editor (Planilhas e Documentos)" : (driveResult.folderRole === "viewer" ? "Leitor (Visualização)" : "Sem acesso"))
+    : "Sincronizado";
+
+  const makeSectionHtml = (title, color, bg, arr) => {
+    if (!arr.length) return "";
+    const bullets = arr.map(x => `<li style="margin:2px 0;">${x}</li>`).join("");
+    return `<div style="background:${bg};border-left:4px solid ${color};border-radius:6px;padding:10px 14px;margin:10px 0;">
+      <div style="font-weight:700;color:${color};margin-bottom:4px;">${title} (${arr.length})</div>
+      <ul style="margin:0;padding-left:18px;font-size:12.5px;color:#1E293B;">${bullets}</ul>
+    </div>`;
+  };
+
+  const hasAny = ownerList.length + writeList.length + readList.length > 0;
+  const sectionsHtml = hasAny
+    ? (
+      makeSectionHtml("👑 Proprietário / Administrador", "#5B21B6", "#F5F3FF", ownerList) +
+      makeSectionHtml("✏️ Permissão de Escrita / Edição", "#166534", "#F0FDF4", writeList) +
+      makeSectionHtml("👁️ Permissão de Leitura / Consulta", "#0369A1", "#F0F9FF", readList)
+    )
+    : `<div style="background:#FEF2F2;border-left:4px solid #DC2626;border-radius:6px;padding:10px 14px;margin:10px 0;color:#991B1B;font-size:12.5px;">
+        Seus acessos no Portal Suporte Captação foram atualizados para <b>Sem Acesso</b> no momento. Caso precise de liberação, contate a equipe de Administradores.
+      </div>`;
+
+  const htmlBody = `
+    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:640px;margin:0 auto;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;color:#0F172A;">
+      <div style="background:linear-gradient(135deg,#0078D4,#1E3A8A);color:#FFFFFF;padding:18px 22px;">
+        <h2 style="margin:0;font-size:17px;">🔐 Suporte Captação — Atualização de Permissões</h2>
+        <div style="font-size:12px;opacity:0.9;margin-top:4px;">Portal Corporativo Google Sites &amp; Google Workspace (IBOPE)</div>
+      </div>
+      <div style="padding:18px 22px;font-size:13.5px;line-height:1.5;">
+        <p style="margin-top:0;">Olá, <b>${userName}</b>!</p>
+        <p>Suas permissões de acesso no <b>Portal Suporte Captação</b> foram atualizadas pelos Administradores:</p>
+        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:12.5px;">
+          <b>Perfil Geral:</b> ${googleRole}${groupName ? ` &bull; <b>Grupo:</b> ${groupName}` : ""}<br>
+          <b>Google Drive / Sheets:</b> ${driveStatus}
+        </div>
+        ${sectionsHtml}
+        <div style="margin-top:18px;text-align:center;">
+          <a href="${portalUrl}" style="display:inline-block;background:#0078D4;color:#FFFFFF;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:6px;font-size:13px;">🌐 Acessar Portal Suporte Captação</a>
+        </div>
+        <p style="font-size:11px;color:#64748B;margin-top:16px;text-align:center;">E-mail automático enviado pelo Portal Suporte Captação (IBOPE).</p>
+      </div>
+    </div>
+  `;
+
+  const plainBody = `Olá, ${userName}!\n\nSuas permissões no Portal Suporte Captação foram atualizadas (${googleRole}${groupName ? " - Grupo: " + groupName : ""}).\n` +
+    (ownerList.length ? `\nProprietário (${ownerList.length}): ${ownerList.join(", ")}` : "") +
+    (writeList.length ? `\nEscrita (${writeList.length}): ${writeList.join(", ")}` : "") +
+    (readList.length ? `\nLeitura (${readList.length}): ${readList.join(", ")}` : "") +
+    `\n\nAcesse o portal: ${portalUrl}`;
+
+  try {
+    MailApp.sendEmail({
+      to: email,
+      subject: `[Suporte Captação] Suas permissões de acesso foram atualizadas (${googleRole})`,
+      body: plainBody,
+      htmlBody: htmlBody
+    });
+    return { sent: true, email: email };
+  } catch (err) {
+    return { sent: false, email: email, error: String(err) };
+  }
+}
+
 function syncUserGoogleDrivePermissions(item, driveSyncHint, ssOverride) {
   const email = String((item && item.email) || (driveSyncHint && driveSyncHint.email) || "").trim().toLowerCase();
   if (!email || !email.includes("@") || email === "-") {
@@ -1353,12 +1472,20 @@ function doPost(e) {
           sheetPerm.appendRow(rowArr);
           rowByKey[keyId.toLowerCase()] = sheetPerm.getLastRow();
         }
+        let driveRes = null;
         if (data.skip_drive_sync !== true && emailVal && emailVal.includes("@")) {
           try {
-            driveSyncResults.push(syncUserGoogleDrivePermissions(item, data.drive_sync || null, ss));
+            driveRes = syncUserGoogleDrivePermissions(item, data.drive_sync || null, ss);
+            driveSyncResults.push(driveRes);
           } catch (eDrive) {
             driveSyncResults.push({ synced: false, email: emailVal, errors: [String(eDrive)] });
           }
+        }
+        if (data.notify_email !== false && emailVal && emailVal.includes("@")) {
+          try {
+            const mailRes = enviarEmailNotificacaoPermissao_(item, driveRes);
+            if (driveRes) driveRes.emailNotified = mailRes.sent;
+          } catch (eMail) {}
         }
       });
       return ContentService.createTextOutput(JSON.stringify({

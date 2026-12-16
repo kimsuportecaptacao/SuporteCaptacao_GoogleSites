@@ -3836,10 +3836,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <!-- BUSCA & INCLUSÃO RÁPIDA DE USUÁRIOS DO AD -->
       <div id="perm-ad-quick-add-bar" class="action-admin-only" style="display:none; background:#EFF6FF; border:1px solid #93C5FD; border-left:4px solid #2563EB; border-radius:8px; padding:12px 14px; margin-bottom:12px;"></div>
 
-      <div class="sp-list-header-row">
+      <div class="sp-list-header-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h2 class="sp-list-main-title">
-          Controle de Acessos & Mapeamento RBAC (<span id="perms-total-count">__PERMS_COUNT__</span> Registros) <span class="star-icon">☆</span>
+          Controle de Acessos &amp; Mapeamento RBAC (<span id="perms-total-count">__PERMS_COUNT__</span> Registros) <span class="star-icon">☆</span>
         </h2>
+        <div id="perms-subtabs-bar" style="display:flex; gap:6px; align-items:center;">
+          <button type="button" id="btn-perms-tab-users" class="perms-subtab-btn active" data-perms-tab="users" onclick="switchPermsSubTab('users')" style="padding:6px 14px; border-radius:6px; border:1px solid #0078D4; background:#0078D4; color:#FFFFFF; font-size:12.5px; font-weight:700; cursor:pointer;">👤 Usuários (<span id="perms-users-count">0</span>)</button>
+          <button type="button" id="btn-perms-tab-groups" class="perms-subtab-btn" data-perms-tab="groups" onclick="switchPermsSubTab('groups')" style="padding:6px 14px; border-radius:6px; border:1px solid #C4B5FD; background:#F5F3FF; color:#5B21B6; font-size:12.5px; font-weight:700; cursor:pointer;">👥 Grupos de Permissão (<span id="perms-groups-count">0</span>)</button>
+        </div>
       </div>
 
       <!-- ALERTA MODO GRADE PERMISSÕES -->
@@ -11616,21 +11620,54 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       openEditPermModal(targetPerm.id || targetPerm.email || targetPerm.name, req.id, sm);
     }
 
+    let currentPermsSubTab = 'users';
+
+    function switchPermsSubTab(tab) {
+      currentPermsSubTab = (tab === 'groups') ? 'groups' : 'users';
+      const btnU = document.getElementById('btn-perms-tab-users');
+      const btnG = document.getElementById('btn-perms-tab-groups');
+      if (btnU) {
+        const actU = currentPermsSubTab === 'users';
+        btnU.classList.toggle('active', actU);
+        btnU.style.background = actU ? '#0078D4' : '#F8FAFC';
+        btnU.style.color = actU ? '#FFFFFF' : '#334155';
+        btnU.style.borderColor = actU ? '#0078D4' : '#CBD5E1';
+      }
+      if (btnG) {
+        const actG = currentPermsSubTab === 'groups';
+        btnG.classList.toggle('active', actG);
+        btnG.style.background = actG ? '#5B21B6' : '#F5F3FF';
+        btnG.style.color = actG ? '#FFFFFF' : '#5B21B6';
+        btnG.style.borderColor = actG ? '#5B21B6' : '#C4B5FD';
+      }
+      renderPermsTable();
+    }
+    window.switchPermsSubTab = switchPermsSubTab;
+
     function renderPermsTable() {
       const tbody = document.getElementById("perms-table-body");
       if (!tbody) return;
       tbody.innerHTML = "";
 
+      const isGroupEntry = (p) => String((p && p.type) || "").toLowerCase().includes("grupo") || (p && p.type === "group");
+      const usersAll = allPermissions.filter(p => !isGroupEntry(p));
+      const groupsAll = allPermissions.filter(p => isGroupEntry(p));
+
       const countEl = document.getElementById("perms-total-count");
       if (countEl) countEl.innerText = allPermissions.length;
+      const uCountEl = document.getElementById("perms-users-count");
+      if (uCountEl) uCountEl.innerText = usersAll.length;
+      const gCountEl = document.getElementById("perms-groups-count");
+      if (gCountEl) gCountEl.innerText = groupsAll.length;
 
       const searchInput = document.getElementById("search-perm-box");
       const q = searchInput ? searchInput.value.toLowerCase().trim() : "";
       if (typeof renderPermAdQuickAddBar === "function") {
-        renderPermAdQuickAddBar(searchInput ? searchInput.value.trim() : "");
+        renderPermAdQuickAddBar(currentPermsSubTab === 'users' && searchInput ? searchInput.value.trim() : "");
       }
 
-      const filtered = allPermissions.filter(p => {
+      const baseList = currentPermsSubTab === 'groups' ? groupsAll : usersAll;
+      const filtered = baseList.filter(p => {
         if (!q) return true;
         const name = (p.name || "").toLowerCase();
         const email = (p.email || "").toLowerCase();
@@ -12127,9 +12164,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       document.getElementById('modal-perm-group')?.remove();
       populateUserRoleSwitcher();
-      renderPermsTable();
+      switchPermsSubTab('groups');
       onRoleChange();
-      showToast(`👥 Grupo "${grp.name}" salvo! Permissões aplicadas a ${activeGroupMembers.length} membro(s) e sincronizadas no Google Drive.`, 'success');
+      showToast(`👥 Grupo "${grp.name}" salvo! Permissões aplicadas a ${activeGroupMembers.length} membro(s), sincronizadas no Google Drive e notificadas por e-mail.`, 'success');
     }
     window.saveGroupPermModal = saveGroupPermModal;
 
