@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-16T11:43:10Z",
+  "updated_at": "2026-12-16T11:51:12Z",
   "items_count": 46,
   "items": [
     {
@@ -394,8 +394,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3077354,
-      "lastModifiedDateTime": "2026-12-15T11:39:06Z",
+      "size": 2933483,
+      "lastModifiedDateTime": "2026-12-16T11:51:08Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_mirassol_x_atléticomg_20261114.pdf",
       "childCount": null,
