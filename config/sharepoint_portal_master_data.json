@@ -271514,7 +271514,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-16T16:46:12Z",
+      "lastModifiedDateTime": "2026-12-16T16:49:30Z",
       "items_count": 343,
       "items": [
         {
@@ -275685,7 +275685,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T16:45:57Z",
+          "Modified": "2026-12-16T16:49:29Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -275699,7 +275699,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_CLE_20261215.pdf",
-          "Modificado": "2026-12-16T16:45:57Z",
+          "Modificado": "2026-12-16T16:49:29Z",
           "Criado": "2026-12-11T10:53:48Z"
         },
         {
@@ -282151,7 +282151,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T16:47:35.087333+00:00",
+      "last_sync_utc": "2026-12-16T16:52:32.517370+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
