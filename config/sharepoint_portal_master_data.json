@@ -266306,10 +266306,10 @@
           "ContentType": "Documento",
           "Created": "2026-12-16T11:59:03Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-12-16T12:35:17Z",
+          "Modified": "2026-12-16T12:37:40Z",
           "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "231901",
+          "FileSizeDisplay": "231902",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
@@ -266317,7 +266317,7 @@
           "ParentLeafNameLookupId": "359",
           "CriadoPor": "Maria Simone De Santana Matos",
           "ModificadoPor": "Maria Simone De Santana Matos",
-          "Modificado": "2026-12-16T12:35:17Z",
+          "Modificado": "2026-12-16T12:37:40Z",
           "Criado": "2026-12-16T11:59:03Z"
         },
         {
@@ -270698,14 +270698,14 @@
           "Criado": "2025-11-05T07:58:57Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T12:35:17Z",
-      "last_sync_utc": "2026-12-16T12:37:09.489731+00:00"
+      "lastModifiedDateTime": "2026-12-16T12:37:40Z",
+      "last_sync_utc": "2026-12-16T12:42:32.083928+00:00"
     },
     "Relatorios_de_Jogos_NBA": {
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-16T12:35:35Z",
+      "lastModifiedDateTime": "2026-12-16T12:39:13Z",
       "items_count": 343,
       "items": [
         {
@@ -274876,7 +274876,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T12:35:16Z",
+          "Modified": "2026-12-16T12:42:35Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -274890,7 +274890,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_CLE_20261215.pdf",
-          "Modificado": "2026-12-16T12:35:16Z",
+          "Modificado": "2026-12-16T12:42:35Z",
           "Criado": "2026-12-11T10:53:48Z"
         },
         {
@@ -274907,7 +274907,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T12:35:34Z",
+          "Modified": "2026-12-16T12:39:12Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11477",
@@ -274921,7 +274921,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DEN_at_POR_20261215.pdf",
-          "Modificado": "2026-12-16T12:35:34Z",
+          "Modificado": "2026-12-16T12:39:12Z",
           "Criado": "2026-12-11T10:53:51Z"
         },
         {
@@ -281342,7 +281342,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T12:37:11.922837+00:00",
+      "last_sync_utc": "2026-12-16T12:42:34.693889+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -290223,9 +290223,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-16T12:08:29Z",
+          "Atualizacao": "2026-12-16T12:40:12Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-16T12:08:30Z",
+          "Modified": "2026-12-16T12:40:15Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -290237,7 +290237,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-16T12:08:30Z",
+          "Modificado": "2026-12-16T12:40:15Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -290295,9 +290295,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#04)",
-          "Atualizacao": "2026-12-16T12:08:29Z",
+          "Atualizacao": "2026-12-16T12:40:12Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#04)",
-          "Modified": "2026-12-16T12:08:32Z",
+          "Modified": "2026-12-16T12:40:15Z",
           "id": "150497",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -290309,7 +290309,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "SBT",
-          "Modificado": "2026-12-16T12:08:32Z",
+          "Modificado": "2026-12-16T12:40:15Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -309501,8 +309501,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T12:36:34Z",
-      "last_sync_utc": "2026-12-16T12:37:14.261219+00:00"
+      "lastModifiedDateTime": "2026-12-16T12:40:15Z",
+      "last_sync_utc": "2026-12-16T12:42:37.046031+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
@@ -413239,17 +413239,17 @@
           "Plataforma": "Caze TV",
           "Partida": "Palmeiras x Santos",
           "Auditado": true,
-          "Confianca": "99.0%",
+          "Confianca": "100.0%",
           "Title": "expert_palmeiras_x_santos_20260827.pdf",
           "FileLeafRef": "expert_palmeiras_x_santos_20260827.pdf",
           "id": "90",
           "ContentType": "Documento",
           "Created": "2026-11-05T11:03:37Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-10T13:24:23Z",
+          "Modified": "2026-12-16T12:41:39Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "3288520",
+          "FileSizeDisplay": "3177505",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -413260,7 +413260,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "expert_palmeiras_x_santos_20260827.pdf",
-          "Modificado": "2026-12-10T13:24:23Z",
+          "Modificado": "2026-12-16T12:41:39Z",
           "Criado": "2026-11-05T11:03:37Z"
         },
         {
@@ -413504,8 +413504,8 @@
           "Criado": "2026-09-03T15:10:31Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T12:36:03Z",
-      "last_sync_utc": "2026-12-16T12:37:16.318620+00:00"
+      "lastModifiedDateTime": "2026-12-16T12:41:40Z",
+      "last_sync_utc": "2026-12-16T12:42:39.788815+00:00"
     },
     "Extensões de Modelo da Web": {
       "displayName": "Extensões de Modelo da Web",
