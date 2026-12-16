@@ -271055,7 +271055,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-16T14:20:04Z",
+      "lastModifiedDateTime": "2026-12-16T14:27:00Z",
       "items_count": 343,
       "items": [
         {
@@ -275226,7 +275226,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T14:17:33Z",
+          "Modified": "2026-12-16T14:26:59Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -275240,7 +275240,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_CLE_20261215.pdf",
-          "Modificado": "2026-12-16T14:17:33Z",
+          "Modificado": "2026-12-16T14:26:59Z",
           "Criado": "2026-12-11T10:53:48Z"
         },
         {
@@ -275257,7 +275257,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-11T10:53:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-16T14:20:03Z",
+          "Modified": "2026-12-16T14:23:36Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11477",
@@ -275271,7 +275271,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DEN_at_POR_20261215.pdf",
-          "Modificado": "2026-12-16T14:20:03Z",
+          "Modificado": "2026-12-16T14:23:36Z",
           "Criado": "2026-12-11T10:53:51Z"
         },
         {
@@ -281692,7 +281692,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-16T14:22:08.945343+00:00",
+      "last_sync_utc": "2026-12-16T14:27:05.750860+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
