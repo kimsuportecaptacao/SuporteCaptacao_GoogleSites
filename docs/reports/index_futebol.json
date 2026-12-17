@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-17T13:03:20Z",
+  "updated_at": "2026-12-17T13:13:13Z",
   "items_count": 46,
   "items": [
     {
@@ -778,8 +778,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2476270,
-      "lastModifiedDateTime": "2026-12-12T11:46:28Z",
+      "size": 2422511,
+      "lastModifiedDateTime": "2026-12-17T13:08:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_fluminense_x_internacional_20261028.pdf",
       "childCount": null,
@@ -826,8 +826,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1458229,
-      "lastModifiedDateTime": "2026-12-10T12:20:36Z",
+      "size": 1434713,
+      "lastModifiedDateTime": "2026-12-17T13:13:06Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_grêmio_x_internacional_20261025.pdf",
       "childCount": null,
@@ -838,8 +838,8 @@
         "Partida": "Grêmio x Internacional",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "90.0%",
+        "Confianca": "90.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -847,7 +847,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "90.0%"
       },
       "meta": {
         "Data_Hora": "25/10/2026 19:30",
@@ -856,8 +856,8 @@
         "Partida": "Grêmio x Internacional",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "90.0%",
+        "Confianca": "90.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -865,7 +865,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "90.0%"
       }
     },
     {
