@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-17T12:48:30Z",
+  "updated_at": "2026-12-17T12:53:29Z",
   "items_count": 46,
   "items": [
     {
@@ -634,8 +634,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3071822,
-      "lastModifiedDateTime": "2026-12-15T11:55:32Z",
+      "size": 2736690,
+      "lastModifiedDateTime": "2026-12-17T12:53:25Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_grêmio_x_atléticomg_20261101.pdf",
       "childCount": null,
