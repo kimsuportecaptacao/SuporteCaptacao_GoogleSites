@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-17T06:27:42Z",
+  "updated_at": "2026-12-17T06:30:05Z",
   "items_count": 335,
   "items": [
     {
@@ -1115,7 +1115,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11443,
-      "lastModifiedDateTime": "2026-12-17T06:19:35Z",
+      "lastModifiedDateTime": "2026-12-17T06:29:59Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_TOR_20261216.pdf",
       "childCount": null,
