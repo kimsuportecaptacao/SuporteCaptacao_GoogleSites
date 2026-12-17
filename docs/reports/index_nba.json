@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-17T09:39:18Z",
+  "updated_at": "2026-12-17T09:39:36Z",
   "items_count": 348,
   "items": [
     {
@@ -1499,7 +1499,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11458,
-      "lastModifiedDateTime": "2026-12-17T09:32:35Z",
+      "lastModifiedDateTime": "2026-12-17T09:39:30Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIL_at_HOU_20261216.pdf",
       "childCount": null,
