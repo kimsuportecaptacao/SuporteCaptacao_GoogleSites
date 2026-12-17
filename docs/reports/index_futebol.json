@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-17T11:48:33Z",
+  "updated_at": "2026-12-17T11:56:09Z",
   "items_count": 46,
   "items": [
     {
@@ -202,14 +202,14 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3416841,
-      "lastModifiedDateTime": "2026-12-16T11:35:52Z",
+      "size": 3484580,
+      "lastModifiedDateTime": "2026-12-17T11:55:59Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_palmeiras_20261124.pdf",
       "childCount": null,
       "fields": {
-        "Data_Hora": "24/11/2026 18:00",
-        "Data_Jogo": "24/11/2026 18:00",
+        "Data_Hora": "24/11/2026 18:01",
+        "Data_Jogo": "24/11/2026 18:01",
         "Campeonato": "Brasileiro Serie A",
         "Partida": "Chapecoense x Palmeiras",
         "Plataforma": "Caze TV",
@@ -226,8 +226,8 @@
         "confianca": "99.0%"
       },
       "meta": {
-        "Data_Hora": "24/11/2026 18:00",
-        "Data_Jogo": "24/11/2026 18:00",
+        "Data_Hora": "24/11/2026 18:01",
+        "Data_Jogo": "24/11/2026 18:01",
         "Campeonato": "Brasileiro Serie A",
         "Partida": "Chapecoense x Palmeiras",
         "Plataforma": "Caze TV",
