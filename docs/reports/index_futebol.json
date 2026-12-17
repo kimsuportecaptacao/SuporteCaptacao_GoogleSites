@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-17T14:09:29Z",
+  "updated_at": "2026-12-17T14:34:51Z",
   "items_count": 46,
   "items": [
     {
@@ -1306,8 +1306,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3155904,
-      "lastModifiedDateTime": "2026-12-15T12:28:17Z",
+      "size": 3466675,
+      "lastModifiedDateTime": "2026-12-17T14:34:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_internacional_x_corinthians_20261007.pdf",
       "childCount": null,
