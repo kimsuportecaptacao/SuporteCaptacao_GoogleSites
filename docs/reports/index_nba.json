@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-17T18:56:07Z",
+  "updated_at": "2026-12-17T18:56:25Z",
   "items_count": 348,
   "items": [
     {
@@ -1691,7 +1691,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11449,
-      "lastModifiedDateTime": "2026-12-17T18:49:45Z",
+      "lastModifiedDateTime": "2026-12-17T18:56:19Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_CHI_20261216.pdf",
       "childCount": null,
