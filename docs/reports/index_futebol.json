@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-17T15:34:05Z",
+  "updated_at": "2026-12-17T15:41:28Z",
   "items_count": 46,
   "items": [
     {
@@ -2074,20 +2074,20 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2907143,
-      "lastModifiedDateTime": "2026-12-16T12:49:48Z",
+      "size": 3037955,
+      "lastModifiedDateTime": "2026-12-17T15:41:18Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_são_paulo_20260823.pdf",
       "childCount": null,
       "fields": {
-        "Data_Hora": "23/08/2026 18:30",
-        "Data_Jogo": "23/08/2026 18:30",
+        "Data_Hora": "23/08/2026 18:31",
+        "Data_Jogo": "23/08/2026 18:31",
         "Campeonato": "Brasileiro Serie A",
         "Partida": "Chapecoense x São Paulo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -2095,17 +2095,17 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
-        "Data_Hora": "23/08/2026 18:30",
-        "Data_Jogo": "23/08/2026 18:30",
+        "Data_Hora": "23/08/2026 18:31",
+        "Data_Jogo": "23/08/2026 18:31",
         "Campeonato": "Brasileiro Serie A",
         "Partida": "Chapecoense x São Paulo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -2113,7 +2113,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
