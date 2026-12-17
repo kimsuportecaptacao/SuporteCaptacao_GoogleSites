@@ -49470,9 +49470,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-17T06:31:10Z",
-      "items_count": 5500,
+      "lastModifiedDateTime": "2026-12-17T06:37:05Z",
+      "items_count": 5501,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "Tanium Client",
+          "Versao_Instalada": "7.8.4.1394",
+          "Versao_Desejada": "7.8.4.1394",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-17T06:35:03Z",
+          "Url_Comunicacao": "Nenhuma",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-17T06:37:05Z",
+          "id": "414493",
+          "ContentType": "Item",
+          "Created": "2026-12-17T06:37:05Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-17T06:37:05Z",
+          "Criado": "2026-12-17T06:37:05Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -238460,7 +238491,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-17T06:32:06.569335+00:00",
+      "last_sync_utc": "2026-12-17T06:37:07.251916+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -307554,15 +307585,15 @@
           "StatusTuner": "Connected with tuner. WORKING.",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (29m sem Mídia)",
+          "GravandoMP4": "Sim (⚠️ 0h rest | 1GB)",
           "IDHost": 230.0,
           "IDCS": 3.0,
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-17T05:29:03Z",
+          "Atualizacao": "2026-12-17T06:34:01Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-17T05:29:04Z",
+          "Modified": "2026-12-17T06:34:02Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -307574,7 +307605,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-17T05:29:04Z",
+          "Modificado": "2026-12-17T06:34:02Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -307632,9 +307663,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#03)",
-          "Atualizacao": "2026-12-17T06:02:57Z",
+          "Atualizacao": "2026-12-17T06:34:01Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#03)",
-          "Modified": "2026-12-17T06:04:23Z",
+          "Modified": "2026-12-17T06:34:02Z",
           "id": "150489",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -307646,7 +307677,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Bandeirantes",
-          "Modificado": "2026-12-17T06:04:23Z",
+          "Modificado": "2026-12-17T06:34:02Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -326874,8 +326905,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-17T06:31:28Z",
-      "last_sync_utc": "2026-12-17T06:32:11.585845+00:00"
+      "lastModifiedDateTime": "2026-12-17T06:34:02Z",
+      "last_sync_utc": "2026-12-17T06:37:09.774986+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
