@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-17T12:01:39Z",
+  "updated_at": "2026-12-17T12:06:06Z",
   "items_count": 46,
   "items": [
     {
@@ -298,20 +298,20 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1898702,
-      "lastModifiedDateTime": "2026-12-15T11:31:29Z",
+      "size": 1845147,
+      "lastModifiedDateTime": "2026-12-17T12:06:01Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_fluminense_x_mirassol_20261122.pdf",
       "childCount": null,
       "fields": {
-        "Data_Hora": "22/11/2026 18:30",
-        "Data_Jogo": "22/11/2026 18:30",
+        "Data_Hora": "22/11/2026 18:32",
+        "Data_Jogo": "22/11/2026 18:32",
         "Campeonato": "Brasileiro Serie A",
         "Partida": "Fluminense x Mirassol",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -319,17 +319,17 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
-        "Data_Hora": "22/11/2026 18:30",
-        "Data_Jogo": "22/11/2026 18:30",
+        "Data_Hora": "22/11/2026 18:32",
+        "Data_Jogo": "22/11/2026 18:32",
         "Campeonato": "Brasileiro Serie A",
         "Partida": "Fluminense x Mirassol",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -337,7 +337,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
