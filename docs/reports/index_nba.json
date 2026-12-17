@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-17T23:43:43Z",
+  "updated_at": "2026-12-17T23:44:01Z",
   "items_count": 348,
   "items": [
     {
@@ -1883,7 +1883,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11467,
-      "lastModifiedDateTime": "2026-12-17T23:32:20Z",
+      "lastModifiedDateTime": "2026-12-17T23:43:56Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_GSW_at_IND_20261216.pdf",
       "childCount": null,
