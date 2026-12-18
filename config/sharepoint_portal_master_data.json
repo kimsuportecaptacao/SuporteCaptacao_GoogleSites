@@ -5028,7 +5028,7 @@
           "AtualizacaoDataAuxiliar": "2026-12-18T13:15:25Z",
           "id": "1128",
           "ContentType": "Item",
-          "Modified": "2026-12-18T14:22:13Z",
+          "Modified": "2026-12-18T14:26:56Z",
           "Created": "2026-10-27T19:30:12Z",
           "AuthorLookupId": "1073741822",
           "EditorLookupId": "246",
@@ -5041,7 +5041,7 @@
           "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
           "DataPrevisao": "2026-12-31T03:00:00Z",
           "AnoReferencia": "2026",
-          "Modificado": "2026-12-18T14:22:13Z",
+          "Modificado": "2026-12-18T14:26:56Z",
           "Criado": "2026-10-27T19:30:12Z"
         },
         {
@@ -34171,8 +34171,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T14:21:38Z",
-      "last_sync_utc": "2026-12-18T14:22:13.805932+00:00"
+      "lastModifiedDateTime": "2026-12-18T14:26:56Z",
+      "last_sync_utc": "2026-12-18T14:27:14.395636+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -240452,26 +240452,106 @@
           "type": "unknown"
         }
       ],
-      "items_count": 213,
+      "items_count": 217,
       "items": [
+        {
+          "FileLeafRef": "SLA Interno - Falhas Operacionais - Outubro 2026.pptx",
+          "id": "357",
+          "ContentType": "Documento",
+          "Created": "2026-11-19T12:43:02Z",
+          "AuthorLookupId": "112",
+          "Modified": "2026-11-19T12:43:02Z",
+          "EditorLookupId": "112",
+          "_CheckinComment": "",
+          "FileSizeDisplay": "17495311",
+          "_CommentCount": "",
+          "_LikeCount": "",
+          "_DisplayName": "Confidential \\ Internal Only",
+          "ParentVersionStringLookupId": "357",
+          "ParentLeafNameLookupId": "357",
+          "CriadoPor": "Maria Simone De Santana Matos",
+          "ModificadoPor": "Maria Simone De Santana Matos",
+          "Modificado": "2026-11-19T12:43:02Z",
+          "Criado": "2026-11-19T12:43:02Z"
+        },
+        {
+          "FileLeafRef": "SLA Interno - Falhas Operacionais - Novembro 2026.pptx",
+          "id": "358",
+          "ContentType": "Documento",
+          "Created": "2026-12-11T13:52:14Z",
+          "AuthorLookupId": "112",
+          "Modified": "2026-12-11T13:52:14Z",
+          "EditorLookupId": "112",
+          "_CheckinComment": "",
+          "FileSizeDisplay": "17110526",
+          "_CommentCount": "",
+          "_LikeCount": "",
+          "_DisplayName": "Confidential \\ Internal Only",
+          "ParentVersionStringLookupId": "358",
+          "ParentLeafNameLookupId": "358",
+          "CriadoPor": "Maria Simone De Santana Matos",
+          "ModificadoPor": "Maria Simone De Santana Matos",
+          "Modificado": "2026-12-11T13:52:14Z",
+          "Criado": "2026-12-11T13:52:14Z"
+        },
+        {
+          "FileLeafRef": "Globo SLA - Dezembro- 2026.xlsx",
+          "id": "359",
+          "ContentType": "Documento",
+          "Created": "2026-12-16T11:59:03Z",
+          "AuthorLookupId": "112",
+          "Modified": "2026-12-16T12:37:40Z",
+          "EditorLookupId": "112",
+          "_CheckinComment": "",
+          "FileSizeDisplay": "231902",
+          "_CommentCount": "",
+          "_LikeCount": "",
+          "_DisplayName": "Confidential \\ Internal Only",
+          "ParentVersionStringLookupId": "359",
+          "ParentLeafNameLookupId": "359",
+          "CriadoPor": "Maria Simone De Santana Matos",
+          "ModificadoPor": "Maria Simone De Santana Matos",
+          "Modificado": "2026-12-16T12:37:40Z",
+          "Criado": "2026-12-16T11:59:03Z"
+        },
+        {
+          "FileLeafRef": "Analise de Dados(Radio e TV).xlsx",
+          "id": "361",
+          "ContentType": "Documento",
+          "Created": "2026-12-16T15:59:16Z",
+          "AuthorLookupId": "112",
+          "Modified": "2026-12-16T21:07:47Z",
+          "EditorLookupId": "112",
+          "_CheckinComment": "",
+          "FileSizeDisplay": "57143",
+          "_CommentCount": "",
+          "_LikeCount": "",
+          "_DisplayName": "Confidential \\ Internal Only",
+          "ParentVersionStringLookupId": "361",
+          "ParentLeafNameLookupId": "361",
+          "CriadoPor": "Maria Simone De Santana Matos",
+          "ModificadoPor": "Maria Simone De Santana Matos",
+          "Modificado": "2026-12-16T21:07:47Z",
+          "Criado": "2026-12-16T15:59:16Z"
+        },
         {
           "FileLeafRef": "Praças Problematicas 2026 - (FT KIM - Redmine) vs.03.xlsx",
           "id": "313",
           "ContentType": "Documento",
           "Created": "2026-03-03T18:08:41Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-11-18T13:19:05Z",
-          "EditorLookupId": "90",
+          "Modified": "2026-12-18T14:25:45Z",
+          "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "95258",
+          "FileSizeDisplay": "99349",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
           "ParentVersionStringLookupId": "313",
           "ParentLeafNameLookupId": "313",
           "CriadoPor": "Maria Simone De Santana Matos",
-          "ModificadoPor": "Patricia Yuri Oliveira Ibe",
-          "Modificado": "2026-11-18T13:19:05Z",
+          "ModificadoPor": "Maria Simone De Santana Matos",
+          "Modificado": "2026-12-18T14:25:45Z",
           "Criado": "2026-03-03T18:08:41Z"
         },
         {
@@ -240480,10 +240560,10 @@
           "ContentType": "Documento",
           "Created": "2026-11-06T18:54:33Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-11-17T19:14:46Z",
+          "Modified": "2026-12-10T20:37:07Z",
           "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "109356",
+          "FileSizeDisplay": "116710",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
@@ -240491,7 +240571,7 @@
           "ParentLeafNameLookupId": "353",
           "CriadoPor": "Maria Simone De Santana Matos",
           "ModificadoPor": "Maria Simone De Santana Matos",
-          "Modificado": "2026-11-17T19:14:46Z",
+          "Modificado": "2026-12-10T20:37:07Z",
           "Criado": "2026-11-06T18:54:33Z"
         },
         {
@@ -240520,10 +240600,10 @@
           "ContentType": "Documento",
           "Created": "2026-11-10T19:15:57Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-11-17T18:37:59Z",
+          "Modified": "2026-12-10T13:56:03Z",
           "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "111440",
+          "FileSizeDisplay": "113279",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
@@ -240531,7 +240611,7 @@
           "ParentLeafNameLookupId": "354",
           "CriadoPor": "Maria Simone De Santana Matos",
           "ModificadoPor": "Maria Simone De Santana Matos",
-          "Modificado": "2026-11-17T18:37:59Z",
+          "Modificado": "2026-12-10T13:56:03Z",
           "Criado": "2026-11-10T19:15:57Z"
         },
         {
@@ -240540,10 +240620,10 @@
           "ContentType": "Documento",
           "Created": "2026-11-12T16:08:54Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-11-17T18:35:16Z",
+          "Modified": "2026-12-07T17:33:37Z",
           "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "228740",
+          "FileSizeDisplay": "234171",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
@@ -240551,7 +240631,7 @@
           "ParentLeafNameLookupId": "355",
           "CriadoPor": "Maria Simone De Santana Matos",
           "ModificadoPor": "Maria Simone De Santana Matos",
-          "Modificado": "2026-11-17T18:35:16Z",
+          "Modificado": "2026-12-07T17:33:37Z",
           "Criado": "2026-11-12T16:08:54Z"
         },
         {
@@ -240560,10 +240640,10 @@
           "ContentType": "Documento",
           "Created": "2026-01-13T15:13:14Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-11-13T16:05:46Z",
+          "Modified": "2026-12-14T13:12:20Z",
           "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "6669764",
+          "FileSizeDisplay": "6746221",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
@@ -240571,7 +240651,7 @@
           "ParentLeafNameLookupId": "302",
           "CriadoPor": "Maria Simone De Santana Matos",
           "ModificadoPor": "Maria Simone De Santana Matos",
-          "Modificado": "2026-11-13T16:05:46Z",
+          "Modificado": "2026-12-14T13:12:20Z",
           "Criado": "2026-01-13T15:13:14Z"
         },
         {
@@ -240640,10 +240720,10 @@
           "ContentType": "Documento",
           "Created": "2026-01-26T16:34:28Z",
           "AuthorLookupId": "112",
-          "Modified": "2026-11-04T19:58:20Z",
+          "Modified": "2026-12-16T19:32:09Z",
           "EditorLookupId": "112",
           "_CheckinComment": "",
-          "FileSizeDisplay": "6152221",
+          "FileSizeDisplay": "6151787",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "Confidential \\ Internal Only",
@@ -240651,7 +240731,7 @@
           "ParentLeafNameLookupId": "307",
           "CriadoPor": "Maria Simone De Santana Matos",
           "ModificadoPor": "Maria Simone De Santana Matos",
-          "Modificado": "2026-11-04T19:58:20Z",
+          "Modificado": "2026-12-16T19:32:09Z",
           "Criado": "2026-01-26T16:34:28Z"
         },
         {
@@ -242202,8 +242282,8 @@
           "ContentType": "Pasta",
           "Created": "2025-11-05T07:53:49Z",
           "AuthorLookupId": "12",
-          "Modified": "2025-11-05T07:52:41Z",
-          "EditorLookupId": "12",
+          "Modified": "2026-12-09T12:41:08Z",
+          "EditorLookupId": "112",
           "_CheckinComment": "",
           "_CommentCount": "",
           "_LikeCount": "",
@@ -242211,9 +242291,9 @@
           "ParentVersionStringLookupId": "34",
           "ParentLeafNameLookupId": "34",
           "CriadoPor": "Cassio Esteves De Oliveira",
-          "ModificadoPor": "Cassio Esteves De Oliveira",
+          "ModificadoPor": "Maria Simone De Santana Matos",
           "IndicadoresDePrazosEEtapa": "Melhoria continua - Qualidade P6",
-          "Modificado": "2025-11-05T07:52:41Z",
+          "Modificado": "2026-12-09T12:41:08Z",
           "Criado": "2025-11-05T07:53:49Z"
         },
         {
@@ -244832,14 +244912,14 @@
           "Criado": "2025-11-05T07:58:57Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-16T21:07:47Z",
-      "last_sync_utc": "2026-12-16T21:12:26.929385+00:00"
+      "lastModifiedDateTime": "2026-12-18T14:25:45Z",
+      "last_sync_utc": "2026-12-18T14:27:06.866620+00:00"
     },
     "Relatorios_de_Jogos_NBA": {
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T14:21:01Z",
+      "lastModifiedDateTime": "2026-12-18T14:24:28Z",
       "items_count": 359,
       "items": [
         {
@@ -249475,7 +249555,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:43Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T14:17:20Z",
+          "Modified": "2026-12-18T14:23:19Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11453",
@@ -249489,7 +249569,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DAL_at_PHI_20261217.pdf",
-          "Modificado": "2026-12-18T14:17:20Z",
+          "Modificado": "2026-12-18T14:23:19Z",
           "Criado": "2026-12-14T11:39:43Z"
         },
         {
@@ -249506,7 +249586,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T14:17:38Z",
+          "Modified": "2026-12-18T14:23:49Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11442",
@@ -249520,7 +249600,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_ATL_at_DEN_20261217.pdf",
-          "Modificado": "2026-12-18T14:17:38Z",
+          "Modificado": "2026-12-18T14:23:49Z",
           "Criado": "2026-12-14T11:39:48Z"
         },
         {
@@ -255972,7 +256052,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T14:22:08.836889+00:00",
+      "last_sync_utc": "2026-12-18T14:27:09.389836+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -262117,9 +262197,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-18T13:43:27Z",
+          "Atualizacao": "2026-12-18T14:23:47Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-18T13:43:28Z",
+          "Modified": "2026-12-18T14:23:48Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -262131,7 +262211,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-18T13:43:28Z",
+          "Modificado": "2026-12-18T14:23:48Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -262261,9 +262341,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.1:5001",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T14:04:55Z",
+          "Atualizacao": "2026-12-18T14:24:47Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T14:04:58Z",
+          "Modified": "2026-12-18T14:24:50Z",
           "id": "182678",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -262275,7 +262355,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video (Copa do Brasil)",
-          "Modificado": "2026-12-18T14:04:58Z",
+          "Modificado": "2026-12-18T14:24:50Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -262297,9 +262377,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.2:5002",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T14:04:55Z",
+          "Atualizacao": "2026-12-18T14:24:47Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T14:04:58Z",
+          "Modified": "2026-12-18T14:24:50Z",
           "id": "182679",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -262311,7 +262391,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video BKP (Copa do Brasil)",
-          "Modificado": "2026-12-18T14:04:58Z",
+          "Modificado": "2026-12-18T14:24:50Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -262333,9 +262413,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://127.0.0.1:1236",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T14:04:55Z",
+          "Atualizacao": "2026-12-18T14:24:47Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T14:04:58Z",
+          "Modified": "2026-12-18T14:24:50Z",
           "id": "182681",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:44Z",
@@ -262347,7 +262427,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Globo Play",
-          "Modificado": "2026-12-18T14:04:58Z",
+          "Modificado": "2026-12-18T14:24:50Z",
           "Criado": "2026-11-27T23:38:44Z"
         },
         {
@@ -262369,9 +262449,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:9430/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T14:05:19Z",
+          "Atualizacao": "2026-12-18T14:25:15Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T14:05:21Z",
+          "Modified": "2026-12-18T14:25:17Z",
           "id": "47008",
           "ContentType": "Item",
           "Created": "2026-10-31T08:21:39Z",
@@ -262383,7 +262463,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Piata FM",
-          "Modificado": "2026-12-18T14:05:21Z",
+          "Modificado": "2026-12-18T14:25:17Z",
           "Criado": "2026-10-31T08:21:39Z"
         },
         {
@@ -262405,9 +262485,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:21063/jovempanfm",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T14:05:19Z",
+          "Atualizacao": "2026-12-18T14:25:15Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T14:05:20Z",
+          "Modified": "2026-12-18T14:25:16Z",
           "id": "46399",
           "ContentType": "Item",
           "Created": "2026-10-31T07:45:27Z",
@@ -262419,7 +262499,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Jovem Pan FM",
-          "Modificado": "2026-12-18T14:05:20Z",
+          "Modificado": "2026-12-18T14:25:16Z",
           "Criado": "2026-10-31T07:45:27Z"
         },
         {
@@ -263377,9 +263457,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radio901.webnimbus.cloud/radioalpha/icecast.audio",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T14:05:19Z",
+          "Atualizacao": "2026-12-18T14:25:15Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T14:05:23Z",
+          "Modified": "2026-12-18T14:25:20Z",
           "id": "47822",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:23Z",
@@ -263391,7 +263471,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Alpha FM",
-          "Modificado": "2026-12-18T14:05:23Z",
+          "Modificado": "2026-12-18T14:25:20Z",
           "Criado": "2026-10-31T09:09:23Z"
         },
         {
@@ -281395,8 +281475,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T14:18:01Z",
-      "last_sync_utc": "2026-12-18T14:22:11.180392+00:00"
+      "lastModifiedDateTime": "2026-12-18T14:25:20Z",
+      "last_sync_utc": "2026-12-18T14:27:11.798211+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
