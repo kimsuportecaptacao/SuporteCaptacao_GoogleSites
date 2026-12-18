@@ -231172,7 +231172,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T03:51:42Z",
+      "lastModifiedDateTime": "2026-12-18T03:55:20Z",
       "items_count": 356,
       "items": [
         {
@@ -235684,7 +235684,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T03:48:39Z",
+          "Modified": "2026-12-18T03:55:00Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -235698,7 +235698,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T03:48:39Z",
+          "Modificado": "2026-12-18T03:55:00Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -235715,7 +235715,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:43Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T03:51:40Z",
+          "Modified": "2026-12-18T03:55:19Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11453",
@@ -235729,7 +235729,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DAL_at_PHI_20261217.pdf",
-          "Modificado": "2026-12-18T03:51:40Z",
+          "Modificado": "2026-12-18T03:55:19Z",
           "Criado": "2026-12-14T11:39:43Z"
         },
         {
@@ -242212,7 +242212,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T03:52:08.991888+00:00",
+      "last_sync_utc": "2026-12-18T03:58:16.389865+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -248429,9 +248429,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://127.0.0.1:1236",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T03:32:07Z",
+          "Atualizacao": "2026-12-18T03:52:08Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T03:32:11Z",
+          "Modified": "2026-12-18T03:52:11Z",
           "id": "182681",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:44Z",
@@ -248443,7 +248443,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Globo Play",
-          "Modificado": "2026-12-18T03:32:11Z",
+          "Modificado": "2026-12-18T03:52:11Z",
           "Criado": "2026-11-27T23:38:44Z"
         },
         {
@@ -248933,9 +248933,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://stream.zeno.fm/xuh02vfzurhvv",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T03:32:07Z",
+          "Atualizacao": "2026-12-18T03:52:08Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T03:32:12Z",
+          "Modified": "2026-12-18T03:52:12Z",
           "id": "182683",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:47Z",
@@ -248947,7 +248947,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Jangadeiro FM",
-          "Modificado": "2026-12-18T03:32:12Z",
+          "Modificado": "2026-12-18T03:52:12Z",
           "Criado": "2026-11-27T23:38:47Z"
         },
         {
@@ -248969,9 +248969,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://mucuripe.jmvstream.com/JBN",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T03:32:07Z",
+          "Atualizacao": "2026-12-18T03:52:08Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T03:32:11Z",
+          "Modified": "2026-12-18T03:52:12Z",
           "id": "182682",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:46Z",
@@ -248983,7 +248983,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Jangadeiro Band News FM",
-          "Modificado": "2026-12-18T03:32:11Z",
+          "Modificado": "2026-12-18T03:52:12Z",
           "Criado": "2026-11-27T23:38:46Z"
         },
         {
@@ -249005,9 +249005,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://ice.fabricahost.com.br/cbnfortaleza",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T03:32:07Z",
+          "Atualizacao": "2026-12-18T03:52:08Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T03:32:12Z",
+          "Modified": "2026-12-18T03:52:13Z",
           "id": "182684",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:49Z",
@@ -249019,7 +249019,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "O Povo CBN FM",
-          "Modificado": "2026-12-18T03:32:12Z",
+          "Modificado": "2026-12-18T03:52:13Z",
           "Criado": "2026-11-27T23:38:49Z"
         },
         {
@@ -249617,9 +249617,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:8060/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T03:32:07Z",
+          "Atualizacao": "2026-12-18T03:52:08Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T03:32:12Z",
+          "Modified": "2026-12-18T03:52:12Z",
           "id": "35081",
           "ContentType": "Item",
           "Created": "2026-10-30T18:09:36Z",
@@ -249631,7 +249631,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Jovem Pan FM",
-          "Modificado": "2026-12-18T03:32:12Z",
+          "Modificado": "2026-12-18T03:52:12Z",
           "Criado": "2026-10-30T18:09:36Z"
         },
         {
@@ -267491,8 +267491,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T03:52:03Z",
-      "last_sync_utc": "2026-12-18T03:52:11.256138+00:00"
+      "lastModifiedDateTime": "2026-12-18T03:52:13Z",
+      "last_sync_utc": "2026-12-18T03:58:19.044926+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
