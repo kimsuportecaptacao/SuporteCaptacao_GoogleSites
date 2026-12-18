@@ -248925,7 +248925,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T17:31:29Z",
+      "lastModifiedDateTime": "2026-12-18T17:34:50Z",
       "items_count": 359,
       "items": [
         {
@@ -253530,7 +253530,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T17:30:51Z",
+          "Modified": "2026-12-18T17:34:49Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -253544,7 +253544,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T17:30:51Z",
+          "Modificado": "2026-12-18T17:34:49Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -260058,7 +260058,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T17:32:10.280896+00:00",
+      "last_sync_utc": "2026-12-18T17:37:07.832594+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -266275,9 +266275,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-18T17:08:06Z",
+          "Atualizacao": "2026-12-18T17:34:34Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-18T17:08:07Z",
+          "Modified": "2026-12-18T17:34:35Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -266289,7 +266289,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-18T17:08:07Z",
+          "Modificado": "2026-12-18T17:34:35Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -266311,9 +266311,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#03)",
-          "Atualizacao": "2026-12-18T17:08:06Z",
+          "Atualizacao": "2026-12-18T17:34:34Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#03)",
-          "Modified": "2026-12-18T17:08:09Z",
+          "Modified": "2026-12-18T17:34:36Z",
           "id": "150489",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -266325,7 +266325,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Bandeirantes",
-          "Modificado": "2026-12-18T17:08:09Z",
+          "Modificado": "2026-12-18T17:34:36Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -285517,8 +285517,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T17:31:46Z",
-      "last_sync_utc": "2026-12-18T17:32:12.634141+00:00"
+      "lastModifiedDateTime": "2026-12-18T17:34:36Z",
+      "last_sync_utc": "2026-12-18T17:37:10.278677+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
