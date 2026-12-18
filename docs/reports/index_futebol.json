@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-18T12:35:41Z",
+  "updated_at": "2026-12-18T12:40:12Z",
   "items_count": 46,
   "items": [
     {
@@ -1882,8 +1882,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2499769,
-      "lastModifiedDateTime": "2026-12-17T15:27:07Z",
+      "size": 2782626,
+      "lastModifiedDateTime": "2026-12-18T12:40:09Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_internacional_x_grêmio_20260827.pdf",
       "childCount": null,
