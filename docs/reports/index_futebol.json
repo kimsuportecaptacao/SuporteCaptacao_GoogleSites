@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-18T12:31:08Z",
+  "updated_at": "2026-12-18T12:35:41Z",
   "items_count": 46,
   "items": [
     {
@@ -1738,8 +1738,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1051508,
-      "lastModifiedDateTime": "2026-12-17T15:14:53Z",
+      "size": 1430245,
+      "lastModifiedDateTime": "2026-12-18T12:35:37Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vitória_x_vasco_da_gama_20260903.pdf",
       "childCount": null,
