@@ -49509,7 +49509,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-18T08:06:56Z",
+      "lastModifiedDateTime": "2026-12-18T08:09:55Z",
       "items_count": 4798,
       "items": [
         {
@@ -186456,14 +186456,14 @@
           "Status_Servico": "Parado",
           "Acao_Solicitada": "Iniciar",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-18T03:43:41Z",
+          "Ultima_atualizacao": "2026-12-18T08:05:13Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
           "Ram_Uso": "8 MB",
-          "Modified": "2026-12-18T03:45:23Z",
+          "Modified": "2026-12-18T08:09:55Z",
           "id": "165367",
           "ContentType": "Item",
           "Created": "2026-10-30T09:51:39Z",
@@ -186475,7 +186475,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil",
-          "Modificado": "2026-12-18T03:45:23Z",
+          "Modificado": "2026-12-18T08:09:55Z",
           "Criado": "2026-10-30T09:51:39Z"
         },
         {
@@ -214377,7 +214377,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T08:07:06.725737+00:00",
+      "last_sync_utc": "2026-12-18T08:12:06.648616+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -241185,7 +241185,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T08:06:15Z",
+      "lastModifiedDateTime": "2026-12-18T08:09:35Z",
       "items_count": 356,
       "items": [
         {
@@ -245697,7 +245697,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T08:05:02Z",
+          "Modified": "2026-12-18T08:09:34Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -245711,7 +245711,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T08:05:02Z",
+          "Modificado": "2026-12-18T08:09:34Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -252225,7 +252225,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T08:07:09.251199+00:00",
+      "last_sync_utc": "2026-12-18T08:12:09.171619+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
