@@ -49713,9 +49713,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-18T17:38:11Z",
-      "items_count": 5013,
+      "lastModifiedDateTime": "2026-12-18T17:44:12Z",
+      "items_count": 5014,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "DNA.MediaConverterSVC",
+          "Versao_Instalada": "Não Instalado",
+          "Versao_Desejada": "Não Instalado",
+          "Status_Servico": "Inexistente",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-18T17:41:51Z",
+          "Url_Comunicacao": "Nenhuma",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-18T17:44:12Z",
+          "id": "414694",
+          "ContentType": "Item",
+          "Created": "2026-12-18T17:44:12Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-18T17:44:12Z",
+          "Criado": "2026-12-18T17:44:12Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -221898,7 +221929,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T17:43:30.139346+00:00",
+      "last_sync_utc": "2026-12-18T17:47:06.584190+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -248957,7 +248988,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T17:37:57Z",
+      "lastModifiedDateTime": "2026-12-18T17:46:54Z",
       "items_count": 359,
       "items": [
         {
@@ -253562,7 +253593,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T17:42:50Z",
+          "Modified": "2026-12-18T17:46:53Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -253576,7 +253607,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T17:42:50Z",
+          "Modificado": "2026-12-18T17:46:53Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -260090,7 +260121,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T17:43:35.049565+00:00",
+      "last_sync_utc": "2026-12-18T17:47:09.082630+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -266523,9 +266554,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:9430/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T17:24:28Z",
+          "Atualizacao": "2026-12-18T17:44:22Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T17:24:31Z",
+          "Modified": "2026-12-18T17:44:23Z",
           "id": "47008",
           "ContentType": "Item",
           "Created": "2026-10-31T08:21:39Z",
@@ -266537,7 +266568,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Piata FM",
-          "Modificado": "2026-12-18T17:24:31Z",
+          "Modificado": "2026-12-18T17:44:23Z",
           "Criado": "2026-10-31T08:21:39Z"
         },
         {
@@ -266559,9 +266590,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:21063/jovempanfm",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T17:24:28Z",
+          "Atualizacao": "2026-12-18T17:44:22Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T17:24:30Z",
+          "Modified": "2026-12-18T17:44:22Z",
           "id": "46399",
           "ContentType": "Item",
           "Created": "2026-10-31T07:45:27Z",
@@ -266573,7 +266604,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Jovem Pan FM",
-          "Modificado": "2026-12-18T17:24:30Z",
+          "Modificado": "2026-12-18T17:44:22Z",
           "Criado": "2026-10-31T07:45:27Z"
         },
         {
@@ -267531,9 +267562,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radio901.webnimbus.cloud/radioalpha/icecast.audio",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-18T17:24:28Z",
+          "Atualizacao": "2026-12-18T17:44:22Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-18T17:24:33Z",
+          "Modified": "2026-12-18T17:44:25Z",
           "id": "47822",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:23Z",
@@ -267545,7 +267576,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Alpha FM",
-          "Modificado": "2026-12-18T17:24:33Z",
+          "Modificado": "2026-12-18T17:44:25Z",
           "Criado": "2026-10-31T09:09:23Z"
         },
         {
@@ -285549,8 +285580,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T17:38:19Z",
-      "last_sync_utc": "2026-12-18T17:43:37.312721+00:00"
+      "lastModifiedDateTime": "2026-12-18T17:44:25Z",
+      "last_sync_utc": "2026-12-18T17:47:11.383526+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
