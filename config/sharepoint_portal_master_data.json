@@ -5084,7 +5084,7 @@
           "AtualizacaoDataAuxiliar": "2026-12-18T13:15:25Z",
           "id": "1128",
           "ContentType": "Item",
-          "Modified": "2026-12-18T23:37:10Z",
+          "Modified": "2026-12-18T23:41:50Z",
           "Created": "2026-10-27T19:30:12Z",
           "AuthorLookupId": "1073741822",
           "EditorLookupId": "246",
@@ -5097,7 +5097,7 @@
           "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
           "DataPrevisao": "2026-12-31T03:00:00Z",
           "AnoReferencia": "2026",
-          "Modificado": "2026-12-18T23:37:10Z",
+          "Modificado": "2026-12-18T23:41:50Z",
           "Criado": "2026-10-27T19:30:12Z"
         },
         {
@@ -34227,8 +34227,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T23:36:36Z",
-      "last_sync_utc": "2026-12-18T23:37:15.023554+00:00"
+      "lastModifiedDateTime": "2026-12-18T23:41:50Z",
+      "last_sync_utc": "2026-12-18T23:42:14.437520+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -49714,7 +49714,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-18T23:36:52Z",
+      "lastModifiedDateTime": "2026-12-18T23:37:14Z",
       "items_count": 5199,
       "items": [
         {
@@ -201105,21 +201105,21 @@
           "Title": "Brasil [🔴 Crítico (Serviço Parado)]",
           "Hostname": "CS-BRSP-ATRIA-O",
           "Pra_x00e7_a": "Nacional",
-          "CS": 1.0,
+          "CS": 2.0,
           "Nome_Servico": "DNA.TimeSyncSVC",
           "Versao_Instalada": "3.1.6040.21436",
           "Versao_Desejada": "3.1.6040.21437",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Desatualizado",
-          "Ultima_atualizacao": "2026-12-18T23:29:43Z",
+          "Ultima_atualizacao": "2026-12-18T23:37:12Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "41 MB",
-          "Modified": "2026-12-18T23:29:45Z",
+          "Ram_Uso": "28 MB",
+          "Modified": "2026-12-18T23:37:14Z",
           "id": "194395",
           "ContentType": "Item",
           "Created": "2026-10-31T03:09:33Z",
@@ -201131,28 +201131,28 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-18T23:29:45Z",
+          "Modificado": "2026-12-18T23:37:14Z",
           "Criado": "2026-10-31T03:09:33Z"
         },
         {
           "Title": "Brasil [🔴 Crítico (Serviço Parado)]",
           "Hostname": "CS-BRSP-ATRIA-O",
           "Pra_x00e7_a": "Nacional",
-          "CS": 1.0,
+          "CS": 2.0,
           "Nome_Servico": "Zabbix Agent",
           "Versao_Instalada": "7.0.32.0d6fa36d0a0",
           "Versao_Desejada": "7.0.32.0d6fa36d0a0",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-18T23:29:43Z",
+          "Ultima_atualizacao": "2026-12-18T23:37:12Z",
           "Url_Comunicacao": "zbxpbr03.kantaribopemedia.com",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "23 MB",
-          "Modified": "2026-12-18T23:29:45Z",
+          "Ram_Uso": "17 MB",
+          "Modified": "2026-12-18T23:37:14Z",
           "id": "194606",
           "ContentType": "Item",
           "Created": "2026-10-31T03:15:52Z",
@@ -201164,7 +201164,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-18T23:29:45Z",
+          "Modificado": "2026-12-18T23:37:14Z",
           "Criado": "2026-10-31T03:15:52Z"
         },
         {
@@ -201270,21 +201270,21 @@
           "Title": "Brasil [🔴 Crítico (Serviço Parado)]",
           "Hostname": "CS-BRSP-ATRIA-O",
           "Pra_x00e7_a": "Nacional",
-          "CS": 1.0,
+          "CS": 2.0,
           "Nome_Servico": "Tanium Client",
           "Versao_Instalada": "7.8.4.1394",
           "Versao_Desejada": "7.8.4.1394",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-18T23:23:20Z",
+          "Ultima_atualizacao": "2026-12-18T23:37:12Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "167 MB",
-          "Modified": "2026-12-18T23:23:22Z",
+          "Ram_Uso": "127 MB",
+          "Modified": "2026-12-18T23:37:14Z",
           "id": "193600",
           "ContentType": "Item",
           "Created": "2026-10-31T02:40:17Z",
@@ -201296,7 +201296,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-18T23:23:22Z",
+          "Modificado": "2026-12-18T23:37:14Z",
           "Criado": "2026-10-31T02:40:17Z"
         },
         {
@@ -228278,7 +228278,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T23:37:07.761349+00:00",
+      "last_sync_utc": "2026-12-18T23:42:06.791718+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -228385,8 +228385,39 @@
           "type": "choice"
         }
       ],
-      "items_count": 706,
+      "items_count": 707,
       "items": [
+        {
+          "hostLookupId": "61",
+          "CS": [
+            "01",
+            "02"
+          ],
+          "Veiculoo": "Todos",
+          "Equipamento": [
+            "Maquina"
+          ],
+          "Problema": "Em andamento",
+          "Problema0": "Sem comunicação",
+          "A_x00e7__x00f5_esexecutadas": "Parceiro informou que a cidade está sobe fortes chuvas o que deve estar afetando a rede elétrica, está aguardando retorno da sede para informar com precisão",
+          "Area_x002f_Usuarioresponsavel": "N1",
+          "Emrecupera_x00e7__x00e3_o": "Não",
+          "Graca_x00e7__x00e3_o_x0020_por_x": "Não",
+          "Informar_x0020_Opera_x00e7__x00e": true,
+          "Previs_x00e3_o_x0020_de_x0020_Re": "2026-12-25T03:00:00Z",
+          "RedmineUser": "N1",
+          "Modified": "2026-12-18T23:41:33Z",
+          "Created": "2026-12-18T23:41:33Z",
+          "id": "15660",
+          "ContentType": "Item",
+          "AuthorLookupId": "253",
+          "EditorLookupId": "253",
+          "Attachments": false,
+          "CriadoPor": "Marcelo Fialho",
+          "ModificadoPor": "Marcelo Fialho",
+          "Modificado": "2026-12-18T23:41:33Z",
+          "Criado": "2026-12-18T23:41:33Z"
+        },
         {
           "hostLookupId": "216",
           "CS": [
@@ -250852,8 +250883,8 @@
           "Criado": "2025-11-05T03:04:13Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T22:20:24Z",
-      "last_sync_utc": "2026-12-18T22:24:20.186471+00:00"
+      "lastModifiedDateTime": "2026-12-18T23:41:33Z",
+      "last_sync_utc": "2026-12-18T23:42:09.348439+00:00"
     },
     "SLA": {
       "displayName": "SLA",
@@ -255374,7 +255405,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T23:36:11Z",
+      "lastModifiedDateTime": "2026-12-18T23:40:56Z",
       "items_count": 359,
       "items": [
         {
@@ -259979,7 +260010,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T23:35:42Z",
+          "Modified": "2026-12-18T23:40:54Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -259993,7 +260024,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T23:35:42Z",
+          "Modificado": "2026-12-18T23:40:54Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -266507,7 +266538,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T23:37:10.157144+00:00",
+      "last_sync_utc": "2026-12-18T23:42:11.847764+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
