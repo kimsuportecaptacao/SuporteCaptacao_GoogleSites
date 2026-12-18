@@ -244119,7 +244119,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T12:31:47Z",
+      "lastModifiedDateTime": "2026-12-18T12:35:02Z",
       "items_count": 359,
       "items": [
         {
@@ -248724,7 +248724,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T12:31:17Z",
+          "Modified": "2026-12-18T12:35:01Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -248738,7 +248738,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T12:31:17Z",
+          "Modificado": "2026-12-18T12:35:01Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -255252,7 +255252,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T12:32:09.295125+00:00",
+      "last_sync_utc": "2026-12-18T12:37:13.042936+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -383964,10 +383964,10 @@
           "ContentType": "Documento",
           "Created": "2026-09-03T13:33:22Z",
           "AuthorLookupId": "246",
-          "Modified": "2026-12-17T15:14:53Z",
+          "Modified": "2026-12-18T12:35:38Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "1051508",
+          "FileSizeDisplay": "1430245",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -383978,7 +383978,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "expert_vitória_x_vasco_da_gama_20260903.pdf",
-          "Modificado": "2026-12-17T15:14:53Z",
+          "Modificado": "2026-12-18T12:35:38Z",
           "Criado": "2026-09-03T13:33:22Z"
         },
         {
@@ -384642,8 +384642,8 @@
           "Criado": "2026-09-03T15:10:31Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T12:31:05Z",
-      "last_sync_utc": "2026-12-18T12:32:16.301231+00:00"
+      "lastModifiedDateTime": "2026-12-18T12:35:38Z",
+      "last_sync_utc": "2026-12-18T12:37:19.404559+00:00"
     },
     "Extensões de Modelo da Web": {
       "displayName": "Extensões de Modelo da Web",
