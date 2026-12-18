@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-18T06:58:11Z",
+  "updated_at": "2026-12-18T07:01:58Z",
   "items_count": 348,
   "items": [
     {
@@ -1307,7 +1307,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-18T06:58:06Z",
+      "lastModifiedDateTime": "2026-12-18T07:01:53Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ATL_at_DEN_20261217.pdf",
       "childCount": null,
@@ -1355,7 +1355,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11453,
-      "lastModifiedDateTime": "2026-12-18T06:57:43Z",
+      "lastModifiedDateTime": "2026-12-18T07:01:39Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DAL_at_PHI_20261217.pdf",
       "childCount": null,
@@ -1403,7 +1403,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11450,
-      "lastModifiedDateTime": "2026-12-18T06:57:24Z",
+      "lastModifiedDateTime": "2026-12-18T07:01:25Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_POR_at_IND_20261217.pdf",
       "childCount": null,
