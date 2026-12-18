@@ -5084,7 +5084,7 @@
           "AtualizacaoDataAuxiliar": "2026-12-18T13:15:25Z",
           "id": "1128",
           "ContentType": "Item",
-          "Modified": "2026-12-18T22:32:11Z",
+          "Modified": "2026-12-18T22:36:44Z",
           "Created": "2026-10-27T19:30:12Z",
           "AuthorLookupId": "1073741822",
           "EditorLookupId": "246",
@@ -5097,7 +5097,7 @@
           "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
           "DataPrevisao": "2026-12-31T03:00:00Z",
           "AnoReferencia": "2026",
-          "Modificado": "2026-12-18T22:32:11Z",
+          "Modificado": "2026-12-18T22:36:44Z",
           "Criado": "2026-10-27T19:30:12Z"
         },
         {
@@ -34227,8 +34227,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-18T22:31:37Z",
-      "last_sync_utc": "2026-12-18T22:32:14.370578+00:00"
+      "lastModifiedDateTime": "2026-12-18T22:36:44Z",
+      "last_sync_utc": "2026-12-18T22:37:10.154898+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -255187,7 +255187,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-18T22:31:41Z",
+      "lastModifiedDateTime": "2026-12-18T22:37:00Z",
       "items_count": 359,
       "items": [
         {
@@ -259792,7 +259792,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-18T22:31:10Z",
+          "Modified": "2026-12-18T22:36:59Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -259806,7 +259806,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-18T22:31:10Z",
+          "Modificado": "2026-12-18T22:36:59Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -266320,7 +266320,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-18T22:32:09.341472+00:00",
+      "last_sync_utc": "2026-12-18T22:37:07.616760+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
