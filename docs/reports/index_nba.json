@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-18T19:00:34Z",
+  "updated_at": "2026-12-18T19:00:54Z",
   "items_count": 351,
   "items": [
     {
@@ -1451,7 +1451,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-18T18:56:52Z",
+      "lastModifiedDateTime": "2026-12-18T19:00:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ATL_at_DEN_20261217.pdf",
       "childCount": null,
