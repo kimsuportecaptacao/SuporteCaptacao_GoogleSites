@@ -5084,7 +5084,7 @@
           "AtualizacaoDataAuxiliar": "2026-12-18T13:15:25Z",
           "id": "1128",
           "ContentType": "Item",
-          "Modified": "2026-12-19T03:37:31Z",
+          "Modified": "2026-12-19T03:42:14Z",
           "Created": "2026-10-27T19:30:12Z",
           "AuthorLookupId": "1073741822",
           "EditorLookupId": "246",
@@ -5097,7 +5097,7 @@
           "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
           "DataPrevisao": "2026-12-31T03:00:00Z",
           "AnoReferencia": "2026",
-          "Modificado": "2026-12-19T03:37:31Z",
+          "Modificado": "2026-12-19T03:42:14Z",
           "Criado": "2026-10-27T19:30:12Z"
         },
         {
@@ -41409,8 +41409,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T03:36:57Z",
-      "last_sync_utc": "2026-12-19T03:37:41.781762+00:00"
+      "lastModifiedDateTime": "2026-12-19T03:41:36Z",
+      "last_sync_utc": "2026-12-19T03:42:16.445311+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -56896,7 +56896,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-19T03:36:19Z",
+      "lastModifiedDateTime": "2026-12-19T03:39:41Z",
       "items_count": 5265,
       "items": [
         {
@@ -173135,20 +173135,20 @@
           "CS": 1.0,
           "Nome_Servico": "DNA.MonitorServiceSVC",
           "Versao_Instalada": "1.0.13.0",
-          "Versao_Desejada": "1.0.13.1",
+          "Versao_Desejada": "1.0.16.0",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Atualizar",
           "Status_Atualizacao": "Desatualizado",
-          "Ultima_atualizacao": "2026-12-18T21:25:05Z",
+          "Ultima_atualizacao": "2026-12-19T03:35:25Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "70%",
-          "Ram_Uso": "75%",
+          "Ram_Uso": "50%",
           "Disco_D_Livre_GB": "288,6 GB",
-          "Uptime_Dias": "7,4 dias",
-          "Modified": "2026-12-18T21:25:04Z",
+          "Uptime_Dias": "8,6 dias",
+          "Modified": "2026-12-19T03:39:40Z",
           "id": "218562",
           "ContentType": "Item",
           "Created": "2026-10-31T17:03:09Z",
@@ -173160,7 +173160,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil",
-          "Modificado": "2026-12-18T21:25:04Z",
+          "Modificado": "2026-12-19T03:39:40Z",
           "Criado": "2026-10-31T17:03:09Z"
         },
         {
@@ -237696,7 +237696,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-19T03:37:33.075221+00:00",
+      "last_sync_utc": "2026-12-19T03:42:08.866397+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -264824,7 +264824,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-19T03:37:15Z",
+      "lastModifiedDateTime": "2026-12-19T03:42:02Z",
       "items_count": 359,
       "items": [
         {
@@ -269522,7 +269522,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T03:33:42Z",
+          "Modified": "2026-12-19T03:41:32Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11467",
@@ -269536,7 +269536,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_OKC_at_CHA_20261218.pdf",
-          "Modificado": "2026-12-19T03:33:42Z",
+          "Modificado": "2026-12-19T03:41:32Z",
           "Criado": "2026-12-14T11:39:51Z"
         },
         {
@@ -269553,7 +269553,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:02Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T03:34:40Z",
+          "Modified": "2026-12-19T03:41:48Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11478",
@@ -269567,7 +269567,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_NYK_at_WAS_20261218.pdf",
-          "Modificado": "2026-12-19T03:34:40Z",
+          "Modificado": "2026-12-19T03:41:48Z",
           "Criado": "2026-12-15T11:50:02Z"
         },
         {
@@ -269584,7 +269584,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:06Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T03:34:53Z",
+          "Modified": "2026-12-19T03:42:02Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11604",
@@ -269598,7 +269598,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_GSW_at_TOR_20261218.pdf",
-          "Modificado": "2026-12-19T03:34:53Z",
+          "Modificado": "2026-12-19T03:42:02Z",
           "Criado": "2026-12-15T11:50:06Z"
         },
         {
@@ -269825,17 +269825,17 @@
           "Campeonato": "NBA",
           "Plataforma": "NBA",
           "Data_Hora": "2026-12-19T01:00:00Z",
-          "Auditado": false,
-          "Confianca": "Agendado",
-          "Placar": "Agendado (22:00 BRT)",
+          "Auditado": true,
+          "Confianca": "Game Book Homologado",
+          "Placar": "Sacramento Kings 123 x 112 New Orleans Pelicans",
           "id": "438",
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:32Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T01:42:13Z",
+          "Modified": "2026-12-19T03:37:54Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "3521",
+          "FileSizeDisplay": "11456",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -269846,7 +269846,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAC_at_NOP_20261218.pdf",
-          "Modificado": "2026-12-19T01:42:13Z",
+          "Modificado": "2026-12-19T03:37:54Z",
           "Criado": "2026-12-15T11:50:32Z"
         },
         {
@@ -269856,17 +269856,17 @@
           "Campeonato": "NBA",
           "Plataforma": "NBA",
           "Data_Hora": "2026-12-19T01:00:00Z",
-          "Auditado": false,
-          "Confianca": "Agendado",
-          "Placar": "Agendado (22:00 BRT)",
+          "Auditado": true,
+          "Confianca": "Game Book Homologado",
+          "Placar": "Chicago Bulls 111 x 107 San Antonio Spurs",
           "id": "439",
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:34Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T01:42:17Z",
+          "Modified": "2026-12-19T03:38:13Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "3515",
+          "FileSizeDisplay": "11449",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -269877,7 +269877,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_CHI_at_SAS_20261218.pdf",
-          "Modificado": "2026-12-19T01:42:17Z",
+          "Modificado": "2026-12-19T03:38:13Z",
           "Criado": "2026-12-15T11:50:34Z"
         },
         {
@@ -275957,7 +275957,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-19T03:37:36.117169+00:00",
+      "last_sync_utc": "2026-12-19T03:42:11.342609+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -282210,9 +282210,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-19T02:13:38Z",
+          "Atualizacao": "2026-12-19T03:41:06Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-19T02:13:40Z",
+          "Modified": "2026-12-19T03:41:14Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -282224,7 +282224,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-19T02:13:40Z",
+          "Modificado": "2026-12-19T03:41:14Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -282312,15 +282312,15 @@
           "StatusTuner": "Connected with tuner. WORKING.",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (27m sem Mídia)",
+          "GravandoMP4": "Sim (⚠️ 0h rest | 0GB)",
           "IDHost": 230.0,
           "IDCS": 3.0,
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#04)",
-          "Atualizacao": "2026-12-19T03:26:50Z",
+          "Atualizacao": "2026-12-19T03:41:06Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#04)",
-          "Modified": "2026-12-19T03:28:59Z",
+          "Modified": "2026-12-19T03:42:06Z",
           "id": "150497",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -282332,7 +282332,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "SBT",
-          "Modificado": "2026-12-19T03:28:59Z",
+          "Modificado": "2026-12-19T03:42:06Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -301488,8 +301488,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T03:36:21Z",
-      "last_sync_utc": "2026-12-19T03:37:38.873146+00:00"
+      "lastModifiedDateTime": "2026-12-19T03:41:14Z",
+      "last_sync_utc": "2026-12-19T03:42:13.713382+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
