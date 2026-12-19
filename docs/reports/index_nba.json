@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-19T02:56:08Z",
+  "updated_at": "2026-12-19T02:56:24Z",
   "items_count": 351,
   "items": [
     {
@@ -1258,8 +1258,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3512,
-      "lastModifiedDateTime": "2026-12-19T01:41:54Z",
+      "size": 11433,
+      "lastModifiedDateTime": "2026-12-19T02:56:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_BOS_20261218.pdf",
       "childCount": null,
@@ -1270,16 +1270,16 @@
         "Partida": "Utah Jazz @ Boston Celtics",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Utah Jazz 129 x 144 Boston Celtics",
         "Criado_Por": "svc.captacao",
         "partida": "Utah Jazz @ Boston Celtics",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:30",
@@ -1288,16 +1288,16 @@
         "Partida": "Utah Jazz @ Boston Celtics",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Utah Jazz 129 x 144 Boston Celtics",
         "Criado_Por": "svc.captacao",
         "partida": "Utah Jazz @ Boston Celtics",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
