@@ -5084,7 +5084,7 @@
           "AtualizacaoDataAuxiliar": "2026-12-18T13:15:25Z",
           "id": "1128",
           "ContentType": "Item",
-          "Modified": "2026-12-19T01:16:58Z",
+          "Modified": "2026-12-19T01:21:41Z",
           "Created": "2026-10-27T19:30:12Z",
           "AuthorLookupId": "1073741822",
           "EditorLookupId": "246",
@@ -5097,7 +5097,7 @@
           "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
           "DataPrevisao": "2026-12-31T03:00:00Z",
           "AnoReferencia": "2026",
-          "Modificado": "2026-12-19T01:16:58Z",
+          "Modificado": "2026-12-19T01:21:41Z",
           "Criado": "2026-10-27T19:30:12Z"
         },
         {
@@ -34227,8 +34227,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T01:16:58Z",
-      "last_sync_utc": "2026-12-19T01:17:25.106226+00:00"
+      "lastModifiedDateTime": "2026-12-19T01:21:41Z",
+      "last_sync_utc": "2026-12-19T01:22:12.449779+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -257238,7 +257238,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-19T01:16:40Z",
+      "lastModifiedDateTime": "2026-12-19T01:20:23Z",
       "items_count": 359,
       "items": [
         {
@@ -261843,7 +261843,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:39Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T01:16:10Z",
+          "Modified": "2026-12-19T01:19:53Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11450",
@@ -261857,7 +261857,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_IND_20261217.pdf",
-          "Modificado": "2026-12-19T01:16:10Z",
+          "Modificado": "2026-12-19T01:19:53Z",
           "Criado": "2026-12-14T11:39:39Z"
         },
         {
@@ -261874,7 +261874,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-14T11:39:43Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T01:16:24Z",
+          "Modified": "2026-12-19T01:20:22Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11453",
@@ -261888,7 +261888,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DAL_at_PHI_20261217.pdf",
-          "Modificado": "2026-12-19T01:16:24Z",
+          "Modificado": "2026-12-19T01:20:22Z",
           "Criado": "2026-12-14T11:39:43Z"
         },
         {
@@ -268371,7 +268371,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-19T01:17:20.314200+00:00",
+      "last_sync_utc": "2026-12-19T01:22:09.872107+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
