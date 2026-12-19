@@ -49714,7 +49714,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-19T00:16:02Z",
+      "lastModifiedDateTime": "2026-12-19T00:22:52Z",
       "items_count": 5201,
       "items": [
         {
@@ -203607,8 +203607,8 @@
           "Versao_Desejada": "1.0.21.5",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
-          "Status_Atualizacao": "Desatualizado",
-          "Ultima_atualizacao": "2026-12-19T00:15:51Z",
+          "Status_Atualizacao": "Erro na Atualização",
+          "Ultima_atualizacao": "2026-12-19T00:22:51Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
@@ -203617,7 +203617,7 @@
           "Ram_Uso": "44% (220 MB)",
           "Disco_D_Livre_GB": "247,2 GB",
           "Uptime_Dias": "0,4 dias",
-          "Modified": "2026-12-19T00:15:53Z",
+          "Modified": "2026-12-19T00:22:52Z",
           "id": "194698",
           "ContentType": "Item",
           "Created": "2026-10-31T03:21:26Z",
@@ -203629,7 +203629,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-19T00:15:53Z",
+          "Modificado": "2026-12-19T00:22:52Z",
           "Criado": "2026-10-31T03:21:26Z"
         },
         {
@@ -228344,7 +228344,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-19T00:17:08.000377+00:00",
+      "last_sync_utc": "2026-12-19T00:28:34.036099+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -273002,9 +273002,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.1:5001",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-19T00:02:50Z",
+          "Atualizacao": "2026-12-19T00:22:55Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-19T00:02:52Z",
+          "Modified": "2026-12-19T00:22:57Z",
           "id": "182678",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -273016,7 +273016,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video (Copa do Brasil)",
-          "Modificado": "2026-12-19T00:02:52Z",
+          "Modificado": "2026-12-19T00:22:57Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -273038,9 +273038,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.2:5002",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-19T00:02:50Z",
+          "Atualizacao": "2026-12-19T00:22:55Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-19T00:02:53Z",
+          "Modified": "2026-12-19T00:22:58Z",
           "id": "182679",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -273052,7 +273052,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video BKP (Copa do Brasil)",
-          "Modificado": "2026-12-19T00:02:53Z",
+          "Modificado": "2026-12-19T00:22:58Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -273074,9 +273074,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://127.0.0.1:1236",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-19T00:02:50Z",
+          "Atualizacao": "2026-12-19T00:22:55Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-19T00:02:53Z",
+          "Modified": "2026-12-19T00:22:58Z",
           "id": "182681",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:44Z",
@@ -273088,7 +273088,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Globo Play",
-          "Modificado": "2026-12-19T00:02:53Z",
+          "Modificado": "2026-12-19T00:22:58Z",
           "Criado": "2026-11-27T23:38:44Z"
         },
         {
@@ -273110,9 +273110,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:9430/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-19T00:02:30Z",
+          "Atualizacao": "2026-12-19T00:23:24Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-19T00:02:32Z",
+          "Modified": "2026-12-19T00:23:27Z",
           "id": "47008",
           "ContentType": "Item",
           "Created": "2026-10-31T08:21:39Z",
@@ -273124,7 +273124,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Piata FM",
-          "Modificado": "2026-12-19T00:02:32Z",
+          "Modificado": "2026-12-19T00:23:27Z",
           "Criado": "2026-10-31T08:21:39Z"
         },
         {
@@ -273146,9 +273146,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://streaming.livespanel.com:21063/jovempanfm",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-19T00:02:30Z",
+          "Atualizacao": "2026-12-19T00:23:24Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-19T00:02:31Z",
+          "Modified": "2026-12-19T00:23:26Z",
           "id": "46399",
           "ContentType": "Item",
           "Created": "2026-10-31T07:45:27Z",
@@ -273160,7 +273160,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Jovem Pan FM",
-          "Modificado": "2026-12-19T00:02:31Z",
+          "Modificado": "2026-12-19T00:23:26Z",
           "Criado": "2026-10-31T07:45:27Z"
         },
         {
@@ -292136,8 +292136,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T00:19:04Z",
-      "last_sync_utc": "2026-12-19T00:22:10.721693+00:00"
+      "lastModifiedDateTime": "2026-12-19T00:23:27Z",
+      "last_sync_utc": "2026-12-19T00:28:31.586853+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
