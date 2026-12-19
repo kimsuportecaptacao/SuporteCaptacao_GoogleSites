@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-19T12:23:31Z",
+  "updated_at": "2026-12-19T12:23:48Z",
   "items_count": 351,
   "items": [
     {
@@ -1307,7 +1307,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11604,
-      "lastModifiedDateTime": "2026-12-19T12:17:22Z",
+      "lastModifiedDateTime": "2026-12-19T12:23:42Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_GSW_at_TOR_20261218.pdf",
       "childCount": null,
