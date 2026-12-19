@@ -56896,9 +56896,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-19T03:22:51Z",
-      "items_count": 5264,
+      "lastModifiedDateTime": "2026-12-19T03:26:06Z",
+      "items_count": 5265,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "Tanium Client",
+          "Versao_Instalada": "7.8.4.1394",
+          "Versao_Desejada": "7.8.4.1394",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-19T03:20:44Z",
+          "Url_Comunicacao": "Nenhuma",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-19T03:26:06Z",
+          "id": "309548",
+          "ContentType": "Item",
+          "Created": "2026-11-02T21:09:17Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-19T03:26:06Z",
+          "Criado": "2026-11-02T21:09:17Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -237665,7 +237696,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-19T03:23:09.667701+00:00",
+      "last_sync_utc": "2026-12-19T03:28:22.981999+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -282209,15 +282240,15 @@
           "StatusTuner": "Connected with tuner. WORKING.",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "Sim (⚠️ 0h rest | 0GB)",
+          "GravandoMP4": "⚠️ Travado (27m sem Mídia)",
           "IDHost": 230.0,
           "IDCS": 3.0,
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-19T03:19:12Z",
+          "Atualizacao": "2026-12-19T03:26:50Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-19T03:19:13Z",
+          "Modified": "2026-12-19T03:26:51Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -282229,7 +282260,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-19T03:19:13Z",
+          "Modificado": "2026-12-19T03:26:51Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -301457,8 +301488,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T03:22:23Z",
-      "last_sync_utc": "2026-12-19T03:23:16.722823+00:00"
+      "lastModifiedDateTime": "2026-12-19T03:26:51Z",
+      "last_sync_utc": "2026-12-19T03:28:20.430367+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
