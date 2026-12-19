@@ -5084,7 +5084,7 @@
           "AtualizacaoDataAuxiliar": "2026-12-18T13:15:25Z",
           "id": "1128",
           "ContentType": "Item",
-          "Modified": "2026-12-19T05:01:53Z",
+          "Modified": "2026-12-19T05:07:09Z",
           "Created": "2026-10-27T19:30:12Z",
           "AuthorLookupId": "1073741822",
           "EditorLookupId": "246",
@@ -5097,7 +5097,7 @@
           "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
           "DataPrevisao": "2026-12-31T03:00:00Z",
           "AnoReferencia": "2026",
-          "Modificado": "2026-12-19T05:01:53Z",
+          "Modificado": "2026-12-19T05:07:09Z",
           "Criado": "2026-10-27T19:30:12Z"
         },
         {
@@ -41409,8 +41409,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T05:01:53Z",
-      "last_sync_utc": "2026-12-19T05:02:15.669846+00:00"
+      "lastModifiedDateTime": "2026-12-19T05:06:35Z",
+      "last_sync_utc": "2026-12-19T05:07:12.026378+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -265107,7 +265107,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-19T05:01:59Z",
+      "lastModifiedDateTime": "2026-12-19T05:03:27Z",
       "items_count": 359,
       "items": [
         {
@@ -270022,7 +270022,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:22Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T04:56:01Z",
+          "Modified": "2026-12-19T05:02:15Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11452",
@@ -270036,7 +270036,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_HOU_at_MEM_20261218.pdf",
-          "Modificado": "2026-12-19T04:56:01Z",
+          "Modificado": "2026-12-19T05:02:15Z",
           "Criado": "2026-12-15T11:50:22Z"
         },
         {
@@ -270053,7 +270053,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:25Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T04:56:18Z",
+          "Modified": "2026-12-19T05:02:33Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11445",
@@ -270067,7 +270067,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_PHX_at_MIL_20261218.pdf",
-          "Modificado": "2026-12-19T04:56:18Z",
+          "Modificado": "2026-12-19T05:02:33Z",
           "Criado": "2026-12-15T11:50:25Z"
         },
         {
@@ -270084,7 +270084,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:28Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T04:56:35Z",
+          "Modified": "2026-12-19T05:02:59Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11465",
@@ -270098,7 +270098,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_LAL_at_MIN_20261218.pdf",
-          "Modificado": "2026-12-19T04:56:35Z",
+          "Modificado": "2026-12-19T05:02:59Z",
           "Criado": "2026-12-15T11:50:28Z"
         },
         {
@@ -270115,7 +270115,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:32Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T04:56:52Z",
+          "Modified": "2026-12-19T05:03:11Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11456",
@@ -270129,7 +270129,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAC_at_NOP_20261218.pdf",
-          "Modificado": "2026-12-19T04:56:52Z",
+          "Modificado": "2026-12-19T05:03:11Z",
           "Criado": "2026-12-15T11:50:32Z"
         },
         {
@@ -270146,7 +270146,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-15T11:50:34Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-19T04:57:10Z",
+          "Modified": "2026-12-19T05:03:26Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11449",
@@ -270160,7 +270160,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_CHI_at_SAS_20261218.pdf",
-          "Modificado": "2026-12-19T04:57:10Z",
+          "Modificado": "2026-12-19T05:03:26Z",
           "Criado": "2026-12-15T11:50:34Z"
         },
         {
@@ -276240,7 +276240,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-19T05:02:10.333605+00:00",
+      "last_sync_utc": "2026-12-19T05:07:06.848906+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -276352,8 +276352,44 @@
           "type": "text"
         }
       ],
-      "items_count": 706,
+      "items_count": 707,
       "items": [
+        {
+          "Title": "Streaming_OBS3",
+          "Pais": "Brasil",
+          "Cidade": "Nacional",
+          "Veiculo": "3694",
+          "MeiodeTransmiss_x00e3_o": "Streaming(UDP)",
+          "Frequencia": "N/A",
+          "TunerID": -1.0,
+          "QualidadeSinal": 0.0,
+          "ForcaSinal": 0.0,
+          "StatusTuner": "Connected with tuner. WORKING.",
+          "VideoCongelado": "Sim",
+          "AudioMudo": "Sim",
+          "GravandoMP4": "Sim",
+          "IDHost": 357.0,
+          "IDCS": 1.0,
+          "GravandoMP3": "Não",
+          "UrlStreaming": "udp://127.0.0.1:1235",
+          "SourceAnalogico": "N/A",
+          "Atualizacao": "2026-12-19T05:05:42Z",
+          "AnalogAudioDevice": "N/A",
+          "Modified": "2026-12-19T05:06:56Z",
+          "id": "182844",
+          "ContentType": "Item",
+          "Created": "2026-12-19T05:06:56Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Streaming_OBS3",
+          "Modificado": "2026-12-19T05:06:56Z",
+          "Criado": "2026-12-19T05:06:56Z"
+        },
         {
           "Title": "Streaming_OBS3",
           "Pais": "Brasil",
@@ -282529,9 +282565,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-19T04:32:58Z",
+          "Atualizacao": "2026-12-19T05:04:19Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-19T04:32:59Z",
+          "Modified": "2026-12-19T05:04:21Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -282543,7 +282579,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-19T04:32:59Z",
+          "Modificado": "2026-12-19T05:04:21Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -282559,15 +282595,15 @@
           "StatusTuner": "Connected with tuner. WORKING.",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "Sim (⚠️ 0h rest | 0GB)",
+          "GravandoMP4": "Sim (⚠️ 0h rest | 1GB)",
           "IDHost": 230.0,
           "IDCS": 3.0,
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#03)",
-          "Atualizacao": "2026-12-19T04:46:26Z",
+          "Atualizacao": "2026-12-19T05:04:19Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#03)",
-          "Modified": "2026-12-19T04:47:40Z",
+          "Modified": "2026-12-19T05:04:22Z",
           "id": "150489",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -282579,7 +282615,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Bandeirantes",
-          "Modificado": "2026-12-19T04:47:40Z",
+          "Modificado": "2026-12-19T05:04:22Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -301771,8 +301807,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-19T05:01:04Z",
-      "last_sync_utc": "2026-12-19T05:02:12.905794+00:00"
+      "lastModifiedDateTime": "2026-12-19T05:06:56Z",
+      "last_sync_utc": "2026-12-19T05:07:09.285317+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
