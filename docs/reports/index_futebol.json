@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-19T11:57:13Z",
+  "updated_at": "2026-12-19T12:02:10Z",
   "items_count": 46,
   "items": [
     {
@@ -731,7 +731,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3376097,
-      "lastModifiedDateTime": "2026-12-19T11:57:06Z",
+      "lastModifiedDateTime": "2026-12-19T11:57:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_flamengo_20261029.pdf",
       "childCount": null,
@@ -742,8 +742,8 @@
         "Partida": "Vasco da Gama x Flamengo",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -751,7 +751,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "29/10/2026 20:00",
@@ -760,8 +760,8 @@
         "Partida": "Vasco da Gama x Flamengo",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -769,7 +769,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
@@ -778,8 +778,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2470542,
-      "lastModifiedDateTime": "2026-12-18T11:58:46Z",
+      "size": 2476399,
+      "lastModifiedDateTime": "2026-12-19T12:02:05Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_fluminense_x_internacional_20261028.pdf",
       "childCount": null,
