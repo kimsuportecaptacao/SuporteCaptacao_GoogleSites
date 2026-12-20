@@ -257779,7 +257779,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-20T22:01:53Z",
+      "lastModifiedDateTime": "2026-12-20T22:05:49Z",
       "items_count": 375,
       "items": [
         {
@@ -262911,7 +262911,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-16T11:57:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T22:01:06Z",
+          "Modified": "2026-12-20T22:05:09Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "12675",
@@ -262925,7 +262925,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_CHA_20261219.pdf",
-          "Modificado": "2026-12-20T22:01:06Z",
+          "Modificado": "2026-12-20T22:05:09Z",
           "Criado": "2026-12-16T11:57:48Z"
         },
         {
@@ -262942,7 +262942,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-16T11:57:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T22:01:21Z",
+          "Modified": "2026-12-20T22:05:49Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11437",
@@ -262956,7 +262956,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_ORL_at_ATL_20261219.pdf",
-          "Modificado": "2026-12-20T22:01:21Z",
+          "Modificado": "2026-12-20T22:05:49Z",
           "Criado": "2026-12-16T11:57:51Z"
         },
         {
@@ -269408,7 +269408,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-20T22:02:09.961429+00:00",
+      "last_sync_utc": "2026-12-20T22:07:39.776863+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -298125,9 +298125,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-20T21:21:46Z",
+          "Atualizacao": "2026-12-20T22:04:35Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-20T21:21:48Z",
+          "Modified": "2026-12-20T22:04:37Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -298139,7 +298139,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-20T21:21:48Z",
+          "Modificado": "2026-12-20T22:04:37Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -299277,9 +299277,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#04)",
-          "Atualizacao": "2026-12-20T21:46:44Z",
+          "Atualizacao": "2026-12-20T22:04:35Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#04)",
-          "Modified": "2026-12-20T21:48:27Z",
+          "Modified": "2026-12-20T22:04:38Z",
           "id": "150497",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -299291,7 +299291,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "SBT",
-          "Modificado": "2026-12-20T21:48:27Z",
+          "Modificado": "2026-12-20T22:04:38Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -317367,8 +317367,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-20T22:01:40Z",
-      "last_sync_utc": "2026-12-20T22:02:12.366978+00:00"
+      "lastModifiedDateTime": "2026-12-20T22:04:38Z",
+      "last_sync_utc": "2026-12-20T22:07:42.423535+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
