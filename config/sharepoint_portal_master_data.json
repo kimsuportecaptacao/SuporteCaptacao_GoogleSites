@@ -49382,9 +49382,41 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-20T10:01:36Z",
-      "items_count": 3800,
+      "lastModifiedDateTime": "2026-12-20T10:07:08Z",
+      "items_count": 3801,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "DNA.ConfigMonitorSVC",
+          "Versao_Instalada": "4.8.0.0",
+          "Versao_Desejada": "4.8.0.0",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-20T10:06:47Z",
+          "Url_Comunicacao": "https://mediadna.kantaribopemedia.com/mediadnawcfcshomolog/RemoteHostsService.svc",
+          "Url_Comunicacao_Desejavel": "https://mediadna.kantaribopemedia.com/mediadnawcfcshomolog/RemoteHostsService.svc",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Status_WCF": "Conectado",
+          "Modified": "2026-12-20T10:07:08Z",
+          "id": "414921",
+          "ContentType": "Item",
+          "Created": "2026-12-20T10:07:08Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-20T10:07:08Z",
+          "Criado": "2026-12-20T10:07:08Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -179361,7 +179393,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-20T10:02:06.976759+00:00",
+      "last_sync_utc": "2026-12-20T10:07:20.667110+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -228542,7 +228574,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-20T10:01:47Z",
+      "lastModifiedDateTime": "2026-12-20T10:05:12Z",
       "items_count": 372,
       "items": [
         {
@@ -233581,7 +233613,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-16T11:57:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T09:58:26Z",
+          "Modified": "2026-12-20T10:05:12Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "12675",
@@ -233595,7 +233627,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_CHA_20261219.pdf",
-          "Modificado": "2026-12-20T09:58:26Z",
+          "Modificado": "2026-12-20T10:05:12Z",
           "Criado": "2026-12-16T11:57:48Z"
         },
         {
@@ -240078,7 +240110,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-20T10:02:09.655966+00:00",
+      "last_sync_utc": "2026-12-20T10:07:23.448180+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
