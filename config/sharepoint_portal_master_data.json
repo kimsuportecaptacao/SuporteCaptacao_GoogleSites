@@ -313851,10 +313851,10 @@
           "ContentType": "Documento",
           "Created": "2026-09-03T19:45:47Z",
           "AuthorLookupId": "246",
-          "Modified": "2026-12-20T15:35:41Z",
+          "Modified": "2026-12-20T16:20:52Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "151278",
+          "FileSizeDisplay": "151779",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -313864,7 +313864,7 @@
           "ParentLeafNameLookupId": "1164",
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
-          "Modificado": "2026-12-20T15:35:41Z",
+          "Modificado": "2026-12-20T16:20:52Z",
           "Criado": "2026-09-03T19:45:47Z"
         },
         {
@@ -324285,8 +324285,8 @@
           "Criado": "2025-10-22T07:47:11Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-20T15:35:42Z",
-      "last_sync_utc": "2026-12-20T15:37:05.969255+00:00"
+      "lastModifiedDateTime": "2026-12-20T16:20:51Z",
+      "last_sync_utc": "2026-12-20T16:22:06.522275+00:00"
     },
     "Confirmação de Falhas Suporte Captação": {
       "displayName": "Confirmação de Falhas Suporte Captação",
