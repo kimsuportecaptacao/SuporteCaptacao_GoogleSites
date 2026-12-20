@@ -316759,9 +316759,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-19T23:49:33Z",
+          "Atualizacao": "2026-12-20T00:09:03Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-19T23:51:36Z",
+          "Modified": "2026-12-20T00:09:05Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -316773,7 +316773,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-19T23:51:36Z",
+          "Modificado": "2026-12-20T00:09:05Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -316795,9 +316795,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-19T23:23:10Z",
+          "Atualizacao": "2026-12-20T00:09:03Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-19T23:23:12Z",
+          "Modified": "2026-12-20T00:09:05Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -316809,7 +316809,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-19T23:23:12Z",
+          "Modificado": "2026-12-20T00:09:05Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -336037,8 +336037,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-20T00:06:14Z",
-      "last_sync_utc": "2026-12-20T00:07:26.139833+00:00"
+      "lastModifiedDateTime": "2026-12-20T00:09:06Z",
+      "last_sync_utc": "2026-12-20T00:12:05.406546+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
