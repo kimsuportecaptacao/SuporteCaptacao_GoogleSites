@@ -55375,7 +55375,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-20T23:32:03Z",
+      "lastModifiedDateTime": "2026-12-20T23:32:07Z",
       "items_count": 4487,
       "items": [
         {
@@ -185430,14 +185430,14 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-20T23:00:13Z",
+          "Ultima_atualizacao": "2026-12-20T23:32:05Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "148 MB",
-          "Modified": "2026-12-20T23:00:14Z",
+          "Ram_Uso": "139 MB",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "193600",
           "ContentType": "Item",
           "Created": "2026-10-31T02:40:17Z",
@@ -185449,7 +185449,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-20T23:00:14Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T02:40:17Z"
         },
         {
@@ -185463,14 +185463,14 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-20T23:00:13Z",
+          "Ultima_atualizacao": "2026-12-20T23:32:05Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "58 MB",
-          "Modified": "2026-12-20T23:00:14Z",
+          "Ram_Uso": "77 MB",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "193673",
           "ContentType": "Item",
           "Created": "2026-10-31T02:45:23Z",
@@ -185482,7 +185482,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-20T23:00:14Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T02:45:23Z"
         },
         {
@@ -185496,14 +185496,14 @@
           "Status_Servico": "Inexistente",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-20T23:00:13Z",
+          "Ultima_atualizacao": "2026-12-20T23:32:05Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
           "Ram_Uso": "27 MB",
-          "Modified": "2026-12-20T23:00:14Z",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "194017",
           "ContentType": "Item",
           "Created": "2026-10-31T02:57:23Z",
@@ -185515,7 +185515,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-20T23:00:14Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T02:57:23Z"
         },
         {
@@ -185560,14 +185560,14 @@
           "Status_Servico": "Parado",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-20T23:00:13Z",
+          "Ultima_atualizacao": "2026-12-20T23:32:05Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
           "Ram_Uso": "2 MB",
-          "Modified": "2026-12-20T23:00:14Z",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "194585",
           "ContentType": "Item",
           "Created": "2026-10-31T03:15:37Z",
@@ -185579,7 +185579,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🔴 Crítico (Serviço Parado)]",
-          "Modificado": "2026-12-20T23:00:14Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T03:15:37Z"
         },
         {
@@ -209166,7 +209166,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-20T23:32:07.163823+00:00",
+      "last_sync_utc": "2026-12-20T23:37:48.910226+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -258553,7 +258553,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-20T23:30:59Z",
+      "lastModifiedDateTime": "2026-12-20T23:34:10Z",
       "items_count": 375,
       "items": [
         {
@@ -263685,7 +263685,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-16T11:57:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:30:59Z",
+          "Modified": "2026-12-20T23:37:30Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "12675",
@@ -263699,7 +263699,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_CHA_20261219.pdf",
-          "Modificado": "2026-12-20T23:30:59Z",
+          "Modificado": "2026-12-20T23:37:30Z",
           "Criado": "2026-12-16T11:57:48Z"
         },
         {
@@ -263716,7 +263716,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-16T11:57:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:25:58Z",
+          "Modified": "2026-12-20T23:37:51Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11437",
@@ -263730,7 +263730,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_ORL_at_ATL_20261219.pdf",
-          "Modificado": "2026-12-20T23:25:58Z",
+          "Modificado": "2026-12-20T23:37:51Z",
           "Criado": "2026-12-16T11:57:51Z"
         },
         {
@@ -263747,7 +263747,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:02Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:26:17Z",
+          "Modified": "2026-12-20T23:32:56Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11441",
@@ -263761,7 +263761,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_CHI_at_DAL_20261219.pdf",
-          "Modificado": "2026-12-20T23:26:17Z",
+          "Modificado": "2026-12-20T23:32:56Z",
           "Criado": "2026-12-17T09:18:02Z"
         },
         {
@@ -263778,7 +263778,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:05Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:26:34Z",
+          "Modified": "2026-12-20T23:33:14Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11448",
@@ -263792,7 +263792,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_LAL_at_DEN_20261219.pdf",
-          "Modificado": "2026-12-20T23:26:34Z",
+          "Modificado": "2026-12-20T23:33:14Z",
           "Criado": "2026-12-17T09:18:05Z"
         },
         {
@@ -263809,7 +263809,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:08Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:26:51Z",
+          "Modified": "2026-12-20T23:33:32Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11447",
@@ -263823,7 +263823,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_WAS_at_BKN_20261220.pdf",
-          "Modificado": "2026-12-20T23:26:51Z",
+          "Modificado": "2026-12-20T23:33:32Z",
           "Criado": "2026-12-17T09:18:08Z"
         },
         {
@@ -263840,7 +263840,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:11Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:27:09Z",
+          "Modified": "2026-12-20T23:33:50Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11476",
@@ -263854,7 +263854,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_HOU_at_TOR_20261220.pdf",
-          "Modificado": "2026-12-20T23:27:09Z",
+          "Modificado": "2026-12-20T23:33:50Z",
           "Criado": "2026-12-17T09:18:11Z"
         },
         {
@@ -263871,7 +263871,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:15Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-20T23:27:29Z",
+          "Modified": "2026-12-20T23:34:09Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11451",
@@ -263885,7 +263885,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_PHX_at_MEM_20261220.pdf",
-          "Modificado": "2026-12-20T23:27:29Z",
+          "Modificado": "2026-12-20T23:34:09Z",
           "Criado": "2026-12-17T09:18:15Z"
         },
         {
@@ -270182,7 +270182,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-20T23:32:09.792806+00:00",
+      "last_sync_utc": "2026-12-20T23:38:17.266469+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -299547,9 +299547,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://cast.radiu.live:9300/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:31Z",
+          "Modified": "2026-12-20T23:32:04Z",
           "id": "47774",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:14Z",
@@ -299561,7 +299561,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Itapoan FM",
-          "Modificado": "2026-12-20T23:13:31Z",
+          "Modificado": "2026-12-20T23:32:04Z",
           "Criado": "2026-10-31T09:09:14Z"
         },
         {
@@ -299619,9 +299619,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://listen.radioking.com/radio/268642/stream/313975",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:31Z",
+          "Modified": "2026-12-20T23:32:04Z",
           "id": "47776",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:15Z",
@@ -299633,7 +299633,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Metropole FM",
-          "Modificado": "2026-12-20T23:13:31Z",
+          "Modificado": "2026-12-20T23:32:04Z",
           "Criado": "2026-10-31T09:09:15Z"
         },
         {
@@ -299655,9 +299655,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:33Z",
+          "Modified": "2026-12-20T23:32:06Z",
           "id": "46305",
           "ContentType": "Item",
           "Created": "2026-10-31T07:39:30Z",
@@ -299669,7 +299669,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Saudade FM",
-          "Modificado": "2026-12-20T23:13:33Z",
+          "Modificado": "2026-12-20T23:32:06Z",
           "Criado": "2026-10-31T07:39:30Z"
         },
         {
@@ -299683,7 +299683,7 @@
           "QualidadeSinal": 0.0,
           "ForcaSinal": 0.0,
           "StatusTuner": "Connected with tuner. WORKING.",
-          "VideoCongelado": "Sim (7877m fora)",
+          "VideoCongelado": "Sim (7896m fora)",
           "AudioMudo": "Não",
           "GravandoMP4": "Não",
           "IDHost": 310.0,
@@ -299691,9 +299691,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "https://player-ne10-radiojornal-app.stream.uol.com.br/live/radiojornalrecifeapp_lsd.m3u8",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:32Z",
+          "Modified": "2026-12-20T23:32:05Z",
           "id": "47031",
           "ContentType": "Item",
           "Created": "2026-10-31T08:21:59Z",
@@ -299705,7 +299705,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rádio Jornal AM",
-          "Modificado": "2026-12-20T23:13:32Z",
+          "Modificado": "2026-12-20T23:32:05Z",
           "Criado": "2026-10-31T08:21:59Z"
         },
         {
@@ -299727,9 +299727,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "http://azura4.cmaudioevideo.com:8020/radio.aac",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:34Z",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "45233",
           "ContentType": "Item",
           "Created": "2026-10-31T06:27:54Z",
@@ -299741,7 +299741,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "FM Super",
-          "Modificado": "2026-12-20T23:13:34Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T06:27:54Z"
         },
         {
@@ -299763,9 +299763,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "https://playerservices.streamtheworld.com/api/livestream-redirect/LITORAL_VITORIA.mp3?dist=web",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:33Z",
+          "Modified": "2026-12-20T23:32:06Z",
           "id": "45235",
           "ContentType": "Item",
           "Created": "2026-10-31T06:27:56Z",
@@ -299777,7 +299777,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rádio Litoral FM",
-          "Modificado": "2026-12-20T23:13:33Z",
+          "Modificado": "2026-12-20T23:32:06Z",
           "Criado": "2026-10-31T06:27:56Z"
         },
         {
@@ -299799,9 +299799,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://9794.brasilstream.com.br/stream?rand=0yK4w",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:34Z",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "47067",
           "ContentType": "Item",
           "Created": "2026-10-31T08:27:26Z",
@@ -299813,7 +299813,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Cidade FM",
-          "Modificado": "2026-12-20T23:13:34Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T08:27:26Z"
         },
         {
@@ -299835,9 +299835,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://stm22.xcast.com.br:11282/stream?1749497464932",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:34Z",
+          "Modified": "2026-12-20T23:32:07Z",
           "id": "47069",
           "ContentType": "Item",
           "Created": "2026-10-31T08:27:27Z",
@@ -299849,7 +299849,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Educadora FM",
-          "Modificado": "2026-12-20T23:13:34Z",
+          "Modificado": "2026-12-20T23:32:07Z",
           "Criado": "2026-10-31T08:27:27Z"
         },
         {
@@ -299871,9 +299871,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://8577.brasilstream.com.br/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:34Z",
+          "Modified": "2026-12-20T23:32:08Z",
           "id": "47070",
           "ContentType": "Item",
           "Created": "2026-10-31T08:27:27Z",
@@ -299885,7 +299885,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Laser FM",
-          "Modificado": "2026-12-20T23:13:34Z",
+          "Modificado": "2026-12-20T23:32:08Z",
           "Criado": "2026-10-31T08:27:27Z"
         },
         {
@@ -299907,9 +299907,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://casthttps1.suaradionanet.net/13523/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:35Z",
+          "Modified": "2026-12-20T23:32:08Z",
           "id": "47073",
           "ContentType": "Item",
           "Created": "2026-10-31T08:27:28Z",
@@ -299921,7 +299921,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Positiva FM",
-          "Modificado": "2026-12-20T23:13:35Z",
+          "Modificado": "2026-12-20T23:32:08Z",
           "Criado": "2026-10-31T08:27:28Z"
         },
         {
@@ -299943,9 +299943,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radio901.webnimbus.cloud/radioalpha/icecast.audio",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:13:28Z",
+          "Atualizacao": "2026-12-20T23:32:02Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:13:35Z",
+          "Modified": "2026-12-20T23:32:09Z",
           "id": "47822",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:23Z",
@@ -299957,7 +299957,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Alpha FM",
-          "Modificado": "2026-12-20T23:13:35Z",
+          "Modificado": "2026-12-20T23:32:09Z",
           "Criado": "2026-10-31T09:09:23Z"
         },
         {
@@ -299973,15 +299973,15 @@
           "StatusTuner": "N/A",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (26m sem Mídia)",
+          "GravandoMP4": "Sim (~48h rest)",
           "IDHost": 381.0,
           "IDCS": 1.0,
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.1:5001",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:25:54Z",
+          "Atualizacao": "2026-12-20T23:32:07Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:25:56Z",
+          "Modified": "2026-12-20T23:32:09Z",
           "id": "182678",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -299993,7 +299993,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video (Copa do Brasil)",
-          "Modificado": "2026-12-20T23:25:56Z",
+          "Modificado": "2026-12-20T23:32:09Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -300009,15 +300009,15 @@
           "StatusTuner": "N/A",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (26m sem Mídia)",
+          "GravandoMP4": "Sim (~48h rest)",
           "IDHost": 381.0,
           "IDCS": 1.0,
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.2:5002",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:25:54Z",
+          "Atualizacao": "2026-12-20T23:32:07Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:25:57Z",
+          "Modified": "2026-12-20T23:32:09Z",
           "id": "182679",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -300029,7 +300029,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video BKP (Copa do Brasil)",
-          "Modificado": "2026-12-20T23:25:57Z",
+          "Modificado": "2026-12-20T23:32:09Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -300045,15 +300045,15 @@
           "StatusTuner": "N/A",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (26m sem Mídia)",
+          "GravandoMP4": "Sim (~48h rest)",
           "IDHost": 381.0,
           "IDCS": 1.0,
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://127.0.0.1:1236",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-20T23:25:54Z",
+          "Atualizacao": "2026-12-20T23:32:07Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-20T23:25:57Z",
+          "Modified": "2026-12-20T23:32:10Z",
           "id": "182681",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:44Z",
@@ -300065,7 +300065,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Globo Play",
-          "Modificado": "2026-12-20T23:25:57Z",
+          "Modificado": "2026-12-20T23:32:10Z",
           "Criado": "2026-11-27T23:38:44Z"
         },
         {
@@ -318177,8 +318177,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-20T23:25:59Z",
-      "last_sync_utc": "2026-12-20T23:27:11.360395+00:00"
+      "lastModifiedDateTime": "2026-12-20T23:32:10Z",
+      "last_sync_utc": "2026-12-20T23:38:19.819724+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
