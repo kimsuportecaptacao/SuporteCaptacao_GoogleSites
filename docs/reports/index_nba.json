@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-20T02:31:18Z",
+  "updated_at": "2026-12-20T02:31:33Z",
   "items_count": 364,
   "items": [
     {
@@ -1739,7 +1739,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11436,
-      "lastModifiedDateTime": "2026-12-20T02:25:02Z",
+      "lastModifiedDateTime": "2026-12-20T02:31:27Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAC_at_MIA_20261218.pdf",
       "childCount": null,
