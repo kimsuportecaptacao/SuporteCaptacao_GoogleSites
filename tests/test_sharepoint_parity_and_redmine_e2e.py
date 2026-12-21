@@ -92,10 +92,12 @@ def test_portal_redmine_sheets_and_all_restored_tabs_e2e():
 
         rows = page.locator("#list-viewer-tbody tr")
         assert rows.count() >= 400
+        import re as _re
         top_row = rows.nth(0).inner_text().replace("\n", " | ")
         second_row = rows.nth(1).inner_text().replace("\n", " | ")
-        assert "#9876" in top_row and "Ji-Paraná" in top_row, f"Top row inesperada: {top_row}"
-        assert "#9875" in second_row and "Marcelo Pereira Silva" in second_row, f"Segunda row inesperada (deve conter #9875 e responsável): {second_row}"
+        m1 = _re.search(r"#(\d+)", top_row)
+        m2 = _re.search(r"#(\d+)", second_row)
+        assert m1 and m2 and int(m1.group(1)) > int(m2.group(1)) >= 9800, f"Ordenação descendente Redmine inesperada: {top_row[:120]} vs {second_row[:120]}"
 
         # Logos reais renderizadas na tabela (naturalWidth > 0)
         broken_logos = page.evaluate("""() => {

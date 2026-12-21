@@ -179,8 +179,15 @@ def test_rbac_maria_simone_per_list_write_reflection():
         page.wait_for_timeout(150)
         assert page.locator("#btn-delete-generic").is_visible(), "Botão Excluir deve aparecer em lista com Escrita ao marcar item"
 
-        # Clicar no item deve abrir modal editável (botão Salvar visível)
-        page.locator("#list-viewer-tbody tr").first.locator("td").nth(1).click()
+        # Double-click na linha deve ativar o Modo de Edição em Grade na lista com Escrita
+        page.locator("#list-viewer-tbody tr").first.locator("td").nth(1).dblclick()
+        page.wait_for_timeout(200)
+        assert page.locator("#generic-grid-mode-alert").is_visible(), "Double-click na linha deve ativar Modo Grade"
+        page.evaluate("() => toggleGenericListGridEdit()")
+        page.wait_for_timeout(150)
+
+        # Abrir modal de edição do item deve mostrar botão Salvar em lista com Escrita
+        page.evaluate("() => openEditListItemModal(0)")
         page.wait_for_timeout(200)
         assert page.locator("#modal-new-list-item").is_visible()
         assert page.locator("#modal-new-list-item button[type='submit']").is_visible(), "Modal de item deve permitir Salvar em lista com Escrita"
@@ -495,6 +502,62 @@ def test_ad_user_quick_include_and_permission_groups_e2e():
         page.evaluate("() => handleMenuClick('ocorrencias', 'Painel de Ocorrências')")
         page.wait_for_timeout(250)
         assert page.locator("#pane-access-denied.active").count() == 1, "Membro do grupo deve ter Ocorrências bloqueado conforme permissão única do grupo"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()
+
+
+def test_grid_edit_save_dblclick_and_drive_docs_e2e():
+    assert PORTAL_HTML.exists(), f"Portal não encontrado em {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
+        page.on("console", lambda msg: errors.append(f"CONSOLE.error: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset")
+        page.wait_for_timeout(500)
+        page.evaluate("() => localStorage.clear()")
+        page.reload()
+        page.wait_for_timeout(500)
+
+        # 1. Menu Suporte deve ter apenas 1 opção de Acesso Remoto (sem duplicata)
+        remoto_links = page.locator(".sp-nav-menus a.sp-dropdown-link", has_text="Acesso Remoto")
+        assert remoto_links.count() == 1, f"Deve haver apenas 1 link Acesso Remoto no menu, encontrados: {remoto_links.count()}"
+
+        # 2. Programação Streaming: Double-click na linha abre Modo de Edição, edita e SALVA (inclusive após reload!)
+        page.evaluate("() => handleMenuClick('streaming', 'Programação Streaming')")
+        page.wait_for_timeout(350)
+        assert not page.locator("#stream-grid-mode-alert").is_visible()
+        first_cell = page.locator("#table-body tr").first.locator("td").nth(5)
+        first_cell.dblclick()
+        page.wait_for_timeout(300)
+        assert page.locator("#stream-grid-mode-alert").is_visible(), "Double-click na linha de Streaming deve abrir Modo Grade"
+
+        resp_cell = page.locator("#table-body tr").first.locator(".sp-grid-cell").nth(5)
+        resp_cell.click()
+        resp_cell.fill("Operador Teste Salvamento")
+        # Clicar direto em Concluir e Salvar (testando flush automático de blur!)
+        page.locator("#stream-grid-mode-alert button", has_text="Concluir e Salvar").click()
+        page.wait_for_timeout(300)
+        assert not page.locator("#stream-grid-mode-alert").is_visible()
+        assert "Operador Teste Salvamento" in page.locator("#table-body tr").first.inner_text(), "Edição em Streaming deve aparecer imediatamente após salvar"
+
+        # Confirmar persistência após reload!
+        page.reload()
+        page.wait_for_timeout(500)
+        page.evaluate("() => handleMenuClick('streaming', 'Programação Streaming')")
+        page.wait_for_timeout(350)
+        assert "Operador Teste Salvamento" in page.locator("#table-body tr").first.inner_text(), "Edição em Streaming deve persistir após reload"
+
+        # 3. Double-click na linha de Redmine (lista genérica) também abre Modo Grade
+        page.evaluate("() => handleMenuClick('redmine', 'Redmine')")
+        page.wait_for_timeout(350)
+        assert not page.locator("#generic-grid-mode-alert").is_visible()
+        page.locator("#list-viewer-tbody tr").first.locator("td").nth(3).dblclick()
+        page.wait_for_timeout(300)
+        assert page.locator("#generic-grid-mode-alert").is_visible(), "Double-click na linha de Lista Genérica (Redmine) deve abrir Modo Grade"
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()

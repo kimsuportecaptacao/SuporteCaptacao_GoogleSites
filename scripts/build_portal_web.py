@@ -2440,8 +2440,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('streaming_cgd', '🛰️ Mapeamento de Streaming CGD', event)">🛰️ Mapeamento de Streaming CGD <span class="item-count-badge">91</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redescs', '🌐 Configurações de Rede do CS', event)">🌐 Configurações de Rede do CS <span class="item-count-badge">137</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redepcd', '🖥️ Mapeamento de Rede do CPD', event)">🖥️ Mapeamento de Rede do CPD <span class="item-count-badge">46</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('remoto_latam', '🌎 Acesso Remoto América Central', event)">🌎 Acesso Remoto América Central <span class="item-count-badge">19</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('remoto', '🎮 Acesso Remoto & América Central', event)">🎮 Acesso Remoto & América Central <span class="item-count-badge">18</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('remoto', '🎮 Acesso Remoto & América Central', event)">🎮 Acesso Remoto & América Central</a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_futebol', '⚽ Relatórios de Jogos', event)">⚽ Relatórios de Jogos <span class="item-count-badge">41</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_youtube', '📺 Relatório Jogos Youtube', event)">📺 Relatório Jogos Youtube <span class="item-count-badge">51</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_nba', '🏀 Relatórios de Jogos NBA', event)">🏀 Relatórios de Jogos NBA <span class="item-count-badge">168</span></a>
@@ -5756,6 +5755,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
     window.canUserDelete = canUserDelete;
 
+    function canUserWrite(paneId) {
+      return canUserDelete(paneId);
+    }
+    window.canUserWrite = canUserWrite;
+
     function populateUserRoleSwitcher() {
       const grp = document.getElementById("user-role-rbac-group");
       const sel = document.getElementById("user-role-select");
@@ -7295,19 +7299,36 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               }
             } else {
               const gDocDirectUrl = resolveGoogleDriveLink(it.name) || ((it.webUrl && String(it.webUrl).includes('google.com')) ? it.webUrl : '');
-              if (gDocDirectUrl) {
-                nameHtml = `<span style="cursor:pointer; color:#1D4ED8; font-weight:600;" onclick="window.open('${gDocDirectUrl.replace(/'/g, '')}', '_blank', 'noopener')" title="Abrir diretamente no Google Drive / Docs">${icon} ${it.name}</span>`;
+              const isLocalPdfReport = extLow === 'pdf' && it.webUrl && String(it.webUrl).startsWith('reports/');
+              const isWord = ['docx', 'doc', 'odt', 'rtf'].includes(extLow);
+              const isPpt = ['pptx', 'ppt', 'odp'].includes(extLow);
+              if (isLocalPdfReport) {
+                nameHtml = `<span style="cursor:pointer; color:#B91C1C; font-weight:600;" onclick="openReportDocument('${it.id}', '${encName}')" title="Abrir PDF diretamente">${icon} ${it.name}</span>`;
                 actionHtml = `
                   <div style="display:inline-flex;gap:4px;align-items:center;">
-                    <button type="button" class="btn-doc-download" style="background:#1D4ED8;color:#fff;border:none;" onclick="window.open('${gDocDirectUrl.replace(/'/g, '')}', '_blank', 'noopener')">📄 Abrir no Drive</button>
+                    <button type="button" class="btn-doc-download" style="background:#DC2626;color:#fff;border:none;" onclick="openReportDocument('${it.id}', '${encName}')">📕 Abrir PDF</button>
+                    <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear arquivo" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
+                    <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;">🗑️</button>
+                  </div>
+                `;
+              } else if (gDocDirectUrl) {
+                const openLbl = isWord ? '📝 Abrir no Docs' : (isPpt ? '📽️ Abrir no Slides' : (extLow === 'pdf' ? '📕 Abrir PDF (Drive)' : '📄 Abrir no Drive'));
+                const btnBg = isWord ? '#2563EB' : (isPpt ? '#D97706' : (extLow === 'pdf' ? '#DC2626' : '#1D4ED8'));
+                nameHtml = `<span style="cursor:pointer; color:${btnBg}; font-weight:600;" onclick="window.open('${gDocDirectUrl.replace(/'/g, '')}', '_blank', 'noopener')" title="Abrir diretamente no Google Drive / Docs (salvamento automático no diretório)">${icon} ${it.name}</span>`;
+                actionHtml = `
+                  <div style="display:inline-flex;gap:4px;align-items:center;">
+                    <button type="button" class="btn-doc-download" style="background:${btnBg};color:#fff;border:none;font-weight:600;" onclick="window.open('${gDocDirectUrl.replace(/'/g, '')}', '_blank', 'noopener')" title="Salvamento automático direto no Google Drive">${openLbl}</button>
+                    <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear arquivo" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
                     <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                   </div>
                 `;
               } else {
+                const driveSearchUrl = 'https://drive.google.com/drive/search?q=' + encodeURIComponent(it.name || '');
                 nameHtml = `<span style="cursor:pointer; color:#1E293B; font-weight:600;" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">${icon} ${it.name}</span>`;
                 actionHtml = `
                   <div style="display:inline-flex;gap:4px;align-items:center;">
-                    <button type="button" class="btn-doc-download" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">Visualizar 📄</button>
+                    <button type="button" class="btn-doc-download" style="background:#0F766E;color:#fff;border:none;" onclick="window.open('${driveSearchUrl}', '_blank', 'noopener')" title="Localizar e abrir no Google Drive (@ibope.com)">📂 Abrir no Drive</button>
+                    <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear arquivo" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
                     <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
                   </div>
                 `;
@@ -8652,7 +8673,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               }
               return `<td>${formatCellContent(val, c.name, it)}</td>`;
             }).join('');
-            const trClick = isGenericListGridEditMode ? "" : `onclick="openEditListItemModal(${origIdx})" ondblclick="handleRowDblClick(${origIdx})" style="cursor: pointer;" title="Clique para ver detalhes / Clique duplo para abrir relatório PDF se disponível"`;
+            const trClick = isGenericListGridEditMode ? "" : `style="cursor: pointer;" title="Clique duplo na linha para abrir o modo de edição"`;
             return `<tr ${trClick} class="sp-list-row-clickable">
               <td class="td-center" style="width: 36px;" onclick="event.stopPropagation();"><input type="checkbox" class="check-item-generic" data-orig-idx="${origIdx}" onchange="updateGenericSelectionUI()"></td>
               <td class="td-center" style="color: #64748B;">${idx + 1}</td>
@@ -8788,6 +8809,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (!currentRealListName) {
         showToast("Selecione uma lista primeiro.", "warning");
         return;
+      }
+      if (isGenericListGridEditMode && document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
       }
       isGenericListGridEditMode = !isGenericListGridEditMode;
       const btn = document.getElementById("btn-grid-generic");
@@ -9500,6 +9524,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function toggleStreamGridEdit() {
       if (!requireWriteAccess('streaming', 'Modo Grade Streaming')) return;
+      if (isStreamGridEditMode && document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       isStreamGridEditMode = !isStreamGridEditMode;
       const btn = document.getElementById("btn-grid-stream");
       const icon = document.getElementById("btn-grid-stream-icon");
@@ -9523,7 +9550,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function updateStreamField(id, field, value) {
-      const item = allEvents.find(e => (String(e.id) === String(id) || String(e.partida) === String(id)));
+      const item = allEvents.find(e => (
+        (e.id !== undefined && String(e.id) === String(id)) ||
+        `${e.partida}_${e.data}` === String(id) ||
+        String(e.partida) === String(id)
+      ));
       if (!item) return;
 
       item[field] = value;
@@ -9537,8 +9568,43 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         console.warn("Erro ao persistir edição streaming:", e);
       }
 
+      if (typeof pushGenericListItemToCloud === 'function') {
+        pushGenericListItemToCloud('Programação de eventos - Streaming', item, id);
+      }
+      if (typeof logClientAuditEvent === 'function') {
+        logClientAuditEvent('edit_streaming', 'Programação Streaming', `${item.partida || id}: ${field} = ${String(value || '').slice(0, 60)}`);
+      }
       showToast(`💾 Alteração salva em ${field}!`, "success");
     }
+
+    function applySavedCustomEditsToCoreLists() {
+      try {
+        const sEdits = JSON.parse(localStorage.getItem('sp_custom_streaming_edits') || '{}');
+        Object.keys(sEdits).forEach(id => {
+          const item = (allEvents || []).find(e => (
+            (e.id !== undefined && String(e.id) === String(id)) ||
+            `${e.partida}_${e.data}` === String(id) ||
+            String(e.partida) === String(id)
+          ));
+          if (item && sEdits[id]) Object.assign(item, sEdits[id]);
+        });
+      } catch (e) {}
+      try {
+        const oEdits = JSON.parse(localStorage.getItem('sp_custom_ocorrencias_edits') || '{}');
+        Object.keys(oEdits).forEach(id => {
+          const item = (allOcorrencias || []).find(o => String(o.id) === String(id) || String(o.Criado) === String(id));
+          if (item && oEdits[id]) Object.assign(item, oEdits[id]);
+        });
+      } catch (e) {}
+      try {
+        const hEdits = JSON.parse(localStorage.getItem('sp_custom_hospedeiros_edits') || '{}');
+        Object.keys(hEdits).forEach(id => {
+          const item = (allHospedeiros || []).find(h => String(h.id) === String(id) || String(h.Nome) === String(id));
+          if (item && hEdits[id]) Object.assign(item, hEdits[id]);
+        });
+      } catch (e) {}
+    }
+    setTimeout(applySavedCustomEditsToCoreLists, 50);
 
     function triggerGoogleChatAgendaModal() {
       const modal = document.getElementById("modal-chat-webhook");
@@ -9896,18 +9962,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
 
         const evId = ev.id || `${ev.partida}_${ev.data}`;
+        const safeEvId = String(evId).replace(/'/g, '');
         if (isStreamGridEditMode) {
           tr.innerHTML = `
-            <td class="td-center"><input type="checkbox" class="chk-stream-row" value="${evId}" onchange="updateStreamingSelectionState()"></td>
+            <td class="td-center"><input type="checkbox" class="chk-stream-row" value="${safeEvId}" onchange="updateStreamingSelectionState()"></td>
             <td class="td-center" style="color: #64748B; font-weight: 600;">${count}</td>
-            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${evId}', 'mes', this.innerText.trim())">${ev.mes || ''}</div></td>
-            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${evId}', 'data', this.innerText.trim())">${ev.data || ''}</div></td>
-            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${evId}', 'horario', this.innerText.trim())">${ev.horario || ''}</div></td>
-            <td><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${evId}', 'campeonato', this.innerText.trim())">${ev.campeonato || ''}</div></td>
-            <td><div contenteditable="true" class="sp-grid-cell sp-grid-cell-wide" onblur="updateStreamField('${evId}', 'partida', this.innerText.trim())">${ev.partida || ''}</div></td>
-            <td><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${evId}', 'responsavel', this.innerText.trim())">${ev.responsavel || ''}</div></td>
+            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${safeEvId}', 'mes', this.innerText.trim())">${ev.mes || ''}</div></td>
+            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${safeEvId}', 'data', this.innerText.trim())">${ev.data || ''}</div></td>
+            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${safeEvId}', 'horario', this.innerText.trim())">${ev.horario || ''}</div></td>
+            <td><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${safeEvId}', 'campeonato', this.innerText.trim())">${ev.campeonato || ''}</div></td>
+            <td><div contenteditable="true" class="sp-grid-cell sp-grid-cell-wide" onblur="updateStreamField('${safeEvId}', 'partida', this.innerText.trim())">${ev.partida || ''}</div></td>
+            <td><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${safeEvId}', 'responsavel', this.innerText.trim())">${ev.responsavel || ''}</div></td>
             <td class="td-center">
-              <select class="sp-grid-select" onchange="updateStreamField('${evId}', 'canal', this.value)">
+              <select class="sp-grid-select" onchange="updateStreamField('${safeEvId}', 'canal', this.value)">
                 <option value="Cazé TV" ${String(ev.canal).includes('Cazé') ? 'selected' : ''}>Cazé TV</option>
                 <option value="Amazon Prime" ${String(ev.canal).includes('Amazon') || String(ev.canal).includes('Prime') ? 'selected' : ''}>Amazon Prime</option>
                 <option value="Netflix" ${String(ev.canal).includes('Netflix') ? 'selected' : ''}>Netflix</option>
@@ -9916,9 +9983,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <option value="Outros" ${!['Cazé', 'Amazon', 'Prime', 'Netflix', 'TNT', 'Record', 'YouTube'].some(k => String(ev.canal).includes(k)) ? 'selected' : ''}>Outros</option>
               </select>
             </td>
-            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${evId}', 'pvid', this.innerText.trim())">${ev.pvid || ''}</div></td>
+            <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateStreamField('${safeEvId}', 'pvid', this.innerText.trim())">${ev.pvid || ''}</div></td>
             <td class="td-center">
-              <select class="sp-grid-select sp-grid-select-sm" onchange="updateStreamField('${evId}', 'status_entrega', this.value)">
+              <select class="sp-grid-select sp-grid-select-sm" onchange="updateStreamField('${safeEvId}', 'status_entrega', this.value)">
                 <option value="Exibido" ${ev.status_entrega === 'Exibido' ? 'selected' : ''}>Exibido</option>
                 <option value="Em andamento" ${ev.status_entrega === 'Em andamento' ? 'selected' : ''}>Em andamento</option>
                 <option value="Pendente" ${ev.status_entrega === 'Pendente' ? 'selected' : ''}>Pendente</option>
@@ -9926,7 +9993,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               </select>
             </td>
             <td class="td-center">
-              <select class="sp-grid-select sp-grid-select-sm" onchange="updateStreamField('${evId}', 'programado', this.value)">
+              <select class="sp-grid-select sp-grid-select-sm" onchange="updateStreamField('${safeEvId}', 'programado', this.value)">
                 <option value="SIM" ${String(ev.programado).toUpperCase() === 'SIM' ? 'selected' : ''}>SIM</option>
                 <option value="NÃO" ${String(ev.programado).toUpperCase() !== 'SIM' ? 'selected' : ''}>NÃO</option>
               </select>
@@ -10112,6 +10179,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function toggleHospGridEdit() {
+      if (!requireWriteAccess('hospedeiros', 'Modo Grade Hospedeiros')) return;
+      if (isHospGridEditMode && document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       isHospGridEditMode = !isHospGridEditMode;
       const btn = document.getElementById("btn-grid-hosp");
       const icon = document.getElementById("btn-grid-hosp-icon");
@@ -10368,6 +10439,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function toggleOcoGridEdit() {
       if (!requireWriteAccess('ocorrencias', 'Modo Grade Ocorrências')) return;
+      if (isOcoGridEditMode && document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       isOcoGridEditMode = !isOcoGridEditMode;
       const btn = document.getElementById("btn-grid-oco");
       const icon = document.getElementById("btn-grid-oco-icon");
@@ -10391,7 +10465,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function updateOcoField(id, field, value) {
-      const item = allOcorrencias.find(o => (o.id === id || String(o.Criado) === String(id)));
+      const item = allOcorrencias.find(o => (String(o.id) === String(id) || String(o.Criado) === String(id)));
       if (!item) return;
 
       item[field] = value;
@@ -10405,6 +10479,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         console.warn("Erro ao persistir edição:", e);
       }
 
+      if (typeof pushGenericListItemToCloud === 'function') {
+        pushGenericListItemToCloud('Painel de Ocorrências', item, id);
+      }
       showToast(`💾 Alteração salva em ${field}!`, "success");
     }
 
@@ -11364,6 +11441,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function togglePermsGridEdit() {
       if (!requireOwnerAccess('Modo Grade Permissões')) return;
+      if (isPermsGridEditMode && document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       isPermsGridEditMode = !isPermsGridEditMode;
       const btn = document.getElementById("btn-grid-perms");
       const icon = document.getElementById("btn-grid-perms-icon");
@@ -12456,6 +12536,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const inp = document.getElementById("global-search");
       if (resBox && resBox.style.display !== "none" && !resBox.contains(ev.target) && (!inp || !inp.contains(ev.target))) {
         resBox.style.display = "none";
+      }
+    });
+
+    // Double-Click universal em qualquer linha de TODAS as listas para abrir Modo de Edição
+    document.addEventListener("dblclick", function(ev) {
+      const tr = ev.target && ev.target.closest ? ev.target.closest("tbody tr") : null;
+      if (!tr) return;
+      if (ev.target.closest("input, select, textarea, button, a, [contenteditable='true']")) return;
+      const tbodyId = tr.parentElement ? tr.parentElement.id : "";
+      if (tbodyId === "table-body" && !isStreamGridEditMode && canUserWrite("streaming")) {
+        toggleStreamGridEdit();
+      } else if (tbodyId === "oco-table-body" && !isOcoGridEditMode && canUserWrite("ocorrencias")) {
+        toggleOcoGridEdit();
+      } else if (tbodyId === "hosp-table-body" && !isHospGridEditMode && canUserWrite("hospedeiros")) {
+        toggleHospGridEdit();
+      } else if (tbodyId === "perms-table-body" && !isPermsGridEditMode && isCurrentUserOwner()) {
+        togglePermsGridEdit();
+      } else if (tbodyId === "list-viewer-tbody" && !isGenericListGridEditMode && canUserWrite(currentActivePaneId)) {
+        toggleGenericListGridEdit();
       }
     });
 
