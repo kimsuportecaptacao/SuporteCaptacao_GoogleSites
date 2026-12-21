@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-21T13:49:12Z",
+  "updated_at": "2026-12-21T13:56:15Z",
   "items_count": 46,
   "items": [
     {
@@ -2074,8 +2074,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3003229,
-      "lastModifiedDateTime": "2026-12-18T12:45:01Z",
+      "size": 2880410,
+      "lastModifiedDateTime": "2026-12-21T13:56:03Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_são_paulo_20260823.pdf",
       "childCount": null,
