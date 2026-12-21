@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-21T12:20:00Z",
+  "updated_at": "2026-12-21T12:20:14Z",
   "items_count": 372,
   "items": [
     {
@@ -1451,7 +1451,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11432,
-      "lastModifiedDateTime": "2026-12-21T12:08:48Z",
+      "lastModifiedDateTime": "2026-12-21T12:20:10Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAC_at_MIA_20261220.pdf",
       "childCount": null,
