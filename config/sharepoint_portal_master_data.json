@@ -261096,7 +261096,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-21T03:51:53Z",
+      "lastModifiedDateTime": "2026-12-21T03:52:24Z",
       "items_count": 380,
       "items": [
         {
@@ -266755,7 +266755,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:35Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T03:46:35Z",
+          "Modified": "2026-12-21T03:52:23Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -266769,7 +266769,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_GSW_at_MIL_20261220.pdf",
-          "Modificado": "2026-12-21T03:46:35Z",
+          "Modificado": "2026-12-21T03:52:23Z",
           "Criado": "2026-12-17T09:18:35Z"
         },
         {
@@ -272880,7 +272880,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-21T03:52:10.664898+00:00",
+      "last_sync_utc": "2026-12-21T03:57:09.314454+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -337836,10 +337836,10 @@
           "ContentType": "Documento",
           "Created": "2026-09-03T19:45:47Z",
           "AuthorLookupId": "246",
-          "Modified": "2026-12-21T01:07:24Z",
+          "Modified": "2026-12-21T03:56:24Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "148792",
+          "FileSizeDisplay": "150007",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -337849,7 +337849,7 @@
           "ParentLeafNameLookupId": "1164",
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
-          "Modificado": "2026-12-21T01:07:24Z",
+          "Modificado": "2026-12-21T03:56:24Z",
           "Criado": "2026-09-03T19:45:47Z"
         },
         {
@@ -348270,8 +348270,8 @@
           "Criado": "2025-10-22T07:47:11Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-21T01:07:25Z",
-      "last_sync_utc": "2026-12-21T01:12:06.135554+00:00"
+      "lastModifiedDateTime": "2026-12-21T03:56:23Z",
+      "last_sync_utc": "2026-12-21T03:57:06.606438+00:00"
     },
     "Confirmação de Falhas Suporte Captação": {
       "displayName": "Confirmação de Falhas Suporte Captação",
