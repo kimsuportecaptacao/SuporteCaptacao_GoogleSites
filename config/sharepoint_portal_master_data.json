@@ -261537,7 +261537,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-21T05:47:03Z",
+      "lastModifiedDateTime": "2026-12-21T05:52:19Z",
       "items_count": 380,
       "items": [
         {
@@ -266948,7 +266948,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:08Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T05:45:27Z",
+          "Modified": "2026-12-21T05:52:19Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11447",
@@ -266962,7 +266962,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_WAS_at_BKN_20261220.pdf",
-          "Modificado": "2026-12-21T05:45:27Z",
+          "Modificado": "2026-12-21T05:52:19Z",
           "Criado": "2026-12-17T09:18:08Z"
         },
         {
@@ -267072,7 +267072,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:21Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T05:40:47Z",
+          "Modified": "2026-12-21T05:47:18Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11432",
@@ -267086,7 +267086,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAC_at_MIA_20261220.pdf",
-          "Modificado": "2026-12-21T05:40:47Z",
+          "Modificado": "2026-12-21T05:47:18Z",
           "Criado": "2026-12-17T09:18:21Z"
         },
         {
@@ -267103,7 +267103,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:25Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T05:41:07Z",
+          "Modified": "2026-12-21T05:47:35Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11456",
@@ -267117,7 +267117,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_OKC_at_ATL_20261220.pdf",
-          "Modificado": "2026-12-21T05:41:07Z",
+          "Modificado": "2026-12-21T05:47:35Z",
           "Criado": "2026-12-17T09:18:25Z"
         },
         {
@@ -267134,7 +267134,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:28Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T05:41:27Z",
+          "Modified": "2026-12-21T05:47:58Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11447",
@@ -267148,7 +267148,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_NOP_20261220.pdf",
-          "Modificado": "2026-12-21T05:41:27Z",
+          "Modificado": "2026-12-21T05:47:58Z",
           "Criado": "2026-12-17T09:18:28Z"
         },
         {
@@ -267165,7 +267165,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:31Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T05:41:45Z",
+          "Modified": "2026-12-21T05:48:13Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11437",
@@ -267179,7 +267179,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DET_at_BOS_20261220.pdf",
-          "Modificado": "2026-12-21T05:41:45Z",
+          "Modificado": "2026-12-21T05:48:13Z",
           "Criado": "2026-12-17T09:18:31Z"
         },
         {
@@ -267196,7 +267196,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:35Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T05:42:03Z",
+          "Modified": "2026-12-21T05:48:27Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11461",
@@ -267210,7 +267210,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_GSW_at_MIL_20261220.pdf",
-          "Modificado": "2026-12-21T05:42:03Z",
+          "Modificado": "2026-12-21T05:48:27Z",
           "Criado": "2026-12-17T09:18:35Z"
         },
         {
@@ -267220,17 +267220,17 @@
           "Campeonato": "NBA",
           "Plataforma": "NBA",
           "Data_Hora": "2026-12-21T03:00:00Z",
-          "Auditado": false,
-          "Confianca": "Agendado",
-          "Placar": "Agendado (00:00 BRT)",
+          "Auditado": true,
+          "Confianca": "Game Book Homologado",
+          "Placar": "Indiana Pacers 132 x 124 LA Clippers",
           "id": "453",
           "ContentType": "Documento",
           "Created": "2026-12-17T09:18:38Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-21T02:07:48Z",
+          "Modified": "2026-12-21T05:48:44Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
-          "FileSizeDisplay": "3510",
+          "FileSizeDisplay": "11428",
           "_CommentCount": "",
           "_LikeCount": "",
           "_DisplayName": "",
@@ -267241,7 +267241,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_IND_at_LAC_20261220.pdf",
-          "Modificado": "2026-12-21T02:07:48Z",
+          "Modificado": "2026-12-21T05:48:44Z",
           "Criado": "2026-12-17T09:18:38Z"
         },
         {
@@ -273321,7 +273321,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-21T05:47:10.132855+00:00",
+      "last_sync_utc": "2026-12-21T05:52:45.853230+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
