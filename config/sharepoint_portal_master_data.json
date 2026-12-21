@@ -55486,7 +55486,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-21T15:01:50Z",
+      "lastModifiedDateTime": "2026-12-21T15:08:26Z",
       "items_count": 4629,
       "items": [
         {
@@ -190366,21 +190366,21 @@
           "Title": "Brasil [🟢 Saudável]",
           "Hostname": "CS-BRMG-MCL-DT-",
           "Pra_x00e7_a": "Montes Claros",
-          "CS": 1.0,
+          "CS": 2.0,
           "Nome_Servico": "Tanium Client",
           "Versao_Instalada": "7.8.4.1394",
           "Versao_Desejada": "7.8.4.1394",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-21T14:54:10Z",
+          "Ultima_atualizacao": "2026-12-21T15:08:25Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "160 MB",
-          "Modified": "2026-12-21T14:54:11Z",
+          "Ram_Uso": "134 MB",
+          "Modified": "2026-12-21T15:08:26Z",
           "id": "195973",
           "ContentType": "Item",
           "Created": "2026-10-31T04:09:04Z",
@@ -190392,7 +190392,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-21T14:54:11Z",
+          "Modificado": "2026-12-21T15:08:26Z",
           "Criado": "2026-10-31T04:09:04Z"
         },
         {
@@ -213913,7 +213913,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-21T15:02:07.626137+00:00",
+      "last_sync_utc": "2026-12-21T15:08:30.728278+00:00",
       "columns": [
         {
           "name": "Hostname",
