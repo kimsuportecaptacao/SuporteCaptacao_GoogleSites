@@ -3443,6 +3443,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <th class="th-sortable" style="min-width: 250px;" onclick="sortOcoBy('AcoesExecutadas')" title="Ordenar por Ações Executadas">Ações executadas <span id="sort-oco-AcoesExecutadas" class="sort-icon">↕</span></th>
                 <th class="th-sortable" style="min-width: 130px;" onclick="sortOcoBy('AreaResponsavel')" title="Ordenar por Área / Responsável">Area/Responsável <span id="sort-oco-AreaResponsavel" class="sort-icon">↕</span></th>
                 <th class="td-center th-sortable" style="min-width: 80px;" onclick="sortOcoBy('Redmine')" title="Ordenar por Redmine">Redmine <span id="sort-oco-Redmine" class="sort-icon">↕</span></th>
+                <th class="th-sortable" style="min-width: 145px;" onclick="sortOcoBy('PrevisaoResolucao')" title="Ordenar por Previsão de Resolução">Previsão de Resolução <span id="sort-oco-PrevisaoResolucao" class="sort-icon">↕</span></th>
               </tr>
             </thead>
             <tbody id="oco-table-body">
@@ -3980,6 +3981,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="sla_redmine" onclick="switchConfigSubTab('sla_redmine')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">⏱️ SLA Redmine</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="indicadores" onclick="switchConfigSubTab('indicadores')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">📊 Indicadores de Perdas</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="streaming" onclick="switchConfigSubTab('streaming')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">⚽ Agenda Streaming</button>
+        <button type="button" class="cfg-subtab-btn" data-cfg-tab="ocorrencias_email" onclick="switchConfigSubTab('ocorrencias_email')" style="padding:7px 13px; border-radius:6px; border:1px solid #86EFAC; background:#F0FDF4; color:#166534; font-size:12.5px; font-weight:700; cursor:pointer;">🚨 E-mail Ocorrências</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="templates" onclick="switchConfigSubTab('templates')" style="padding:7px 13px; border-radius:6px; border:1px solid #A7F3D0; background:#ECFDF5; color:#065F46; font-size:12.5px; font-weight:700; cursor:pointer;">📚 Fluxos Prontos</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="auditoria" onclick="switchConfigSubTab('auditoria')" style="padding:7px 13px; border-radius:6px; border:1px solid #CBD5E1; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; cursor:pointer;">📜 Auditoria</button>
         <button type="button" class="cfg-subtab-btn" data-cfg-tab="lixeira" onclick="switchConfigSubTab('lixeira')" style="padding:7px 13px; border-radius:6px; border:1px solid #FCA5A5; background:#FEF2F2; color:#991B1B; font-size:12.5px; font-weight:600; cursor:pointer;">🗑️ Lixeira (<span id="cfg-bin-count">0</span>)</button>
@@ -4164,6 +4166,26 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="sp-form-group" style="margin:0;">
             <label class="sp-form-label" for="cfg-streaming-webhook">Webhook Google Chat (Espaço Streaming - Gravações)</label>
             <input type="url" id="cfg-streaming-webhook" class="sp-form-input" placeholder="https://chat.googleapis.com/v1/spaces/.../messages?key=...">
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBABA 4.5: FLUXO E-MAIL AUTOMÁTICO PAINEL DE OCORRÊNCIAS -->
+      <div id="cfg-subpane-ocorrencias_email" class="cfg-subpane" style="display:none;">
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:15px; color:#0F172A;">🚨 Fluxo: E-mail Automático — Painel de Ocorrências (1:1 SharePoint)</h3>
+              <div style="font-size:12px; color:#64748B; margin-top:2px;">Dispara automaticamente o card HTML <b>"Nova Ocorrência Criada"</b> (com Praça, Veículo, Status, Tipo do Problema, Redmine, <b>Previsão de Resolução</b> e Ações Executadas) toda vez que uma ocorrência é registrada no portal.</div>
+            </div>
+            <button type="button" class="btn-action" style="background:#15803D; color:#fff; padding:7px 14px; font-size:12px;" onclick="triggerTestOcorrenciaEmail()">📧 Enviar E-mail de Teste</button>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:600; color:#1E293B; margin-bottom:12px;">
+            <input type="checkbox" id="cfg-oco-email-enabled" checked> Ativar disparo automático de e-mail ao cadastrar nova ocorrência
+          </label>
+          <div class="sp-form-group" style="margin:0;">
+            <label class="sp-form-label" for="cfg-oco-email-recipients">Destinatários / Lista de Distribuição (separados por vírgula — se vazio, envia para todos os usuários @ibope.com cadastrados em Permissões)</label>
+            <textarea id="cfg-oco-email-recipients" class="sp-form-input" rows="3" placeholder="Ex: suporte.captacao@ibope.com, cleber.goncalves@ibope.com, cassio.esteves@ibope.com"></textarea>
           </div>
         </div>
       </div>
@@ -4440,6 +4462,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="sp-form-group">
               <label class="sp-form-label">Ticket Redmine (Número)</label>
               <input type="text" id="new-oco-redmine" class="sp-form-input" placeholder="Ex: 9106">
+            </div>
+
+            <div class="sp-form-group">
+              <label class="sp-form-label">Previsão de Resolução (Prazo) *</label>
+              <input type="datetime-local" id="new-oco-previsao" class="sp-form-input" title="Data e hora prevista para resolução do incidente">
             </div>
 
             <div class="sp-form-group full-width" style="display: flex; flex-direction: row; align-items: center; gap: 10px; margin-top: 4px;">
@@ -5281,6 +5308,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       indicadoresChatWebhookUrl: "",
       indicadoresTeamsWebhookUrl: "",
       streamingChatWebhookUrl: "",
+      ocoEmailEnabled: true,
+      ocoEmailRecipients: "",
       customFlows: []
     };
     let SITE_CONFIG = { ...DEFAULT_SITE_CONFIG };
@@ -10397,18 +10426,30 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const acoes = document.getElementById("new-oco-acoes").value.trim() || "-";
       const area = document.getElementById("new-oco-area").value;
       const redmine = document.getElementById("new-oco-redmine").value.trim() || "";
+      const previsaoRaw = document.getElementById("new-oco-previsao")?.value || "";
+      let previsaoIso = "";
+      if (previsaoRaw) {
+        try {
+          previsaoIso = new Date(previsaoRaw).toISOString();
+        } catch (e) {
+          previsaoIso = previsaoRaw;
+        }
+      }
 
       if (!host) {
         showToast("Por favor informe o Host / Praça da ocorrência.", "warning");
         return;
       }
 
+      const activeIdent = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '' };
       const nowIso = new Date().toISOString();
       const newOco = {
         id: "oco_" + Date.now(),
         Status: status,
         Criado: nowIso,
+        CriadoPor: activeIdent.name || 'Equipe Captação',
         HostName: host,
+        Host: host,
         CS: cs,
         Veiculo: veiculo,
         Equipamento: equip,
@@ -10418,7 +10459,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         InformarOperacao: operacao,
         AcoesExecutadas: acoes,
         AreaResponsavel: area,
-        Redmine: redmine
+        Redmine: redmine,
+        PrevisaoResolucao: previsaoIso
       };
 
       allOcorrencias.unshift(newOco);
@@ -10431,10 +10473,41 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         console.warn("Erro ao salvar no localStorage:", e);
       }
 
+      if (typeof logPortalAuditEvent === 'function') {
+        logPortalAuditEvent('create_ocorrencia', 'Painel de Ocorrências', `${host} | ${veiculo} (${tipo}) [${status}]`);
+      }
+
+      // Enviar à nuvem (Google Apps Script) para gravar na planilha e disparar e-mail automático 1:1 SharePoint
+      const shouldSendEmail = SITE_CONFIG.ocoEmailEnabled !== false;
+      const recipientsCfg = (SITE_CONFIG.ocoEmailRecipients || '').trim();
+      try {
+        if (window.location.protocol !== 'file:') {
+          fetch(getGasApiUrl(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              resource: 'ocorrencias',
+              action: 'insert',
+              item: newOco,
+              sendEmail: shouldSendEmail,
+              recipients: recipientsCfg,
+              actorName: activeIdent.name || 'Equipe Captação',
+              actorEmail: activeIdent.email || ''
+            })
+          }).then(r => r.json()).then(res => {
+            if (res && res.email && res.email.sent) {
+              showToast(`📧 E-mail automático "Nova Ocorrência Criada" enviado para ${res.email.count || 1} destinatário(s)!`, "success");
+            }
+          }).catch(err => console.warn("Sync nuvem ocorrências:", err));
+        }
+      } catch (e) {}
+
       closeNewOcoModal();
       document.getElementById("form-new-oco").reset();
       renderOcorrenciasTable();
-      showToast(`✅ Ocorrência para '${host}' cadastrada com sucesso!`, "success");
+      showToast(shouldSendEmail
+        ? `✅ Ocorrência para '${host}' cadastrada e e-mail automático acionado!`
+        : `✅ Ocorrência para '${host}' cadastrada com sucesso!`, "success");
     }
 
     function toggleOcoGridEdit() {
@@ -10552,6 +10625,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           const acoesVal = o.AcoesExecutadas || '';
           const areaVal = o.AreaResponsavel || '';
           const redmineVal = o.Redmine ? String(o.Redmine).replace('.0', '').trim() : '';
+          const prevVal = o.PrevisaoResolucao ? formatSPDate(o.PrevisaoResolucao) : '';
 
           tr.innerHTML = `
             <td>
@@ -10585,6 +10659,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <td><div contenteditable="true" class="sp-grid-cell sp-grid-cell-wide" onblur="updateOcoField('${ocoId}', 'AcoesExecutadas', this.innerText.trim())">${acoesVal}</div></td>
             <td><div contenteditable="true" class="sp-grid-cell" onblur="updateOcoField('${ocoId}', 'AreaResponsavel', this.innerText.trim())">${areaVal}</div></td>
             <td class="td-center"><div contenteditable="true" class="sp-grid-cell" onblur="updateOcoField('${ocoId}', 'Redmine', this.innerText.trim())">${redmineVal}</div></td>
+            <td style="white-space: nowrap;"><div contenteditable="true" class="sp-grid-cell" onblur="updateOcoField('${ocoId}', 'PrevisaoResolucao', this.innerText.trim())" placeholder="DD/MM/AAAA HH:mm">${prevVal}</div></td>
           `;
           tbody.appendChild(tr);
           return;
@@ -10670,6 +10745,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           redmineHtml = `<a href="http://10.1.0.39/redmine/issues/${rNum}" target="_blank" class="sp-redmine-link">#${rNum}</a>`;
         }
 
+        // Previsão de Resolução
+        let prevHtml = '<span style="color:#94A3B8;">-</span>';
+        if (o.PrevisaoResolucao) {
+          const prevStr = formatSPDate(o.PrevisaoResolucao);
+          const prevMs = new Date(o.PrevisaoResolucao).getTime();
+          const isOverdue = !isNaN(prevMs) && prevMs < Date.now() && o.Status !== 'Concluído';
+          prevHtml = isOverdue
+            ? `<span style="color:#B91C1C; font-weight:700; background:#FEF2F2; border:1px solid #FECACA; padding:2px 7px; border-radius:4px; font-size:11.5px; white-space:nowrap;" title="Prazo vencido">🕒 ${prevStr}</span>`
+            : `<span style="color:#1E293B; font-weight:600; font-size:12px; white-space:nowrap;">🕒 ${prevStr}</span>`;
+        }
+
         tr.innerHTML = `
           <td>${statusBadge}</td>
           <td style="color: #64748B; font-size: 12px; white-space: nowrap;">${formatSPDate(o.Criado)}</td>
@@ -10684,6 +10770,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <td style="color: #334155; font-size: 12.5px; max-width: 320px;">${acoes}</td>
           <td>${areaBadge}</td>
           <td class="td-center">${redmineHtml}</td>
+          <td style="white-space: nowrap;">${prevHtml}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -12459,11 +12546,55 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           o.InformarOperacao ? 'Sim' : 'Não',
           o.AcoesExecutadas || '',
           o.AreaResponsavel || '',
-          o.Redmine || ''
+          o.Redmine || '',
+          o.PrevisaoResolucao ? formatSPDate(o.PrevisaoResolucao) : ''
         ]);
       });
       const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join(String.fromCharCode(13, 10));
       downloadCSV(csv, "painel_ocorrencias_sharepoint_completo.csv");
+    }
+
+    async function triggerTestOcorrenciaEmail() {
+      if (!requireOwnerAccess('Testar E-mail de Ocorrências')) return;
+      saveSiteConfigForm();
+      if (window.location.protocol === 'file:') {
+        showToast("ℹ️ Teste HTTP disponível no portal publicado (HTTPS).", "info");
+        return;
+      }
+      const ident = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Administrador', email: 'cleber.goncalves@ibope.com' };
+      showToast("⏳ Disparando e-mail de teste do Painel de Ocorrências...", "info");
+      try {
+        const resp = await fetch(getGasApiUrl(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            resource: 'ocorrencias',
+            action: 'test_ocorrencia_email',
+            recipients: (SITE_CONFIG.ocoEmailRecipients || ident.email || 'cleber.goncalves@ibope.com').trim(),
+            item: {
+              Host: 'Itumbiara / BRGO-IUB-TDT',
+              Veiculo: 'Band',
+              Status: 'Em andamento',
+              CriadoPor: ident.name || 'Equipe Captação',
+              TipoProblema: 'Sem sinal',
+              EmRecuperacao: 'Não',
+              GravacaoStreaming: 'Não',
+              AreaResponsavel: 'N1',
+              Redmine: '0',
+              PrevisaoResolucao: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
+              AcoesExecutadas: 'E-mail de teste automático disparado via Portal Suporte Captação (Google Sites).'
+            }
+          })
+        });
+        const j = await resp.json();
+        if (j && j.email && j.email.sent) {
+          showToast(`✅ E-mail de teste enviado para ${j.email.count || 1} destinatário(s)!`, "success");
+        } else {
+          showToast(`⚠️ Retorno Apps Script: ${(j && (j.message || (j.email && j.email.reason))) || 'verifique a implantação v7/v8'}`, "warning");
+        }
+      } catch (e) {
+        showToast("⚠️ Erro ao acionar Apps Script: " + e.message, "warning");
+      }
     }
 
     function exportPermsCSV() {
@@ -12678,6 +12809,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (elSlaTeams) elSlaTeams.value = SITE_CONFIG.slaTeamsWebhookUrl ?? '';
       if (elIndTeams) elIndTeams.value = SITE_CONFIG.indicadoresTeamsWebhookUrl ?? '';
       if (elStreamHook) elStreamHook.value = SITE_CONFIG.streamingChatWebhookUrl ?? '';
+      const elOcoMailEn = document.getElementById('cfg-oco-email-enabled');
+      const elOcoMailRec = document.getElementById('cfg-oco-email-recipients');
+      if (elOcoMailEn) elOcoMailEn.checked = SITE_CONFIG.ocoEmailEnabled !== false;
+      if (elOcoMailRec) elOcoMailRec.value = SITE_CONFIG.ocoEmailRecipients ?? '';
 
       renderCustomFlowTabs();
       renderFlowTemplatesGallery();
@@ -12771,6 +12906,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         indicadoresChatWebhookUrl: (document.getElementById('cfg-indicadores-webhook')?.value || '').trim(),
         indicadoresTeamsWebhookUrl: (document.getElementById('cfg-indicadores-teams-webhook')?.value || '').trim(),
         streamingChatWebhookUrl: (document.getElementById('cfg-streaming-webhook')?.value || '').trim(),
+        ocoEmailEnabled: Boolean(document.getElementById('cfg-oco-email-enabled')?.checked),
+        ocoEmailRecipients: (document.getElementById('cfg-oco-email-recipients')?.value || '').trim(),
         customFlows: Array.isArray(SITE_CONFIG.customFlows) ? SITE_CONFIG.customFlows : []
       };
       try {
@@ -15033,16 +15170,55 @@ def generate_portal():
         with open(hosts_path, "r", encoding="utf-8") as f:
             hosts_dict = json.load(f)
 
-    # Carregar Ocorrências Live Sincronizadas do SharePoint (1.000 Casos)
+    # Carregar Ocorrências Live Sincronizadas do SharePoint + mesclar Previsão de Resolução do Master JSON
     live_oco_path = resolve_config_path(base_dir, "painel_ocorrencias_clean_live.json")
     if os.path.exists(live_oco_path):
         with open(live_oco_path, "r", encoding="utf-8") as f:
             ocorrencias = json.load(f)
 
-    # Mesclar nome legível do Host em cada ocorrência
+    # Enriquecer com Previsão de Resolução (Previs_x00e3_o_x0020_de_x0020_Re) e registros recentes do sharepoint_portal_master_data.json
+    _md_oco_path = resolve_config_path(base_dir, "sharepoint_portal_master_data.json")
+    _md_oco_json = {}
+    if os.path.exists(_md_oco_path):
+        with open(_md_oco_path, "r", encoding="utf-8") as _fmd:
+            _md_oco_json = json.load(_fmd)
+    master_oco_items = ((_md_oco_json.get("lists") or {}).get("Painel de Ocorrências") or {}).get("items") or []
+    master_oco_by_id = {str(it.get("id") or ""): it for it in master_oco_items if it.get("id")}
+    seen_oco_ids = set()
     for o in ocorrencias:
+        oid = str(o.get("id") or "")
+        seen_oco_ids.add(oid)
         hid = str(o.get("hostLookupId") or "")
-        o["HostName"] = hosts_dict.get(hid) or hid or "-"
+        o["HostName"] = hosts_dict.get(hid) or o.get("HostName") or hid or "-"
+        m_it = master_oco_by_id.get(oid)
+        if m_it:
+            if not o.get("PrevisaoResolucao") and m_it.get("Previs_x00e3_o_x0020_de_x0020_Re"):
+                o["PrevisaoResolucao"] = m_it.get("Previs_x00e3_o_x0020_de_x0020_Re")
+            if not o.get("CriadoPor") and m_it.get("CriadoPor"):
+                o["CriadoPor"] = m_it.get("CriadoPor")
+    for m_it in master_oco_items:
+        oid = str(m_it.get("id") or "")
+        if oid and oid not in seen_oco_ids:
+            hid = str(m_it.get("hostLookupId") or "")
+            ocorrencias.insert(0, {
+                "id": oid,
+                "Status": m_it.get("Problema") or m_it.get("Status") or "Em andamento",
+                "Criado": m_it.get("Created") or m_it.get("Criado") or "",
+                "CriadoPor": m_it.get("CriadoPor") or "Equipe Captação",
+                "hostLookupId": hid,
+                "HostName": hosts_dict.get(hid) or hid or "-",
+                "CS": m_it.get("CS") or "-",
+                "Veiculo": m_it.get("Veiculoo") or m_it.get("Veiculo") or "-",
+                "Equipamento": m_it.get("Equipamento") or "-",
+                "TipoProblema": m_it.get("Problema0") or m_it.get("TipoProblema") or "-",
+                "EmRecuperacao": m_it.get("Emrecupera_x00e7__x00e3_o") or "Não",
+                "GravacaoStreaming": m_it.get("Graca_x00e7__x00e3_o_x0020_por_x") or "Não",
+                "InformarOperacao": bool(m_it.get("Informar_x0020_Opera_x00e7__x00e")),
+                "AcoesExecutadas": m_it.get("A_x00e7__x00f5_esexecutadas") or "-",
+                "AreaResponsavel": m_it.get("Area_x002f_Usuarioresponsavel") or "N1",
+                "Redmine": m_it.get("RedmineUser") or "",
+                "PrevisaoResolucao": m_it.get("Previs_x00e3_o_x0020_de_x0020_Re") or "",
+            })
 
     hospedeiros_json_str = json.dumps(hospedeiros, ensure_ascii=False)
     ocorrencias_json_str = json.dumps(ocorrencias, ensure_ascii=False)

@@ -643,6 +643,154 @@ function enviarEmailNotificacaoPermissao_(item, driveResult) {
   }
 }
 
+function formatOcorrenciaDateBR_(rawVal, ss) {
+  if (!rawVal) return "-";
+  const s = String(rawVal).trim();
+  if (!s || s === "-") return "-";
+  if (/^\d{2}\/\d{2}\/\d{4}/.test(s)) return s;
+  try {
+    const dt = new Date(s);
+    if (!isNaN(dt.getTime())) {
+      const tz = (ss && ss.getSpreadsheetTimeZone()) || "America/Sao_Paulo";
+      return Utilities.formatDate(dt, tz, "dd/MM/yyyy HH:mm");
+    }
+  } catch (e) {}
+  return s;
+}
+
+function enviarEmailNovaOcorrencia_(item, ss, cfg, explicitRecipients) {
+  const host = String(item.Host || item.HostName || "-").trim();
+  const veiculo = String(item.Veiculo || "Todos").trim();
+  const status = String(item.Status || "Em andamento").trim();
+  const criadoPor = String(item.CriadoPor || "Equipe Captação").trim();
+  const tipo = String(item.TipoProblema || "Sem sinal").trim();
+  const emRecup = String(item.EmRecuperacao || "Não").trim();
+  const gravStream = String(item.GravacaoStreaming || "Não").trim();
+  const resp = String(item.AreaResponsavel || "N1").trim();
+  const redmineNum = String(item.Redmine || "0").replace(/\.0$/, "").replace(/^#/, "").trim() || "0";
+  const previsao = formatOcorrenciaDateBR_(item.PrevisaoResolucao || item.Previs_x00e3_o_x0020_de_x0020_Re || "", ss);
+  const acoes = String(item.AcoesExecutadas || "-").trim();
+
+  // Resolver destinatários: 1) explícitos / Portal_Config; 2) lista RBAC (@ibope.com); 3) fallback ownerEmails
+  const rawList = String(explicitRecipients || (cfg && cfg.ocoEmailRecipients) || "").trim();
+  let emailSet = {};
+  if (rawList) {
+    rawList.split(/[,;\n]+/).forEach(e => {
+      const clean = String(e || "").trim().toLowerCase();
+      if (clean && clean.includes("@")) emailSet[clean] = true;
+    });
+  } else {
+    try {
+      const shPerm = ss.getSheetByName("Permissoes_RBAC");
+      if (shPerm && shPerm.getLastRow() > 1) {
+        const vals = shPerm.getRange(2, 1, shPerm.getLastRow() - 1, 3).getValues();
+        vals.forEach(r => {
+          const em = String(r[2] || "").trim().toLowerCase();
+          if (em && em.includes("@") && !em.includes("grupo")) emailSet[em] = true;
+        });
+      }
+    } catch (e) {}
+    const owners = String((cfg && cfg.ownerEmails) || "cleber.goncalves@ibope.com, cassio.esteves@ibope.com, vinicius.dantas@ibope.com").split(/[,;]+/);
+    owners.forEach(e => {
+      const clean = String(e || "").trim().toLowerCase();
+      if (clean && clean.includes("@")) emailSet[clean] = true;
+    });
+  }
+
+  const allEmails = Object.keys(emailSet);
+  if (allEmails.length === 0) {
+    return { sent: false, reason: "no_recipients" };
+  }
+
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const statusBg = status.toLowerCase().includes("conclu") ? "#166534" : (status.toLowerCase().includes("feedback") ? "#6D28D9" : "#856404");
+  const statusTxt = status.toLowerCase().includes("conclu") ? "#DCFCE7" : (status.toLowerCase().includes("feedback") ? "#EDE9FE" : "#FEF3C7");
+  const portalUrl = "https://kimsuportecaptacao.github.io/SuporteCaptacao_GoogleSites/";
+  const redmineUrl = redmineNum !== "0" ? ("http://10.1.0.39/redmine/issues/" + encodeURIComponent(redmineNum)) : portalUrl;
+
+  const subject = `Ocorrência - ${host} - Veículo (${veiculo}) [${status}]`;
+  const htmlBody = `
+    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:640px;margin:0 auto;background:#1E1E1E;color:#F1F5F9;border-radius:10px;overflow:hidden;border:1px solid #334155;">
+      <div style="background:#0B7A0B;color:#FFFFFF;padding:16px 22px;font-size:18px;font-weight:700;">
+        Nova Ocorrência Criada
+      </div>
+      <div style="padding:20px 22px;">
+        <div style="font-size:16px;font-weight:700;color:#FFFFFF;margin-bottom:10px;">
+          📺 ${esc(host)} | ${esc(veiculo)}
+        </div>
+        <div style="margin-bottom:12px;">
+          <span style="display:inline-block;background:${statusBg};color:${statusTxt};padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">
+            ${esc(status)}
+          </span>
+        </div>
+        <div style="font-size:13px;color:#CBD5E1;margin-bottom:16px;">
+          Criado por <b style="color:#FFFFFF;">${esc(criadoPor)}</b>
+        </div>
+
+        <div style="background:#3B4A41;color:#E2E8F0;padding:8px 12px;font-weight:700;font-size:13.5px;border-radius:4px 4px 0 0;">
+          📌 Informações do Incidente
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:18px;background:#262626;">
+          <tr style="border-bottom:1px solid #3F3F46;">
+            <td style="padding:9px 12px;color:#CBD5E1;width:44%;">Tipo do problema</td>
+            <td style="padding:9px 12px;color:#FFFFFF;font-weight:600;">${esc(tipo)}</td>
+          </tr>
+          <tr style="border-bottom:1px solid #3F3F46;">
+            <td style="padding:9px 12px;color:#CBD5E1;">Em recuperação</td>
+            <td style="padding:9px 12px;color:#FFFFFF;font-weight:600;">${esc(emRecup)}</td>
+          </tr>
+          <tr style="border-bottom:1px solid #3F3F46;">
+            <td style="padding:9px 12px;color:#CBD5E1;">Gravação por streaming</td>
+            <td style="padding:9px 12px;color:#FFFFFF;font-weight:600;">${esc(gravStream)}</td>
+          </tr>
+          <tr style="border-bottom:1px solid #3F3F46;">
+            <td style="padding:9px 12px;color:#CBD5E1;">Responsável</td>
+            <td style="padding:9px 12px;color:#FFFFFF;font-weight:600;">${esc(resp)}</td>
+          </tr>
+          <tr style="border-bottom:1px solid #3F3F46;">
+            <td style="padding:9px 12px;color:#CBD5E1;">Redmine</td>
+            <td style="padding:9px 12px;"><a href="${redmineUrl}" style="color:#A78BFA;font-weight:700;text-decoration:none;">🔗 #${esc(redmineNum)}</a></td>
+          </tr>
+          <tr>
+            <td style="padding:9px 12px;color:#CBD5E1;">Previsão de resolução</td>
+            <td style="padding:9px 12px;color:#FFFFFF;font-weight:700;">🕒 ${esc(previsao)}</td>
+          </tr>
+        </table>
+
+        <div style="background:#333F38;border:1px solid #4D6B53;border-radius:8px;padding:14px 16px;">
+          <div style="font-weight:700;color:#FFFFFF;margin-bottom:8px;font-size:13.5px;">🛠️ Ações executadas</div>
+          <div style="color:#E2E8F0;font-size:13.5px;line-height:1.5;white-space:pre-line;">${esc(acoes)}</div>
+        </div>
+
+        <div style="margin-top:16px;text-align:right;font-size:11.5px;color:#94A3B8;">
+          <a href="${portalUrl}" style="color:#60A5FA;text-decoration:none;">Abrir Portal Suporte Captação (Google Sites)</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const plainBody = `Nova Ocorrência Criada\n${host} | ${veiculo} [${status}]\nCriado por: ${criadoPor}\n\n` +
+    `Tipo do problema: ${tipo}\nEm recuperação: ${emRecup}\nGravação por streaming: ${gravStream}\n` +
+    `Responsável: ${resp}\nRedmine: #${redmineNum}\nPrevisão de resolução: ${previsao}\n\n` +
+    `Ações executadas:\n${acoes}\n\nPortal: ${portalUrl}`;
+
+  try {
+    const toAddr = allEmails[0];
+    const bccList = allEmails.slice(1, 50); // Google MailApp safety cap per single send
+    const mailOpts = {
+      to: toAddr,
+      subject: subject,
+      body: plainBody,
+      htmlBody: htmlBody
+    };
+    if (bccList.length > 0) mailOpts.bcc = bccList.join(",");
+    MailApp.sendEmail(mailOpts);
+    return { sent: true, count: Math.min(allEmails.length, 50), to: toAddr };
+  } catch (err) {
+    return { sent: false, error: String(err) };
+  }
+}
+
 function syncUserGoogleDrivePermissions(item, driveSyncHint, ssOverride) {
   const email = String((item && item.email) || (driveSyncHint && driveSyncHint.email) || "").trim().toLowerCase();
   if (!email || !email.includes("@") || email === "-") {
@@ -1738,7 +1886,7 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    // 2. Manipulação da Lista de Ocorrências (API REST para PowerShell / Cássio)
+    // 2. Manipulação da Lista de Ocorrências (API REST + E-mail Automático 1:1 SharePoint)
     if (data.resource === "ocorrencias") {
       let sheetOc = ss.getSheetByName("Painel de Ocorrências");
       if (!sheetOc) {
@@ -1747,21 +1895,33 @@ function doPost(e) {
           "ID", "Status", "Criado Em", "Host", "CS", "Veículo",
           "Equipamento", "Tipo de Problema", "Em Recuperação",
           "Gravação Streaming", "Informar Operação", "Ações Executadas",
-          "Área Responsável", "Redmine"
+          "Área Responsável", "Redmine", "Previsão de Resolução", "Criado Por"
         ]);
-        sheetOc.getRange(1, 1, 1, 14).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+        sheetOc.getRange(1, 1, 1, 16).setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
         sheetOc.setFrozenRows(1);
+      }
+
+      if (data.action === "test_ocorrencia_email") {
+        const cfg = loadPortalFlowConfig(ss);
+        const mailRes = enviarEmailNovaOcorrencia_(data.item || data, ss, cfg, data.recipients || "");
+        return ContentService.createTextOutput(JSON.stringify({
+          status: mailRes.sent ? "success" : "warning",
+          action: "test_ocorrencia_email",
+          email: mailRes
+        })).setMimeType(ContentService.MimeType.JSON);
       }
 
       if (data.action === "insert") {
         const item = data.item || data;
         const newId = String(item.id || sheetOc.getLastRow());
         const criadoEm = item.Criado || formatarDataBR(new Date(), ss);
+        const prevRes = item.PrevisaoResolucao || item.Previs_x00e3_o_x0020_de_x0020_Re || "";
+        const criadoPor = item.CriadoPor || data.actorName || "Equipe Captação";
         sheetOc.appendRow([
           newId,
           item.Status || "Em andamento",
           criadoEm,
-          item.Host || "-",
+          item.Host || item.HostName || "-",
           item.CS || "01",
           item.Veiculo || "Todos",
           item.Equipamento || "ATRIA",
@@ -1771,12 +1931,27 @@ function doPost(e) {
           item.InformarOperacao ? "SIM" : "NÃO",
           item.AcoesExecutadas || "-",
           item.AreaResponsavel || "N1",
-          item.Redmine || ""
+          item.Redmine || "",
+          prevRes,
+          criadoPor
         ]);
+        let mailRes = { sent: false, reason: "disabled" };
+        if (data.sendEmail !== false) {
+          const cfg = loadPortalFlowConfig(ss);
+          if (cfg.ocoEmailEnabled !== false) {
+            mailRes = enviarEmailNovaOcorrencia_(
+              Object.assign({}, item, { CriadoPor: criadoPor, PrevisaoResolucao: prevRes }),
+              ss,
+              cfg,
+              data.recipients || ""
+            );
+          }
+        }
         return ContentService.createTextOutput(JSON.stringify({
           status: "success",
           action: "insert",
           id: newId,
+          email: mailRes,
           message: "Ocorrência inserida com sucesso no Painel de Ocorrências do Google."
         })).setMimeType(ContentService.MimeType.JSON);
       }
@@ -1791,6 +1966,7 @@ function doPost(e) {
               const actualRow = rowIdx + 2;
               if (data.item.Status) sheetOc.getRange(actualRow, 2).setValue(data.item.Status);
               if (data.item.AcoesExecutadas) sheetOc.getRange(actualRow, 12).setValue(data.item.AcoesExecutadas);
+              if (data.item.PrevisaoResolucao) sheetOc.getRange(actualRow, 15).setValue(data.item.PrevisaoResolucao);
               updated = true;
               break;
             }

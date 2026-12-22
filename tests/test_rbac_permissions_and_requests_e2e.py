@@ -562,3 +562,58 @@ def test_grid_edit_save_dblclick_and_drive_docs_e2e():
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
 
+
+
+def test_ocorrencias_previsao_resolucao_and_email_config_e2e():
+    assert PORTAL_HTML.exists(), f"Arquivo não encontrado: {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset", wait_until="domcontentloaded")
+        page.wait_for_timeout(500)
+
+        # 1. Abrir Painel de Ocorrências e validar coluna Previsão de Resolução (14 colunas)
+        page.evaluate("() => showPane('ocorrencias', 'Painel de Ocorrências')")
+        page.wait_for_timeout(300)
+        headers = page.locator("#pane-ocorrencias thead th").all_inner_texts()
+        assert any("Previsão de Resolução" in h for h in headers), f"Coluna Previsão de Resolução ausente: {headers}"
+
+        # 2. Abrir modal + Novo, preencher Previsão de Resolução e salvar
+        page.evaluate("() => openNewOcoModal()")
+        page.wait_for_timeout(200)
+        assert page.locator("#new-oco-previsao").is_visible(), "Campo Previsão de Resolução deve aparecer no modal"
+        page.select_option("#new-oco-host", "Itumbiara")
+        page.select_option("#new-oco-veiculo", "BAND")
+        page.fill("#new-oco-redmine", "9999")
+        page.fill("#new-oco-previsao", "2026-12-23T21:00")
+        page.fill("#new-oco-acoes", "Teste automático E2E Previsão de Resolução")
+        page.locator("#form-new-oco button[type='submit']").click()
+        page.wait_for_timeout(300)
+
+        first_row = page.locator("#oco-table-body tr").first.inner_text()
+        assert "Itumbiara" in first_row and "23/12/2026" in first_row, f"Nova ocorrência com Previsão não apareceu no topo: {first_row}"
+
+        # 3. Validar subaba E-mail Ocorrências em DEV -> Config. do Site
+        page.evaluate("() => showPane('config_site', 'Config. do Site')")
+        page.wait_for_timeout(250)
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='ocorrencias_email']").click()
+        page.wait_for_timeout(150)
+        assert page.locator("#cfg-subpane-ocorrencias_email").is_visible()
+        page.fill("#cfg-oco-email-recipients", "suporte.captacao@ibope.com, cleber.goncalves@ibope.com")
+        page.locator("#pane-config_site .sp-btn-new").click()
+        page.wait_for_timeout(200)
+
+        page.reload()
+        page.wait_for_timeout(500)
+        page.evaluate("() => showPane('config_site', 'Config. do Site')")
+        page.wait_for_timeout(200)
+        page.locator("#cfg-flow-subtabs button[data-cfg-tab='ocorrencias_email']").click()
+        page.wait_for_timeout(150)
+        assert "suporte.captacao@ibope.com" in page.locator("#cfg-oco-email-recipients").input_value()
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()
