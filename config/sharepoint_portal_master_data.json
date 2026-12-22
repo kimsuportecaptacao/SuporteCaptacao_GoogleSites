@@ -897,8 +897,49 @@
           "type": "text"
         }
       ],
-      "items_count": 826,
+      "items_count": 827,
       "items": [
+        {
+          "Title": "Timeline de Tarefas",
+          "Praca": "Rondonópolis",
+          "Veiculo": "Todos",
+          "Redmine": "9908",
+          "DataInicio": "2026-12-22T19:00:48Z",
+          "TituloTarefa": "Rondonópolis - Bateria Nobreak não está segurando carga",
+          "RedmineStatus": "Novo",
+          "AreaRequisitante": "Suporte Captação N1",
+          "Autor": "Marcelo Fialho",
+          "Atualizacao": "22/12/2026 16:00",
+          "Projeto": "Suporte Captação - Tarefas Internas",
+          "TempoLider": "",
+          "TempoTotalTratativa": "",
+          "DiasCorridos": "",
+          "FinaisSemana": "",
+          "DiasUteis": "",
+          "HorasPrimeiraFase": "",
+          "Prazo24h": "",
+          "MesReferencia": "Dezembro",
+          "Ano": "2026",
+          "ViolacaoSLA48h": false,
+          "ViolacaoSLAPendente": false,
+          "TempoPendente": "",
+          "AtualizacaoDataAuxiliar": "2026-12-22T19:00:48Z",
+          "id": "1213",
+          "ContentType": "Item",
+          "Modified": "2026-12-22T19:15:10Z",
+          "Created": "2026-12-22T19:15:10Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "50",
+          "AppEditorLookupId": "50",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Timeline de Tarefas",
+          "AnoReferencia": "2026",
+          "Modificado": "2026-12-22T19:15:10Z",
+          "Criado": "2026-12-22T19:15:10Z"
+        },
         {
           "Title": "Timeline de Tarefas",
           "Praca": "Tangará da Serra",
@@ -41624,8 +41665,8 @@
           "Criado": "2026-03-19T05:41:06Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-22T14:30:10Z",
-      "last_sync_utc": "2026-12-22T14:32:16.524686+00:00"
+      "lastModifiedDateTime": "2026-12-22T19:15:10Z",
+      "last_sync_utc": "2026-12-22T19:20:37.315276+00:00"
     },
     "Programação de eventos - Streaming": {
       "displayName": "Programação de eventos - Streaming",
@@ -318909,9 +318950,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-22T18:31:44Z",
+          "Atualizacao": "2026-12-22T19:17:32Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-22T18:31:46Z",
+          "Modified": "2026-12-22T19:17:33Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -318923,7 +318964,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-22T18:31:46Z",
+          "Modificado": "2026-12-22T19:17:33Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -318945,9 +318986,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-22T18:48:18Z",
+          "Atualizacao": "2026-12-22T19:17:32Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-22T18:49:02Z",
+          "Modified": "2026-12-22T19:17:34Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -318959,7 +319000,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-22T18:49:02Z",
+          "Modificado": "2026-12-22T19:17:34Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -319557,9 +319598,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://cast.radiu.live:9300/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-22T18:55:36Z",
+          "Atualizacao": "2026-12-22T19:14:36Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-22T18:55:39Z",
+          "Modified": "2026-12-22T19:14:39Z",
           "id": "47774",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:14Z",
@@ -319571,7 +319612,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Itapoan FM",
-          "Modificado": "2026-12-22T18:55:39Z",
+          "Modificado": "2026-12-22T19:14:39Z",
           "Criado": "2026-10-31T09:09:14Z"
         },
         {
@@ -319692,7 +319733,7 @@
           "TunerID": -1.0,
           "QualidadeSinal": 0.0,
           "ForcaSinal": 0.0,
-          "StatusTuner": "Connected with tuner. READY TO WORK.",
+          "StatusTuner": "Launching tuner...",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
           "GravandoMP4": "Não",
@@ -319701,9 +319742,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "https://player-ne10-radiojornal-app.stream.uol.com.br/live/radiojornalrecifeapp_lsd.m3u8",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-22T19:07:49Z",
+          "Atualizacao": "2026-12-22T19:14:36Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-22T19:07:52Z",
+          "Modified": "2026-12-22T19:14:40Z",
           "id": "47031",
           "ContentType": "Item",
           "Created": "2026-10-31T08:21:59Z",
@@ -319715,7 +319756,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rádio Jornal AM",
-          "Modificado": "2026-12-22T19:07:52Z",
+          "Modificado": "2026-12-22T19:14:40Z",
           "Criado": "2026-10-31T08:21:59Z"
         },
         {
@@ -319881,9 +319922,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://8577.brasilstream.com.br/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-22T18:55:36Z",
+          "Atualizacao": "2026-12-22T19:14:36Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-22T18:55:40Z",
+          "Modified": "2026-12-22T19:14:40Z",
           "id": "47070",
           "ContentType": "Item",
           "Created": "2026-10-31T08:27:27Z",
@@ -319895,7 +319936,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Laser FM",
-          "Modificado": "2026-12-22T18:55:40Z",
+          "Modificado": "2026-12-22T19:14:40Z",
           "Criado": "2026-10-31T08:27:27Z"
         },
         {
@@ -338187,8 +338228,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-22T19:07:55Z",
-      "last_sync_utc": "2026-12-22T19:14:13.462697+00:00"
+      "lastModifiedDateTime": "2026-12-22T19:14:41Z",
+      "last_sync_utc": "2026-12-22T19:20:34.228726+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
