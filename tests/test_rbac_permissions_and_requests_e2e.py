@@ -617,3 +617,113 @@ def test_ocorrencias_previsao_resolucao_and_email_config_e2e():
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
+
+
+def test_sobreaviso_and_metas_gestao_rbac_e2e():
+    assert PORTAL_HTML.exists(), f"Arquivo não encontrado: {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset", wait_until="domcontentloaded")
+        page.wait_for_timeout(500)
+
+        # 1. Menu Administração deve conter ambas as novas páginas
+        page.locator(".sp-menu-btn", has_text="Administração").click()
+        page.wait_for_timeout(150)
+        assert page.locator(".sp-dropdown-link", has_text="Gerador de Sobreaviso RH").count() >= 1
+        assert page.locator(".sp-dropdown-link", has_text="Gerenciamento de Metas (Workday)").count() >= 1
+
+        # 2. Abrir Gerador de Sobreaviso RH como Admin
+        page.evaluate("() => showPane('sobreaviso-gen', '⚡ Gerador de Sobreaviso RH')")
+        page.wait_for_timeout(300)
+        assert page.locator("#pane-sobreaviso-gen.active").count() == 1
+        assert page.locator("#sa-summary-tbody tr").count() == 5, "Deve listar os 5 colaboradores oficiais do Sobreaviso"
+
+        # Adicionar dia extra manual e validar recálculo
+        page.locator("#btn-sa-add-manual").click()
+        page.wait_for_timeout(150)
+        page.select_option("#sa-manual-colab", "Cleber")
+        page.fill("#sa-manual-date", "2026-12-25")
+        page.fill("#sa-manual-desc", "Plantão Natal E2E")
+        page.locator("#modal-sa-add-day button[type='submit']").click()
+        page.wait_for_timeout(250)
+        det_txt = page.locator("#sa-details-tbody").inner_text()
+        assert "25/12/2026" in det_txt and "Natal" in det_txt, f"Dia manual de Natal não apareceu: {det_txt[:200]}"
+        assert int(page.locator("#sa-kpi-dias").inner_text().strip()) >= 1
+
+        # 3. Abrir Gerenciamento de Metas (Workday) como Admin
+        page.evaluate("() => showPane('metas-gestao', '🎯 Gerenciamento de Metas (Workday)')")
+        page.wait_for_timeout(300)
+        assert page.locator("#pane-metas-gestao.active").count() == 1
+        assert "META-01" in page.locator("#mg-goals-container").inner_text(), "Meta seed META-01 deve aparecer"
+
+        # Criar nova meta via modal
+        page.locator("#btn-meta-new").click()
+        page.wait_for_timeout(150)
+        page.fill("#mf-code", "META-99")
+        page.fill("#mf-title", "Automação 100% Relatórios NOC")
+        page.fill("#mf-what", "Garantir entrega automática de relatórios com zero falhas.")
+        page.fill("#mf-how", "Validar pipelines\nMonitorar SLAs")
+        page.locator(".mf-assignee-chk").first.check()
+        page.locator("#form-meta-crud button[type='submit']").click()
+        page.wait_for_timeout(250)
+        assert "META-99" in page.locator("#mg-goals-container").inner_text()
+
+        # Check-in mensal + Evidência Semântica + Calibração + Relatório Workday
+        page.locator("#mg-goals-container button", has_text="Check-in").first.click()
+        page.wait_for_timeout(150)
+        page.fill("#mc-summary", "Evolução E2E concluída com sucesso.")
+        page.locator("#modal-meta-checkin button[type='submit']").click()
+        page.wait_for_timeout(200)
+
+        page.locator("#mg-goals-container button", has_text="Evidência").first.click()
+        page.wait_for_timeout(150)
+        page.fill("#me-title", "Relatório KPI Perdas Gravações")
+        page.fill("#me-text", "Resultados de perda de gravações e automação relatórios NOC validados.")
+        page.locator("#modal-meta-evidence button[type='submit']").click()
+        page.wait_for_timeout(200)
+        assert "Relatório KPI Perdas Gravações" in page.locator("#mg-goals-container").inner_text()
+
+        page.locator("#btn-metas-tab-calibracao").click()
+        page.wait_for_timeout(200)
+        assert page.locator("#mg-calib-content").is_visible()
+        page.locator("#mg-calib-individual-wrap input[type='number']").first.fill("4.5")
+        page.locator("#mg-calib-individual-wrap button", has_text="Salvar").first.click()
+        page.wait_for_timeout(200)
+        assert "4.5" in page.locator("#mg-calib-individual-wrap").inner_text()
+
+        page.locator("#metas-gestao-subtabs button[data-metas-tab='relatorio']").click()
+        page.wait_for_timeout(200)
+        assert "atingiu" in page.locator("#mg-workday-report-wrap").inner_text()
+
+        # 4. Validar RBAC: escopos presentes na matriz de Permissões e bloqueio para usuário Sem Acesso
+        page.evaluate("() => showPane('permissoes', 'Permissões')")
+        page.wait_for_timeout(200)
+        page.evaluate("() => openEditPermModal('maria.matos@ibope.com')")
+        page.wait_for_timeout(200)
+        assert page.locator("#perm-scope-matrix-body [data-scope-item='sobreaviso-gen']").count() == 1
+        assert page.locator("#perm-scope-matrix-body [data-scope-item='metas-gestao']").count() == 1
+        page.locator("#perm-scope-matrix-body [data-scope-item='sobreaviso-gen'] select").select_option("none")
+        page.locator("#perm-scope-matrix-body [data-scope-item='metas-gestao'] select").select_option("read")
+        page.locator("#btn-save-perm-submit").click()
+        page.wait_for_timeout(200)
+
+        page.select_option("#user-role-select", "perm:maria.matos@ibope.com")
+        page.wait_for_timeout(200)
+        # Sobreaviso = none -> bloqueado (tela de solicitação de acesso)
+        page.evaluate("() => showPane('sobreaviso-gen', '⚡ Gerador de Sobreaviso RH')")
+        page.wait_for_timeout(200)
+        assert page.locator("#pane-access-denied.active").count() == 1, "Usuário sem acesso não pode abrir Sobreaviso"
+
+        # Metas = read -> abre em somente leitura, sem botão + Nova Meta e sem Calibração
+        page.evaluate("() => showPane('metas-gestao', '🎯 Gerenciamento de Metas (Workday)')")
+        page.wait_for_timeout(200)
+        assert page.locator("#pane-metas-gestao.active").count() == 1
+        assert not page.locator("#btn-meta-new").is_visible(), "Usuário somente Leitura não pode ver + Nova Meta"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()

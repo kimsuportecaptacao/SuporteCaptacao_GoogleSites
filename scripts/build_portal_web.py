@@ -2286,6 +2286,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       outline: none;
     }
   </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 </head>
 <body>
 
@@ -2379,7 +2381,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <button type="button" class="sp-menu-btn" onclick="toggleDropdown(this, event)">Administração <span class="sp-caret">⌵</span></button>
           <div class="sp-dropdown-menu">
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('escala', '💼 Escala de Trabalho 2026', event)">💼 Escala de Trabalho 2026</a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('sobreaviso-gen', '⚡ Gerador de Sobreaviso RH', event)">⚡ Gerador de Sobreaviso RH</a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('drive_escala', '📁 Arquivos da Escala (Drive)', event)">📁 Arquivos da Escala (Drive)</a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('metas-gestao', '🎯 Gerenciamento de Metas (Workday)', event)">🎯 Gerenciamento de Metas (Workday)</a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('metas', '🎯 Metas & OKRs da Equipe', event)">🎯 Metas & OKRs da Equipe <span class="item-count-badge">8</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('contratos', '📝 Controle de Contratos Parceiros', event)">📝 Controle de Contratos Parceiros <span class="item-count-badge">114</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('fornecedores', '🏢 Avaliação Técnica de Fornecedores', event)">🏢 Avaliação Técnica de Fornecedores <span class="item-count-badge">13</span></a>
@@ -4249,6 +4253,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
 
+__SOBREAVISO_AND_METAS_HTML__
   </main>
 
   <!-- MODAL DE PROCEDIMENTOS -->
@@ -5103,7 +5108,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       { id: 'doctecnicos',         groupId: 'documentos_grp',    label: '📡 Documentos Técnicos (PayTV)' },
       // Administração
       { id: 'escala',              groupId: 'administracao_grp', label: '💼 Escala de Trabalho 2026' },
+      { id: 'sobreaviso-gen',      groupId: 'administracao_grp', label: '⚡ Gerador de Sobreaviso RH' },
       { id: 'drive_escala',        groupId: 'administracao_grp', label: '📁 Arquivos da Escala (Drive)' },
+      { id: 'metas-gestao',        groupId: 'administracao_grp', label: '🎯 Gerenciamento de Metas (Workday)' },
       { id: 'metas',               groupId: 'administracao_grp', label: '🎯 Metas & OKRs da Equipe' },
       { id: 'contratos',           groupId: 'administracao_grp', label: '📝 Controle de Contratos Parceiros' },
       { id: 'fornecedores',        groupId: 'administracao_grp', label: '🏢 Avaliação Técnica de Fornecedores' },
@@ -9142,6 +9149,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       else if (paneId === 'hosts') renderHostsTable();
       else if (paneId === 'remoto') renderRdpTable();
       else if (paneId === 'escala') renderEscalaTable();
+      else if (paneId === 'sobreaviso-gen' && typeof initSobreavisoGenPane === 'function') initSobreavisoGenPane();
+      else if (paneId === 'metas-gestao' && typeof renderMetasGestaoPane === 'function') renderMetasGestaoPane();
 
       document.querySelectorAll('.tab-link').forEach(btn => {
         if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes("'" + paneId + "'")) {
@@ -14061,6 +14070,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         if (genRes && genRes.status === 'success' && Array.isArray(genRes.items)) {
           genRes.items.forEach(entry => {
+            if (entry.listName === 'Gestao_Metas_IBOPE' && entry.item && entry.item.payload) {
+              try {
+                localStorage.setItem('sp_metas_gestao_v1', JSON.stringify(entry.item.payload));
+                if (currentActivePaneId === 'metas-gestao' && typeof renderMetasGestaoPane === 'function') renderMetasGestaoPane();
+              } catch (e) {}
+              return;
+            }
             const listObj = SP_MASTER_DATA && SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[entry.listName];
             if (!listObj || !Array.isArray(listObj.items)) return;
             const idx = listObj.items.findIndex(it => String(it.id) === String(entry.itemId));
@@ -14143,6 +14159,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.sendChatAgendaFromModal = sendChatAgendaFromModal;
     window.openNewHospedeiroModal = openNewHospedeiroModal;
     window.closeNewHospedeiroModal = closeNewHospedeiroModal;
+__SOBREAVISO_AND_METAS_JS__
     window.saveNewHospedeiro = saveNewHospedeiro;
     window.toggleHospGridEdit = toggleHospGridEdit;
     window.updateHospField = updateHospField;
@@ -15450,7 +15467,16 @@ def generate_portal():
         for p in all_permissions:
             writer.writerow([p["name"], p["type"], p["email"], p["sp_role"], p["google_role"], p["cargo"], p["scope"]])
 
+    from portal_sobreaviso_metas_module import (
+        extract_sobreaviso_data,
+        SOBREAVISO_AND_METAS_HTML,
+        SOBREAVISO_AND_METAS_JS,
+    )
+    sa_prebuilt_json = json.dumps(extract_sobreaviso_data(base_dir, master_data), ensure_ascii=False)
+
     html_content = HTML_TEMPLATE
+    html_content = html_content.replace("__SOBREAVISO_AND_METAS_HTML__", SOBREAVISO_AND_METAS_HTML)
+    html_content = html_content.replace("__SOBREAVISO_AND_METAS_JS__", SOBREAVISO_AND_METAS_JS.replace("__SOBREAVISO_PREBUILT_JSON__", sa_prebuilt_json))
     html_content = html_content.replace("__EVENTS_JSON__", events_json_str)
     html_content = html_content.replace("__HOSPEDEIROS_JSON__", hospedeiros_json_str)
     html_content = html_content.replace("__OCORRENCIAS_JSON__", ocorrencias_json_str)

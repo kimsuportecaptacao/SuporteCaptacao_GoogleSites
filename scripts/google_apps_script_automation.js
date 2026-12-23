@@ -527,7 +527,7 @@ function applyDriveAccessToEntity_(entity, email, targetRole) {
 const PORTAL_SCOPE_LABELS_PT = {
   procedimentos: "Procedimentos N1", documentos: "Documentos Compartilhados", capacitacao: "Ficha de Capacitação",
   tratativa: "Tratativa de Problemas de Captação", doctecnicos: "Documentos Técnicos (PayTV)",
-  escala: "Escala de Trabalho 2026", drive_escala: "Arquivos da Escala (Drive)", metas: "Metas & OKRs da Equipe",
+  escala: "Escala de Trabalho 2026", "sobreaviso-gen": "Gerador de Sobreaviso RH", drive_escala: "Arquivos da Escala (Drive)", "metas-gestao": "Gerenciamento de Metas (Workday)", metas: "Metas & OKRs da Equipe",
   contratos: "Controle de Contratos Parceiros", fornecedores: "Avaliação Técnica de Fornecedores",
   solicitacoes: "Solicitações de Acesso", projetos: "Projetos & Iniciativas",
   redmine: "Redmine (Chamados & Demandas)", sla: "SLA de Atendimento", dashboard: "Dashboard & Indicadores",
