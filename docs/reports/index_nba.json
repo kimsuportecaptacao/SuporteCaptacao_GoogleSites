@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:35:58Z",
+  "updated_at": "2026-12-23T14:36:21Z",
   "items_count": 390,
   "items": [
     {
@@ -1738,8 +1738,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2059297,
-      "lastModifiedDateTime": "2026-12-23T13:31:58Z",
+      "size": 11462,
+      "lastModifiedDateTime": "2026-12-23T14:36:16Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MEM_at_NOP_20261221.pdf",
       "childCount": null,
@@ -1750,8 +1750,8 @@
         "Partida": "Memphis Grizzlies @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Memphis Grizzlies 102 x 90 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -1759,7 +1759,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "21/12/2026 22:00",
@@ -1768,8 +1768,8 @@
         "Partida": "Memphis Grizzlies @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Memphis Grizzlies 102 x 90 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -1777,7 +1777,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
