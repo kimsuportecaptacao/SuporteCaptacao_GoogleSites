@@ -88217,9 +88217,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-23T20:11:29Z",
+          "Atualizacao": "2026-12-23T20:43:58Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-23T20:11:30Z",
+          "Modified": "2026-12-23T20:44:00Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -88231,7 +88231,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-23T20:11:30Z",
+          "Modificado": "2026-12-23T20:44:00Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -88931,15 +88931,15 @@
           "StatusTuner": "Connected with tuner. WORKING.",
           "VideoCongelado": "Não",
           "AudioMudo": "Não",
-          "GravandoMP4": "⚠️ Travado (29m sem Mídia)",
+          "GravandoMP4": "Sim (~10h rest)",
           "IDHost": 230.0,
           "IDCS": 3.0,
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#03)",
-          "Atualizacao": "2026-12-23T20:29:07Z",
+          "Atualizacao": "2026-12-23T20:43:58Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#03)",
-          "Modified": "2026-12-23T20:31:16Z",
+          "Modified": "2026-12-23T20:44:07Z",
           "id": "150489",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -88951,7 +88951,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Bandeirantes",
-          "Modificado": "2026-12-23T20:31:16Z",
+          "Modificado": "2026-12-23T20:44:07Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -107459,8 +107459,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-23T20:38:31Z",
-      "last_sync_utc": "2026-12-23T20:39:42.486295+00:00"
+      "lastModifiedDateTime": "2026-12-23T20:44:07Z",
+      "last_sync_utc": "2026-12-23T20:45:39.344586+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
