@@ -320254,9 +320254,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-23T01:11:01Z",
+          "Atualizacao": "2026-12-23T01:32:38Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-23T01:11:03Z",
+          "Modified": "2026-12-23T01:32:40Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -320268,7 +320268,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-23T01:11:03Z",
+          "Modificado": "2026-12-23T01:32:40Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -339532,8 +339532,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-23T01:26:57Z",
-      "last_sync_utc": "2026-12-23T01:27:14.123332+00:00"
+      "lastModifiedDateTime": "2026-12-23T01:32:40Z",
+      "last_sync_utc": "2026-12-23T01:33:20.627054+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
