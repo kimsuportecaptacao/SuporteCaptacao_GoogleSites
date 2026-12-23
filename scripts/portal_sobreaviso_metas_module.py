@@ -79,27 +79,22 @@ def extract_sobreaviso_data(base_dir: str, master_data: dict) -> dict:
                     v = ws.cell(r, c).value
                     return v if v is not None else merged_vals.get((r, c))
 
-                # Detectar linha de dias
+                # Detectar linha de dias (linha com >=10 inteiros 1..31 contendo 1 e 2 — evita confundir com 'Dias da Semana')
                 day_row = 4
                 for r in range(1, min(12, ws.max_row + 1)):
-                    a_txt = str(cell_val(r, 1) or "").strip().lower()
-                    b_txt = str(cell_val(r, 2) or "").strip().lower()
-                    if "dias" in a_txt or "dias" in b_txt:
-                        day_row = r
-                        break
                     ints = []
-                    for c in range(3, min(16, ws.max_column + 1)):
+                    for c in range(1, min(40, ws.max_column + 1)):
                         v = cell_val(r, c)
-                        if isinstance(v, (int, float)) and 1 <= int(v) <= 31:
+                        if isinstance(v, (int, float)) and not isinstance(v, bool) and 1 <= int(v) <= 31:
                             ints.append(int(v))
-                    if len(ints) >= 5 and 1 in ints:
+                    if len(ints) >= 10 and 1 in ints and 2 in ints:
                         day_row = r
                         break
 
                 col_to_day = {}
                 for c in range(1, min(46, ws.max_column + 1)):
                     v = cell_val(day_row, c)
-                    if isinstance(v, (int, float)) and 1 <= int(v) <= 31:
+                    if isinstance(v, (int, float)) and not isinstance(v, bool) and 1 <= int(v) <= 31:
                         col_to_day[c] = int(v)
 
                 # Detectar linha de sobreaviso
@@ -157,7 +152,7 @@ SOBREAVISO_AND_METAS_HTML = """
     <div id="pane-sobreaviso-gen" class="pane-container">
       <div class="sp-command-bar">
         <div class="sp-command-left">
-          <button type="button" class="sp-btn-new" id="btn-sa-calc" onclick="runSobreavisoPreview()" title="Recalcular dias, feriados, jogos extras e horas">
+          <button type="button" class="sp-btn-new" id="btn-sa-calc" onclick="runSobreavisoPreview(true)" title="Recalcular dias, feriados, jogos extras e horas">
             <span>⚡</span> Calcular &amp; Pré-visualizar
           </button>
           <button type="button" class="sp-btn-cmd" id="btn-sa-download" onclick="downloadSobreavisoRH()" style="background:#15803D;color:#FFFFFF;border-color:#15803D;font-weight:700;" title="Gerar planilha oficial RH (.xlsx individual ou .zip da equipe)">
@@ -843,7 +838,7 @@ SOBREAVISO_AND_METAS_JS = r"""
       return { mes, ano, colabFilter, resumo, detalhes, totalDiasAll, totalExtrasAll, totalHorasAll };
     }
 
-    function runSobreavisoPreview() {
+    function runSobreavisoPreview(userTriggered = false) {
       const mes = document.getElementById("sa-mes")?.value || "Dezembro";
       const ano = parseInt(document.getElementById("sa-ano")?.value || "2026", 10) || 2026;
       const colab = document.getElementById("sa-colab")?.value || "TODOS";
@@ -864,6 +859,16 @@ SOBREAVISO_AND_METAS_JS = r"""
       if (elD) elD.innerText = res.totalDiasAll;
       if (elE) elE.innerText = res.totalExtrasAll;
       if (elH) elH.innerText = `${Number(res.totalHorasAll.toFixed(1))}h`;
+
+      if (userTriggered) {
+        const kpiBox = document.getElementById("sa-kpis");
+        if (kpiBox) {
+          kpiBox.style.transition = "transform 0.15s ease";
+          kpiBox.style.transform = "scale(1.01)";
+          setTimeout(() => { kpiBox.style.transform = "scale(1)"; }, 180);
+        }
+        showToast(`⚡ Sobreaviso recalculado (${mes}/${ano}): ${ativos} colaborador(es), ${res.totalDiasAll} dias (${res.totalExtrasAll} jogos extras) → ${Number(res.totalHorasAll.toFixed(1))}h a pagar!`, "success");
+      }
 
       const sTbody = document.getElementById("sa-summary-tbody");
       if (sTbody) {
@@ -1140,8 +1145,12 @@ SOBREAVISO_AND_METAS_JS = r"""
           if (!mesMatch) return;
           let dayRow = 4, saRow = 25;
           for (let r = 1; r <= Math.min(12, ws.rowCount); r++) {
-            const a = String(ws.getRow(r).getCell(1).value || "").toLowerCase();
-            if (a.includes("dias")) { dayRow = r; break; }
+            const ints = [];
+            for (let c = 1; c <= Math.min(40, ws.columnCount); c++) {
+              const v = Number(ws.getRow(r).getCell(c).value);
+              if (Number.isInteger(v) && v >= 1 && v <= 31) ints.push(v);
+            }
+            if (ints.length >= 10 && ints.includes(1) && ints.includes(2)) { dayRow = r; break; }
           }
           for (let r = 15; r <= Math.min(40, ws.rowCount); r++) {
             const a = String(ws.getRow(r).getCell(1).value || "").toLowerCase();
@@ -1198,8 +1207,30 @@ SOBREAVISO_AND_METAS_JS = r"""
     // MÓDULO 2: GERENCIAMENTO DE METAS (PADRÃO WORKDAY + CALIBRAÇÃO 1-5)
     // =========================================================================
     const METAS_STORE_KEY = "sp_metas_gestao_v1";
+    const METAS_MANAGER_EMAILS = new Set(["cleber.goncalves@ibope.com", "luiz.lemos@ibope.com"]);
     const MG_STOPWORDS = new Set(["para","com","sem","por","dos","das","nos","nas","uma","uns","umas","que","como","mais","menos","sobre","entre","pela","pelo","este","esta","esse","essa","isso","aqui","onde","quando","porque","muito","cada","todos","todas","outro","outra","apos","antes","ate","desde","junto","base","meio","atraves","seus","suas","nossos","nossas"]);
     let currentMetasGestaoTab = "metas";
+
+    function isMetasManager() {
+      const ident = typeof resolveActiveIdentity === "function" ? resolveActiveIdentity() : { email: "", baseLevel: "owner", isOwner: true };
+      const em = String(ident.email || "").trim().toLowerCase();
+      if (em) return METAS_MANAGER_EMAILS.has(em);
+      // Sessão padrão admin local (Cleber) sem ?user= específico
+      const selVal = String(document.getElementById("user-role-select")?.value || "").toLowerCase();
+      if (selVal === "admin" || selVal === "" || selVal.includes("cleber.goncalves") || selVal.includes("luiz.lemos")) return true;
+      return false;
+    }
+
+    function doesAssignmentBelongToUser(asg, ident) {
+      const em = String((ident && ident.email) || "").trim().toLowerCase();
+      const uName = String((ident && ident.name) || "").trim().toLowerCase();
+      const asgEm = String((asg && asg.username) || "").trim().toLowerCase();
+      const asgName = String((asg && asg.name) || "").trim().toLowerCase();
+      if (em && asgEm === em) return true;
+      if (em && asgEm && em.split("@")[0] === asgEm.split("@")[0]) return true;
+      if (uName && asgName && (asgName === uName || asgName.includes(uName) || uName.includes(asgName))) return true;
+      return false;
+    }
 
     function buildSeedMetasState() {
       const nowIso = new Date().toISOString();
@@ -1323,36 +1354,45 @@ SOBREAVISO_AND_METAS_JS = r"""
 
     function renderMetasGestaoPane() {
       const state = loadMetasState();
-      const isOwner = typeof isCurrentUserOwner === "function" ? isCurrentUserOwner() : true;
-      const canWrite = typeof canUserWrite === "function" ? canUserWrite("metas-gestao") : isOwner;
+      const isMgr = isMetasManager();
+      const canWrite = isMgr;
       const ident = typeof resolveActiveIdentity === "function" ? resolveActiveIdentity() : { name: "Administrador", email: "cleber.goncalves@ibope.com" };
 
       const btnNew = document.getElementById("btn-meta-new");
       if (btnNew) btnNew.style.display = canWrite ? "inline-flex" : "none";
+      const btnCalibTab = document.getElementById("btn-metas-tab-calibracao");
+      if (btnCalibTab) btnCalibTab.style.display = isMgr ? "inline-block" : "none";
+      if (!isMgr && currentMetasGestaoTab === "calibracao") {
+        currentMetasGestaoTab = "metas";
+        switchMetasGestaoTab("metas");
+        return;
+      }
 
-      // Popular filtro de colaboradores
+      // Popular filtro de colaboradores (visível APENAS para Cleber Gonçalves e Luiz Lemos)
       const selColab = document.getElementById("mg-filter-colab");
       if (selColab) {
-        const prev = selColab.value;
-        const colabs = getMetasEligibleCollaborators();
-        selColab.innerHTML = `<option value="">Colaborador: Todos</option>` + colabs.map(c => `<option value="${c.email}">${c.name}</option>`).join("");
-        if (prev) selColab.value = prev;
+        selColab.style.display = isMgr ? "inline-block" : "none";
+        if (isMgr) {
+          const prev = selColab.value;
+          const colabs = getMetasEligibleCollaborators();
+          selColab.innerHTML = `<option value="">Colaborador: Todos</option>` + colabs.map(c => `<option value="${c.email}">${c.name}</option>`).join("");
+          if (prev) selColab.value = prev;
+        } else {
+          selColab.value = "";
+        }
       }
 
       if (currentMetasGestaoTab === "calibracao") {
-        renderMetasCalibracaoTab(state, isOwner);
-        return;
-      }
-      if (currentMetasGestaoTab === "relatorio") {
-        renderMetasWorkdayTab(state, isOwner);
-        return;
+        renderMetasCalibracaoTab(state, isMgr);
+      } else if (currentMetasGestaoTab === "relatorio") {
+        renderMetasWorkdayTab(state, isMgr, ident);
       }
 
       const q = (document.getElementById("mg-filter-q")?.value || "").toLowerCase().trim();
       const fYear = document.getElementById("mg-filter-year")?.value || "";
       const fType = document.getElementById("mg-filter-type")?.value || "";
       const fStatus = document.getElementById("mg-filter-status")?.value || "";
-      const fColab = (document.getElementById("mg-filter-colab")?.value || "").toLowerCase();
+      const fColab = isMgr ? (document.getElementById("mg-filter-colab")?.value || "").toLowerCase() : "";
 
       const goalById = {};
       state.goals.forEach(g => { goalById[g.id] = g; });
@@ -1360,7 +1400,7 @@ SOBREAVISO_AND_METAS_JS = r"""
       const filtered = state.assignments.filter(asg => {
         const g = goalById[asg.goal_id];
         if (!g) return false;
-        if (!isOwner && ident.email && String(asg.username || "").toLowerCase() !== ident.email.toLowerCase()) return false;
+        if (!isMgr && !doesAssignmentBelongToUser(asg, ident)) return false;
         if (fYear && String(g.cycle_year) !== String(fYear)) return false;
         if (fType && g.goal_type !== fType) return false;
         if (fStatus && asg.status !== fStatus) return false;
@@ -1416,7 +1456,7 @@ SOBREAVISO_AND_METAS_JS = r"""
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
               <span style="background:${evBg};color:${evColor};padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">${effStatus.toUpperCase()}</span>
-              ${isOwner ? `<button type="button" class="sp-btn-cmd" style="padding:2px 7px;font-size:11px;color:#15803D;" onclick="overrideMetaEvidence('${asg.id}','${ev.id}','aprovada')">✓</button>
+              ${isMgr ? `<button type="button" class="sp-btn-cmd" style="padding:2px 7px;font-size:11px;color:#15803D;" onclick="overrideMetaEvidence('${asg.id}','${ev.id}','aprovada')">✓</button>
               <button type="button" class="sp-btn-cmd" style="padding:2px 7px;font-size:11px;color:#DC2626;" onclick="overrideMetaEvidence('${asg.id}','${ev.id}','recusada')">✕</button>` : ""}
             </div>
           </div>`;
@@ -1792,20 +1832,25 @@ SOBREAVISO_AND_METAS_JS = r"""
       showToast(`✅ Calibração (${sc}) salva e Nota Final recalculada!`, "success");
     }
 
-    function renderMetasWorkdayTab(state, isOwner) {
+    function renderMetasWorkdayTab(state, isMgr, ident) {
       const goalById = {};
       state.goals.forEach(g => { goalById[g.id] = g; });
       const wrap = document.getElementById("mg-workday-report-wrap");
       if (!wrap) return;
+      const visibleAssignments = isMgr ? state.assignments : state.assignments.filter(a => doesAssignmentBelongToUser(a, ident));
       const byUser = {};
-      state.assignments.forEach(a => {
+      visibleAssignments.forEach(a => {
         if (!byUser[a.username]) byUser[a.username] = { name: a.name, items: [] };
         byUser[a.username].items.push(a);
       });
+      if (Object.keys(byUser).length === 0) {
+        wrap.innerHTML = `<div style="color:#64748B;font-size:13px;padding:12px;">Nenhuma meta atribuída ao seu usuário neste ciclo.</div>`;
+        return;
+      }
       wrap.innerHTML = Object.keys(byUser).map(em => {
         const u = byUser[em];
         const avg = (u.items.reduce((s, a) => s + (Number(a.progress_pct) || 0), 0) / Math.max(1, u.items.length)).toFixed(1);
-        const finalSc = isOwner ? calcWeightedFinalScore(u.items, goalById) : null;
+        const finalSc = isMgr ? calcWeightedFinalScore(u.items, goalById) : null;
         return `<div style="border:1px solid #E2E8F0;border-radius:8px;padding:12px;margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <b>👤 ${u.name} (${em})</b>
@@ -1826,19 +1871,21 @@ SOBREAVISO_AND_METAS_JS = r"""
 
     function exportMetasWorkdayCSV() {
       const state = loadMetasState();
-      const isOwner = typeof isCurrentUserOwner === "function" ? isCurrentUserOwner() : true;
+      const isMgr = isMetasManager();
+      const ident = typeof resolveActiveIdentity === "function" ? resolveActiveIdentity() : { name: "", email: "" };
+      const visibleAssignments = isMgr ? state.assignments : state.assignments.filter(a => doesAssignmentBelongToUser(a, ident));
       const goalById = {};
       state.goals.forEach(g => { goalById[g.id] = g; });
       const headers = ["Colaborador", "E-mail", "Ciclo", "Código", "Meta", "Tipo", "Peso (%)", "Previsão", "Progresso (%)", "Status", "Evidências Validadas", "Resumo Executivo (Workday)"];
-      if (isOwner) headers.push("Nota Meta (1-5)");
+      if (isMgr) headers.push("Nota Meta (1-5)");
       const rows = [headers];
-      state.assignments.forEach(a => {
+      visibleAssignments.forEach(a => {
         const g = goalById[a.goal_id] || {};
         const appr = (a.evidences || []).filter(e => (e.manager_override || e.ai_status) === "aprovada").length;
         const pend = (a.evidences || []).length - appr;
         const execSummary = `${a.name} atingiu ${a.progress_pct}% na meta '${g.title || ""}'. Último registro: ${a.last_update_summary || "-"} Evidências validadas: ${appr} (pendentes/recusadas: ${pend}).`;
         const row = [a.name, a.username, g.cycle_year || "", g.code || "", g.title || "", g.goal_type || "", g.weight || 0, g.due_date || "", a.progress_pct || 0, a.status || "", appr, execSummary];
-        if (isOwner) row.push(a.calibration ? a.calibration.score : "");
+        if (isMgr) row.push(a.calibration ? a.calibration.score : "");
         rows.push(row);
       });
       const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(";")).join("\r\n");

@@ -637,13 +637,22 @@ def test_sobreaviso_and_metas_gestao_rbac_e2e():
         assert page.locator(".sp-dropdown-link", has_text="Gerador de Sobreaviso RH").count() >= 1
         assert page.locator(".sp-dropdown-link", has_text="Gerenciamento de Metas (Workday)").count() >= 1
 
-        # 2. Abrir Gerador de Sobreaviso RH como Admin
+        # 2. Abrir Gerador de Sobreaviso RH como Admin e validar Escala Regular real (Novembro = >=30 dias)
         page.evaluate("() => showPane('sobreaviso-gen', '⚡ Gerador de Sobreaviso RH')")
         page.wait_for_timeout(300)
         assert page.locator("#pane-sobreaviso-gen.active").count() == 1
         assert page.locator("#sa-summary-tbody tr").count() == 5, "Deve listar os 5 colaboradores oficiais do Sobreaviso"
+        page.select_option("#sa-mes", "Novembro")
+        page.wait_for_timeout(200)
+        page.locator("#btn-sa-calc").click()
+        page.wait_for_timeout(250)
+        nov_dias = int(page.locator("#sa-kpi-dias").inner_text().strip())
+        assert nov_dias >= 30, f"Novembro 2026 deve ter >=30 dias vindos da Escala 2026, obtido {nov_dias}"
+        assert "Escala Regular" in page.locator("#sa-details-tbody").inner_text(), "Deve exibir dias de Escala Regular"
 
-        # Adicionar dia extra manual e validar recálculo
+        # Voltar para Dezembro, adicionar dia extra manual e validar recálculo
+        page.select_option("#sa-mes", "Dezembro")
+        page.wait_for_timeout(200)
         page.locator("#btn-sa-add-manual").click()
         page.wait_for_timeout(150)
         page.select_option("#sa-manual-colab", "Cleber")
@@ -724,6 +733,19 @@ def test_sobreaviso_and_metas_gestao_rbac_e2e():
         page.wait_for_timeout(200)
         assert page.locator("#pane-metas-gestao.active").count() == 1
         assert not page.locator("#btn-meta-new").is_visible(), "Usuário somente Leitura não pode ver + Nova Meta"
+        assert not page.locator("#btn-metas-tab-calibracao").is_visible(), "Calibração deve ficar oculta para não-gestores de metas"
+        assert not page.locator("#mg-filter-colab").is_visible(), "Filtro de colaboradores deve ficar oculto para não-gestores de metas"
+
+        # 5. Validar regra estrita: mesmo outro Owner (ex: Vinicius Dantas) só vê SUAS próprias metas (somente Cleber e Luiz Lemos veem todos)
+        page.select_option("#user-role-select", "perm:vinicius.dantas@ibope.com")
+        page.wait_for_timeout(200)
+        page.evaluate("() => showPane('metas-gestao', '🎯 Gerenciamento de Metas (Workday)')")
+        page.wait_for_timeout(250)
+        vin_txt = page.locator("#mg-goals-container").inner_text()
+        assert "Vinicius Dantas" in vin_txt, "Vinicius deve ver sua própria meta"
+        assert "Marcos Antonio" not in vin_txt and "Marcelo Pereira" not in vin_txt, f"Vinicius não pode ver metas de colegas: {vin_txt[:200]}"
+        assert not page.locator("#btn-metas-tab-calibracao").is_visible(), "Calibração é exclusiva de Cleber e Luiz Lemos"
+        assert not page.locator("#mg-filter-colab").is_visible(), "Filtro de colegas deve ficar oculto para Vinicius"
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()

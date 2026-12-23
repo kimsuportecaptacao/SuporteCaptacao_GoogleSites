@@ -15379,11 +15379,8 @@ administrative session:i:1
 
       if (currentMetasGestaoTab === "calibracao") {
         renderMetasCalibracaoTab(state, isMgr);
-        return;
-      }
-      if (currentMetasGestaoTab === "relatorio") {
+      } else if (currentMetasGestaoTab === "relatorio") {
         renderMetasWorkdayTab(state, isMgr, ident);
-        return;
       }
 
       const q = (document.getElementById("mg-filter-q")?.value || "").toLowerCase().trim();
