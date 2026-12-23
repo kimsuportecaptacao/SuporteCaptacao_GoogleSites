@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:21:17Z",
+  "updated_at": "2026-12-23T14:21:54Z",
   "items_count": 390,
   "items": [
     {
@@ -2842,8 +2842,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1534575,
-      "lastModifiedDateTime": "2026-12-23T13:58:35Z",
+      "size": 11465,
+      "lastModifiedDateTime": "2026-12-23T14:21:34Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAL_at_MIN_20261218.pdf",
       "childCount": null,
@@ -2854,8 +2854,8 @@
         "Partida": "Los Angeles Lakers @ Minnesota Timberwolves",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Los Angeles Lakers 131 x 116 Minnesota Timberwolves",
         "Criado_Por": "svc.captacao",
@@ -2863,7 +2863,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 22:00",
@@ -2872,8 +2872,8 @@
         "Partida": "Los Angeles Lakers @ Minnesota Timberwolves",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Los Angeles Lakers 131 x 116 Minnesota Timberwolves",
         "Criado_Por": "svc.captacao",
@@ -2881,7 +2881,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
