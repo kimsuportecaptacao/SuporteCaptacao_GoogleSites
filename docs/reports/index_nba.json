@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:21:54Z",
+  "updated_at": "2026-12-23T14:22:18Z",
   "items_count": 390,
   "items": [
     {
@@ -2794,8 +2794,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2060086,
-      "lastModifiedDateTime": "2026-12-23T13:51:32Z",
+      "size": 11456,
+      "lastModifiedDateTime": "2026-12-23T14:22:12Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAC_at_NOP_20261218.pdf",
       "childCount": null,
@@ -2806,8 +2806,8 @@
         "Partida": "Sacramento Kings @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Sacramento Kings 123 x 112 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -2815,7 +2815,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 22:00",
@@ -2824,8 +2824,8 @@
         "Partida": "Sacramento Kings @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Sacramento Kings 123 x 112 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -2833,7 +2833,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
