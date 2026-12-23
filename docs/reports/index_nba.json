@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:30:19Z",
+  "updated_at": "2026-12-23T14:30:43Z",
   "items_count": 390,
   "items": [
     {
@@ -2122,8 +2122,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2345856,
-      "lastModifiedDateTime": "2026-12-23T13:44:06Z",
+      "size": 11461,
+      "lastModifiedDateTime": "2026-12-23T14:30:37Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_GSW_at_MIL_20261220.pdf",
       "childCount": null,
@@ -2134,8 +2134,8 @@
         "Partida": "Golden State Warriors @ Milwaukee Bucks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Golden State Warriors 116 x 101 Milwaukee Bucks",
         "Criado_Por": "svc.captacao",
@@ -2143,7 +2143,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "20/12/2026 22:00",
@@ -2152,8 +2152,8 @@
         "Partida": "Golden State Warriors @ Milwaukee Bucks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Golden State Warriors 116 x 101 Milwaukee Bucks",
         "Criado_Por": "svc.captacao",
@@ -2161,7 +2161,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
