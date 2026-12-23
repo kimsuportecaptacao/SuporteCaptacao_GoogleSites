@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:15:11Z",
+  "updated_at": "2026-12-23T14:15:35Z",
   "items_count": 390,
   "items": [
     {
@@ -3274,8 +3274,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2725048,
-      "lastModifiedDateTime": "2026-12-23T13:52:34Z",
+      "size": 11467,
+      "lastModifiedDateTime": "2026-12-23T14:15:29Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_CHA_20261218.pdf",
       "childCount": null,
@@ -3286,8 +3286,8 @@
         "Partida": "Oklahoma City Thunder @ Charlotte Hornets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Oklahoma City Thunder 109 x 121 Charlotte Hornets",
         "Criado_Por": "svc.captacao",
@@ -3295,7 +3295,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:00",
@@ -3304,8 +3304,8 @@
         "Partida": "Oklahoma City Thunder @ Charlotte Hornets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Oklahoma City Thunder 109 x 121 Charlotte Hornets",
         "Criado_Por": "svc.captacao",
@@ -3313,7 +3313,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
