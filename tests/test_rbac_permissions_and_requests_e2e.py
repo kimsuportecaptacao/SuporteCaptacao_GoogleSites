@@ -749,3 +749,80 @@ def test_sobreaviso_and_metas_gestao_rbac_e2e():
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
+
+
+def test_ocorrencias_redmine_links_email_on_close_and_drive_dragdrop_rbac_e2e():
+    assert PORTAL_HTML.exists(), f"Portal não encontrado: {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+        page.goto(PORTAL_HTML.as_uri() + "?user=reset", wait_until="domcontentloaded")
+        page.wait_for_timeout(500)
+
+        # 1. Painel de Ocorrências: coluna Redmine NÃO pode conter nomes de pessoas; somente #numero clicável ou '-'
+        page.evaluate("() => showPane('ocorrencias', 'Painel de Ocorrências')")
+        page.wait_for_timeout(300)
+        redmine_cells = page.evaluate("""() => {
+            return Array.from(document.querySelectorAll('#oco-table-body tr')).slice(0, 40).map(tr => {
+                const td = tr.querySelectorAll('td')[12];
+                const a = td ? td.querySelector('a') : null;
+                return { text: td ? td.innerText.trim() : '', href: a ? a.getAttribute('href') : '' };
+            });
+        }""")
+        assert len(redmine_cells) > 0
+        for c in redmine_cells:
+            assert c["text"] == "-" or (c["text"].startswith("#") and c["text"][1:].isdigit()), f"Valor inválido na coluna Redmine: {c}"
+            if c["text"].startswith("#"):
+                assert "redmine/issues/" in c["href"], f"Link Redmine ausente: {c}"
+
+        # 2. Encerramento rápido deve acionar alerta de encerramento (eventType = closed)
+        page.evaluate("""() => {
+            window.__ocoNotifyCalls = [];
+            const orig = notifyOcorrenciaCloudAndEmail;
+            window.notifyOcorrenciaCloudAndEmail = function(o, a, ev) {
+                window.__ocoNotifyCalls.push({ action: a, eventType: ev, status: o && o.Status });
+                return orig(o, a, ev);
+            };
+        }""")
+        page.locator("#oco-table-body tr").first.locator(".sp-badge").first.click()
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-quick-close-oco").is_visible()
+        page.locator("#modal-quick-close-oco button[type='submit']").click()
+        page.wait_for_timeout(250)
+        calls = page.evaluate("() => window.__ocoNotifyCalls")
+        assert any(c["eventType"] == "closed" for c in calls), f"Encerramento não acionou e-mail: {calls}"
+
+        # 3. Drag-and-Drop em biblioteca de documentos respeitando RBAC (Com Escrita vs Somente Leitura)
+        page.evaluate("() => showPane('drive_escala', '📁 Arquivos da Escala (Drive)')")
+        page.wait_for_timeout(300)
+        assert page.locator("#pane-drive-viewer.active").count() == 1
+        # Simular drop direto no #pane-drive-viewer (área da tabela) como Admin (tem Escrita)
+        page.evaluate("""() => {
+            const dt = new DataTransfer();
+            dt.items.add(new File(['teste drag drop'], 'Teste_DragDrop_E2E.txt', { type: 'text/plain' }));
+            const ev = new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt });
+            document.getElementById('pane-drive-viewer').dispatchEvent(ev);
+        }""")
+        page.wait_for_timeout(350)
+        assert "Teste_DragDrop_E2E.txt" in page.locator("#drive-viewer-tbody").inner_text(), "Drag-and-drop no #pane-drive-viewer falhou para usuário com Escrita"
+
+        # Trocar para Maria Simone (Somente Leitura em drive_escala) -> drop deve ser bloqueado
+        page.select_option("#user-role-select", "perm:maria.matos@ibope.com")
+        page.wait_for_timeout(200)
+        page.evaluate("() => showPane('drive_escala', '📁 Arquivos da Escala (Drive)')")
+        page.wait_for_timeout(250)
+        page.evaluate("""() => {
+            const dt = new DataTransfer();
+            dt.items.add(new File(['bloqueado'], 'Bloqueado_ReadOnly.txt', { type: 'text/plain' }));
+            const ev = new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt });
+            document.getElementById('pane-drive-viewer').dispatchEvent(ev);
+        }""")
+        page.wait_for_timeout(250)
+        assert "Bloqueado_ReadOnly.txt" not in page.locator("#drive-viewer-tbody").inner_text(), "Usuário somente Leitura não pode fazer upload por drag-and-drop"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()

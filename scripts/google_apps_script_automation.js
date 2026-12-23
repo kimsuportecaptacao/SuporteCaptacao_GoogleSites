@@ -658,16 +658,19 @@ function formatOcorrenciaDateBR_(rawVal, ss) {
   return s;
 }
 
-function enviarEmailNovaOcorrencia_(item, ss, cfg, explicitRecipients) {
+function enviarEmailNovaOcorrencia_(item, ss, cfg, explicitRecipients, eventType) {
+  const evKind = String(eventType || "created").toLowerCase().trim();
   const host = String(item.Host || item.HostName || "-").trim();
   const veiculo = String(item.Veiculo || "Todos").trim();
   const status = String(item.Status || "Em andamento").trim();
-  const criadoPor = String(item.CriadoPor || "Equipe Captação").trim();
+  const actorLabel = evKind === "created" ? "Criado por" : (evKind === "closed" ? "Encerrado por" : "Atualizado por");
+  const actorName = String(item.ModificadoPor || item.CriadoPor || "Equipe Captação").trim();
   const tipo = String(item.TipoProblema || "Sem sinal").trim();
   const emRecup = String(item.EmRecuperacao || "Não").trim();
   const gravStream = String(item.GravacaoStreaming || "Não").trim();
   const resp = String(item.AreaResponsavel || "N1").trim();
-  const redmineNum = String(item.Redmine || "0").replace(/\.0$/, "").replace(/^#/, "").trim() || "0";
+  const rawRed = String(item.Redmine || "0").replace(/\.0$/, "").replace(/^#/, "").trim();
+  const redmineNum = /^\d+$/.test(rawRed) ? rawRed : "0";
   const previsao = formatOcorrenciaDateBR_(item.PrevisaoResolucao || item.Previs_x00e3_o_x0020_de_x0020_Re || "", ss);
   const acoes = String(item.AcoesExecutadas || "-").trim();
 
@@ -708,11 +711,14 @@ function enviarEmailNovaOcorrencia_(item, ss, cfg, explicitRecipients) {
   const portalUrl = "https://kimsuportecaptacao.github.io/SuporteCaptacao_GoogleSites/";
   const redmineUrl = redmineNum !== "0" ? ("http://10.1.0.39/redmine/issues/" + encodeURIComponent(redmineNum)) : portalUrl;
 
-  const subject = `Ocorrência - ${host} - Veículo (${veiculo}) [${status}]`;
+  const headerBg = evKind === "closed" ? "#166534" : (evKind === "updated" ? "#0078D4" : "#0B7A0B");
+  const headerTitle = evKind === "closed" ? "Ocorrência Encerrada (Concluído)" : (evKind === "updated" ? "Ocorrência Atualizada" : "Nova Ocorrência Criada");
+  const subjPrefix = evKind === "closed" ? "Encerramento de Ocorrência" : (evKind === "updated" ? "Atualização de Ocorrência" : "Ocorrência");
+  const subject = `${subjPrefix} - ${host} - Veículo (${veiculo}) [${status}]`;
   const htmlBody = `
     <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:640px;margin:0 auto;background:#1E1E1E;color:#F1F5F9;border-radius:10px;overflow:hidden;border:1px solid #334155;">
-      <div style="background:#0B7A0B;color:#FFFFFF;padding:16px 22px;font-size:18px;font-weight:700;">
-        Nova Ocorrência Criada
+      <div style="background:${headerBg};color:#FFFFFF;padding:16px 22px;font-size:18px;font-weight:700;">
+        ${headerTitle}
       </div>
       <div style="padding:20px 22px;">
         <div style="font-size:16px;font-weight:700;color:#FFFFFF;margin-bottom:10px;">
@@ -724,7 +730,7 @@ function enviarEmailNovaOcorrencia_(item, ss, cfg, explicitRecipients) {
           </span>
         </div>
         <div style="font-size:13px;color:#CBD5E1;margin-bottom:16px;">
-          Criado por <b style="color:#FFFFFF;">${esc(criadoPor)}</b>
+          ${actorLabel} <b style="color:#FFFFFF;">${esc(actorName)}</b>
         </div>
 
         <div style="background:#3B4A41;color:#E2E8F0;padding:8px 12px;font-weight:700;font-size:13.5px;border-radius:4px 4px 0 0;">
@@ -769,7 +775,7 @@ function enviarEmailNovaOcorrencia_(item, ss, cfg, explicitRecipients) {
     </div>
   `;
 
-  const plainBody = `Nova Ocorrência Criada\n${host} | ${veiculo} [${status}]\nCriado por: ${criadoPor}\n\n` +
+  const plainBody = `${headerTitle}\n${host} | ${veiculo} [${status}]\n${actorLabel}: ${actorName}\n\n` +
     `Tipo do problema: ${tipo}\nEm recuperação: ${emRecup}\nGravação por streaming: ${gravStream}\n` +
     `Responsável: ${resp}\nRedmine: #${redmineNum}\nPrevisão de resolução: ${previsao}\n\n` +
     `Ações executadas:\n${acoes}\n\nPortal: ${portalUrl}`;
@@ -1959,23 +1965,41 @@ function doPost(e) {
       if (data.action === "update" && data.id) {
         const lastR = sheetOc.getLastRow();
         let updated = false;
+        const itemUp = data.item || {};
         if (lastR > 1) {
           const ids = sheetOc.getRange(2, 1, lastR - 1, 1).getValues();
           for (let rowIdx = 0; rowIdx < ids.length; rowIdx++) {
             if (String(ids[rowIdx][0]) === String(data.id)) {
               const actualRow = rowIdx + 2;
-              if (data.item.Status) sheetOc.getRange(actualRow, 2).setValue(data.item.Status);
-              if (data.item.AcoesExecutadas) sheetOc.getRange(actualRow, 12).setValue(data.item.AcoesExecutadas);
-              if (data.item.PrevisaoResolucao) sheetOc.getRange(actualRow, 15).setValue(data.item.PrevisaoResolucao);
+              if (itemUp.Status) sheetOc.getRange(actualRow, 2).setValue(itemUp.Status);
+              if (itemUp.AcoesExecutadas) sheetOc.getRange(actualRow, 12).setValue(itemUp.AcoesExecutadas);
+              if (itemUp.AreaResponsavel) sheetOc.getRange(actualRow, 13).setValue(itemUp.AreaResponsavel);
+              if (itemUp.Redmine) sheetOc.getRange(actualRow, 14).setValue(itemUp.Redmine);
+              if (itemUp.PrevisaoResolucao) sheetOc.getRange(actualRow, 15).setValue(itemUp.PrevisaoResolucao);
               updated = true;
               break;
             }
           }
         }
+        let mailRes = { sent: false, reason: "disabled" };
+        if (data.sendEmail !== false) {
+          const cfg = loadPortalFlowConfig(ss);
+          if (cfg.ocoEmailEnabled !== false) {
+            const evType = data.eventType || (String(itemUp.Status || "").toLowerCase().includes("conclu") ? "closed" : "updated");
+            mailRes = enviarEmailNovaOcorrencia_(
+              Object.assign({}, itemUp, { ModificadoPor: itemUp.ModificadoPor || data.actorName || "Equipe Captação" }),
+              ss,
+              cfg,
+              data.recipients || "",
+              evType
+            );
+          }
+        }
         return ContentService.createTextOutput(JSON.stringify({
           status: updated ? "success" : "not_found",
           id: data.id,
-          updated: updated
+          updated: updated,
+          email: mailRes
         })).setMimeType(ContentService.MimeType.JSON);
       }
     }

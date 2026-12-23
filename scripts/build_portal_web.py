@@ -3557,7 +3557,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
 
     <!-- SUBMENU 1: VISUALIZADOR UNIFICADO DE BIBLIOTECAS DE DOCUMENTOS (SHAREPOINT DRIVES 1:1) -->
-    <div id="pane-drive-viewer" class="pane-container">
+    <div id="pane-drive-viewer" class="pane-container" ondragover="handleDriveDragOver(event)" ondragleave="handleDriveDragLeave(event)" ondrop="handleDriveDrop(event)">
       <div class="sp-command-bar">
         <div class="sp-command-left">
           <button class="sp-btn-new" onclick="openNewDriveFileModal()"><span>+</span> Novo</button>
@@ -8171,7 +8171,7 @@ __SOBREAVISO_AND_METAS_HTML__
     }
 
     function triggerDriveFileUpload() {
-      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Fazer Upload de Arquivo', currentActivePaneId)) return;
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess(currentActivePaneId, 'Fazer Upload de Arquivo')) return;
       const inp = document.getElementById('drive-upload-input');
       if (inp) {
         inp.value = '';
@@ -8189,7 +8189,9 @@ __SOBREAVISO_AND_METAS_HTML__
 
     function handleDriveDragOver(event) {
       if (event) { event.preventDefault(); event.stopPropagation(); }
-      if (typeof canUserWrite === 'function' && !canUserWrite(currentActivePaneId)) return;
+      const canW = typeof canUserWrite === 'function' ? canUserWrite(currentActivePaneId) : true;
+      if (event && event.dataTransfer) event.dataTransfer.dropEffect = canW ? 'copy' : 'none';
+      if (!canW) return;
       const dz = document.getElementById('drive-upload-dropzone');
       if (dz) {
         dz.style.background = '#DBEAFE';
@@ -8213,7 +8215,7 @@ __SOBREAVISO_AND_METAS_HTML__
     function handleDriveDrop(event) {
       if (event) { event.preventDefault(); event.stopPropagation(); }
       handleDriveDragLeave(event);
-      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Fazer Upload de Arquivo', currentActivePaneId)) return;
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess(currentActivePaneId, 'Fazer Upload de Arquivo')) return;
       const files = event && event.dataTransfer && event.dataTransfer.files ? Array.from(event.dataTransfer.files) : [];
       if (files.length > 0) processDriveUploadedFiles(files);
     }
@@ -8269,7 +8271,7 @@ __SOBREAVISO_AND_METAS_HTML__
 
     async function processDriveUploadedFiles(files) {
       if (!files || files.length === 0) return;
-      if (typeof requireWriteAccess === 'function' && !requireWriteAccess('Fazer Upload de Arquivo', currentActivePaneId)) return;
+      if (typeof requireWriteAccess === 'function' && !requireWriteAccess(currentActivePaneId, 'Fazer Upload de Arquivo')) return;
       if (!Array.isArray(driveBreadcrumbs) || driveBreadcrumbs.length === 0) return;
 
       const curLevel = driveBreadcrumbs[driveBreadcrumbs.length - 1];
@@ -9582,7 +9584,19 @@ __SOBREAVISO_AND_METAS_HTML__
         if (icon) icon.innerText = "田";
         if (txt) txt.innerText = "Editar no modo de exibição de grade";
         if (alertBox) alertBox.style.display = "none";
-        showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        if (typeof dirtyOcoIdsForEmail !== 'undefined' && dirtyOcoIdsForEmail.size > 0) {
+          Array.from(dirtyOcoIdsForEmail).forEach(oid => {
+            const editedItem = allOcorrencias.find(o => String(o.id || o.Criado) === String(oid));
+            if (editedItem && typeof notifyOcorrenciaCloudAndEmail === 'function') {
+              const evType = String(editedItem.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+              notifyOcorrenciaCloudAndEmail(editedItem, 'update', evType);
+            }
+          });
+          dirtyOcoIdsForEmail.clear();
+          showToast("Modo de exibição de grade finalizado. Alterações salvas e alertas por e-mail acionados!", "success");
+        } else {
+          showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        }
       }
       renderTable();
     }
@@ -10238,7 +10252,19 @@ __SOBREAVISO_AND_METAS_HTML__
         if (icon) icon.innerText = "田";
         if (txt) txt.innerText = "Editar no modo de exibição de grade";
         if (alertBox) alertBox.style.display = "none";
-        showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        if (typeof dirtyOcoIdsForEmail !== 'undefined' && dirtyOcoIdsForEmail.size > 0) {
+          Array.from(dirtyOcoIdsForEmail).forEach(oid => {
+            const editedItem = allOcorrencias.find(o => String(o.id || o.Criado) === String(oid));
+            if (editedItem && typeof notifyOcorrenciaCloudAndEmail === 'function') {
+              const evType = String(editedItem.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+              notifyOcorrenciaCloudAndEmail(editedItem, 'update', evType);
+            }
+          });
+          dirtyOcoIdsForEmail.clear();
+          showToast("Modo de exibição de grade finalizado. Alterações salvas e alertas por e-mail acionados!", "success");
+        } else {
+          showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        }
       }
       renderHospedeirosTable();
     }
@@ -10541,7 +10567,19 @@ __SOBREAVISO_AND_METAS_HTML__
         if (icon) icon.innerText = "田";
         if (txt) txt.innerText = "Editar no modo de exibição de grade";
         if (alertBox) alertBox.style.display = "none";
-        showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        if (typeof dirtyOcoIdsForEmail !== 'undefined' && dirtyOcoIdsForEmail.size > 0) {
+          Array.from(dirtyOcoIdsForEmail).forEach(oid => {
+            const editedItem = allOcorrencias.find(o => String(o.id || o.Criado) === String(oid));
+            if (editedItem && typeof notifyOcorrenciaCloudAndEmail === 'function') {
+              const evType = String(editedItem.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+              notifyOcorrenciaCloudAndEmail(editedItem, 'update', evType);
+            }
+          });
+          dirtyOcoIdsForEmail.clear();
+          showToast("Modo de exibição de grade finalizado. Alterações salvas e alertas por e-mail acionados!", "success");
+        } else {
+          showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        }
       }
       renderOcorrenciasTable();
     }
@@ -10563,6 +10601,9 @@ __SOBREAVISO_AND_METAS_HTML__
 
       if (typeof pushGenericListItemToCloud === 'function') {
         pushGenericListItemToCloud('Painel de Ocorrências', item, id);
+      }
+      if (typeof dirtyOcoIdsForEmail !== 'undefined') {
+        dirtyOcoIdsForEmail.add(String(id));
       }
       showToast(`💾 Alteração salva em ${field}!`, "success");
     }
@@ -10747,11 +10788,13 @@ __SOBREAVISO_AND_METAS_HTML__
           areaBadge = `<span class="sp-badge sp-badge-blue">${o.AreaResponsavel}</span>`;
         }
 
-        // Redmine
+        // Redmine (somente números de chamado válidos -> link direto para o Redmine)
         let redmineHtml = '-';
-        if (o.Redmine) {
-          const rNum = String(o.Redmine).replace('.0', '').trim();
-          redmineHtml = `<a href="http://10.1.0.39/redmine/issues/${rNum}" target="_blank" class="sp-redmine-link">#${rNum}</a>`;
+        if (o.Redmine !== undefined && o.Redmine !== null && String(o.Redmine).trim() !== '') {
+          const rRaw = String(o.Redmine).replace(/\.0$/, '').replace(/^#/, '').trim();
+          if (/^\d+$/.test(rRaw) && rRaw !== '0') {
+            redmineHtml = `<a href="http://10.1.0.39/redmine/issues/${rRaw}" target="_blank" rel="noopener" class="sp-redmine-link">#${rRaw}</a>`;
+          }
         }
 
         // Previsão de Resolução
@@ -10819,7 +10862,19 @@ __SOBREAVISO_AND_METAS_HTML__
         if (icon) icon.innerText = "田";
         if (txt) txt.innerText = "Editar no modo de exibição de grade";
         if (alertBox) alertBox.style.display = "none";
-        showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        if (typeof dirtyOcoIdsForEmail !== 'undefined' && dirtyOcoIdsForEmail.size > 0) {
+          Array.from(dirtyOcoIdsForEmail).forEach(oid => {
+            const editedItem = allOcorrencias.find(o => String(o.id || o.Criado) === String(oid));
+            if (editedItem && typeof notifyOcorrenciaCloudAndEmail === 'function') {
+              const evType = String(editedItem.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+              notifyOcorrenciaCloudAndEmail(editedItem, 'update', evType);
+            }
+          });
+          dirtyOcoIdsForEmail.clear();
+          showToast("Modo de exibição de grade finalizado. Alterações salvas e alertas por e-mail acionados!", "success");
+        } else {
+          showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        }
       }
       renderAntenistasTable();
     }
@@ -10927,7 +10982,19 @@ __SOBREAVISO_AND_METAS_HTML__
         if (icon) icon.innerText = "田";
         if (txt) txt.innerText = "Editar no modo de exibição de grade";
         if (alertBox) alertBox.style.display = "none";
-        showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        if (typeof dirtyOcoIdsForEmail !== 'undefined' && dirtyOcoIdsForEmail.size > 0) {
+          Array.from(dirtyOcoIdsForEmail).forEach(oid => {
+            const editedItem = allOcorrencias.find(o => String(o.id || o.Criado) === String(oid));
+            if (editedItem && typeof notifyOcorrenciaCloudAndEmail === 'function') {
+              const evType = String(editedItem.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+              notifyOcorrenciaCloudAndEmail(editedItem, 'update', evType);
+            }
+          });
+          dirtyOcoIdsForEmail.clear();
+          showToast("Modo de exibição de grade finalizado. Alterações salvas e alertas por e-mail acionados!", "success");
+        } else {
+          showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        }
       }
       renderHostsTable();
     }
@@ -11557,7 +11624,19 @@ __SOBREAVISO_AND_METAS_HTML__
         if (icon) icon.innerText = "田";
         if (txt) txt.innerText = "Editar no modo de exibição de grade";
         if (alertBox) alertBox.style.display = "none";
-        showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        if (typeof dirtyOcoIdsForEmail !== 'undefined' && dirtyOcoIdsForEmail.size > 0) {
+          Array.from(dirtyOcoIdsForEmail).forEach(oid => {
+            const editedItem = allOcorrencias.find(o => String(o.id || o.Criado) === String(oid));
+            if (editedItem && typeof notifyOcorrenciaCloudAndEmail === 'function') {
+              const evType = String(editedItem.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+              notifyOcorrenciaCloudAndEmail(editedItem, 'update', evType);
+            }
+          });
+          dirtyOcoIdsForEmail.clear();
+          showToast("Modo de exibição de grade finalizado. Alterações salvas e alertas por e-mail acionados!", "success");
+        } else {
+          showToast("Modo de exibição de grade finalizado. Todas as alterações salvas!", "success");
+        }
       }
       renderPermsTable();
     }
@@ -14955,7 +15034,47 @@ __SOBREAVISO_AND_METAS_JS__
 
       closeQuickCloseOcoModal();
       renderOcorrenciasTable();
-      showToast("Ocorrência encerrada e atualizada com sucesso!", "success");
+      const evType = String(oco.Status || '').toLowerCase().includes('conclu') ? 'closed' : 'updated';
+      notifyOcorrenciaCloudAndEmail(oco, 'update', evType);
+      showToast(evType === 'closed'
+        ? "✅ Ocorrência encerrada e alerta de encerramento enviado por e-mail!"
+        : "✅ Ocorrência atualizada e alerta enviado por e-mail!", "success");
+    }
+
+    const dirtyOcoIdsForEmail = new Set();
+
+    function notifyOcorrenciaCloudAndEmail(ocoObj, actionType, eventType) {
+      if (!ocoObj) return;
+      const shouldSendEmail = SITE_CONFIG.ocoEmailEnabled !== false;
+      const recipientsCfg = (SITE_CONFIG.ocoEmailRecipients || '').trim();
+      const activeIdent = typeof resolveActiveIdentity === 'function' ? resolveActiveIdentity() : { name: 'Equipe Captação', email: '' };
+      try {
+        if (window.location.protocol !== 'file:') {
+          fetch(getGasApiUrl(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              resource: 'ocorrencias',
+              action: actionType || 'update',
+              id: ocoObj.id || ocoObj.Criado,
+              eventType: eventType || 'updated',
+              item: Object.assign({}, ocoObj, {
+                Host: ocoObj.HostName || ocoObj.Host || '-',
+                ModificadoPor: activeIdent.name || 'Equipe Captação'
+              }),
+              sendEmail: shouldSendEmail,
+              recipients: recipientsCfg,
+              actorName: activeIdent.name || 'Equipe Captação',
+              actorEmail: activeIdent.email || ''
+            })
+          }).then(r => r.json()).then(res => {
+            if (res && res.email && res.email.sent) {
+              const lbl = eventType === 'closed' ? 'Encerramento' : (eventType === 'updated' ? 'Atualização' : 'Nova Ocorrência');
+              showToast(`📧 E-mail automático (${lbl}) enviado para ${res.email.count || 1} destinatário(s)!`, "success");
+            }
+          }).catch(err => console.warn("Sync nuvem ocorrências:", err));
+        }
+      } catch (e) {}
     }
 
     async function refreshOcorrenciasData(btn) {
@@ -15193,33 +15312,33 @@ def generate_portal():
         with open(live_oco_path, "r", encoding="utf-8") as f:
             ocorrencias = json.load(f)
 
-    # Enriquecer com Previsão de Resolução (Previs_x00e3_o_x0020_de_x0020_Re) e registros recentes do sharepoint_portal_master_data.json
+    # Enriquecer com Previsão de Resolução, Redmine numérico oficial e registros recentes do sharepoint_portal_master_data.json
     _md_oco_path = resolve_config_path(base_dir, "sharepoint_portal_master_data.json")
     _md_oco_json = {}
     if os.path.exists(_md_oco_path):
         with open(_md_oco_path, "r", encoding="utf-8") as _fmd:
             _md_oco_json = json.load(_fmd)
     master_oco_items = ((_md_oco_json.get("lists") or {}).get("Painel de Ocorrências") or {}).get("items") or []
-    master_oco_by_id = {str(it.get("id") or ""): it for it in master_oco_items if it.get("id")}
-    seen_oco_ids = set()
-    for o in ocorrencias:
-        oid = str(o.get("id") or "")
-        seen_oco_ids.add(oid)
-        hid = str(o.get("hostLookupId") or "")
-        o["HostName"] = hosts_dict.get(hid) or o.get("HostName") or hid or "-"
-        m_it = master_oco_by_id.get(oid)
-        if m_it:
-            if not o.get("PrevisaoResolucao") and m_it.get("Previs_x00e3_o_x0020_de_x0020_Re"):
-                o["PrevisaoResolucao"] = m_it.get("Previs_x00e3_o_x0020_de_x0020_Re")
-            if not o.get("CriadoPor") and m_it.get("CriadoPor"):
-                o["CriadoPor"] = m_it.get("CriadoPor")
-    for m_it in master_oco_items:
-        oid = str(m_it.get("id") or "")
-        if oid and oid not in seen_oco_ids:
+
+    def _clean_redmine_num(val):
+        s = str(val or "").strip()
+        if s.endswith(".0"):
+            s = s[:-2]
+        s = s.lstrip("#").strip()
+        return s if s.isdigit() and s != "0" else ""
+
+    if master_oco_items:
+        # Master JSON sincronizado ao vivo do SharePoint é a fonte canônica 1:1 (evita duplicação e colunas trocadas)
+        ocorrencias = []
+        for m_it in master_oco_items:
+            oid = str(m_it.get("id") or "")
             hid = str(m_it.get("hostLookupId") or "")
-            ocorrencias.insert(0, {
+            raw_status = str(m_it.get("Problema") or m_it.get("Status") or "Em andamento").strip()
+            if raw_status.lower() == "concluido":
+                raw_status = "Concluído"
+            ocorrencias.append({
                 "id": oid,
-                "Status": m_it.get("Problema") or m_it.get("Status") or "Em andamento",
+                "Status": raw_status,
                 "Criado": m_it.get("Created") or m_it.get("Criado") or "",
                 "CriadoPor": m_it.get("CriadoPor") or "Equipe Captação",
                 "hostLookupId": hid,
@@ -15232,10 +15351,15 @@ def generate_portal():
                 "GravacaoStreaming": m_it.get("Graca_x00e7__x00e3_o_x0020_por_x") or "Não",
                 "InformarOperacao": bool(m_it.get("Informar_x0020_Opera_x00e7__x00e")),
                 "AcoesExecutadas": m_it.get("A_x00e7__x00f5_esexecutadas") or "-",
-                "AreaResponsavel": m_it.get("Area_x002f_Usuarioresponsavel") or "N1",
-                "Redmine": m_it.get("RedmineUser") or "",
+                "AreaResponsavel": m_it.get("RedmineUser") or m_it.get("Area_x002f_Usuarioresponsavel") or "N1",
+                "Redmine": _clean_redmine_num(m_it.get("Redmine")),
                 "PrevisaoResolucao": m_it.get("Previs_x00e3_o_x0020_de_x0020_Re") or "",
             })
+    else:
+        for o in ocorrencias:
+            hid = str(o.get("hostLookupId") or "")
+            o["HostName"] = hosts_dict.get(hid) or o.get("HostName") or hid or "-"
+            o["Redmine"] = _clean_redmine_num(o.get("Redmine"))
 
     hospedeiros_json_str = json.dumps(hospedeiros, ensure_ascii=False)
     ocorrencias_json_str = json.dumps(ocorrencias, ensure_ascii=False)
