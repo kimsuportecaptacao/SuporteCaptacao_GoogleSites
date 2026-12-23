@@ -826,3 +826,50 @@ def test_ocorrencias_redmine_links_email_on_close_and_drive_dragdrop_rbac_e2e():
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()
+
+
+def test_joao_diego_admin_full_access_and_create_group_e2e():
+    assert PORTAL_HTML.exists(), f"Portal não encontrado: {PORTAL_HTML}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+        # Abrir portal vinculado como Joao Diego Silva Merino (?user=joao.merino@ibope.com)
+        page.goto(PORTAL_HTML.as_uri() + "?user=joao.merino@ibope.com", wait_until="domcontentloaded")
+        page.wait_for_timeout(500)
+
+        assert page.evaluate("() => isCurrentUserOwner()") is True, "João Diego deve ser reconhecido como Administrador/Owner"
+        assert not page.locator("#btn-topbar-request-access").is_visible(), "Administrador não deve ver botão Solicitar Acesso"
+
+        # Aba Permissões deve estar visível e desbloqueada no menu superior
+        perm_btn = page.locator(".sp-nav-menus button", has_text="Permissões")
+        assert perm_btn.is_visible(), "Aba Permissões deve aparecer para João Diego"
+        perm_btn.click()
+        page.wait_for_timeout(300)
+        assert page.locator("#pane-permissoes.active").count() == 1, "João Diego deve conseguir abrir a aba Permissões"
+
+        # Botão Criar Grupo deve funcionar sem erro para João Diego
+        btn_grp = page.locator("#pane-permissoes button", has_text="Criar Grupo")
+        assert btn_grp.is_visible(), "Botão Criar Grupo deve aparecer para João Diego"
+        btn_grp.click()
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-perm-group").is_visible(), "Modal Criar Grupo deve abrir para João Diego"
+        page.locator("#modal-perm-group button", has_text="Cancelar").click()
+        page.wait_for_timeout(150)
+
+        # Deve conseguir abrir edição de permissões de qualquer usuário
+        page.evaluate("() => openEditPermModal('maria.matos@ibope.com')")
+        page.wait_for_timeout(200)
+        assert page.locator("#modal-new-perm").is_visible(), "João Diego deve conseguir editar permissões"
+        page.evaluate("() => closeNewPermModal()")
+
+        # Deve ter acesso de escrita/upload na Biblioteca da Escala
+        page.evaluate("() => showPane('drive_escala', '📁 Arquivos da Escala (Drive)')")
+        page.wait_for_timeout(250)
+        assert page.locator("#drive-upload-dropzone").is_visible(), "João Diego deve ver a área de Drag-and-Drop na Escala"
+
+        assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
+        browser.close()

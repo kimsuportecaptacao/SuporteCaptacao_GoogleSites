@@ -5297,7 +5297,7 @@ __SOBREAVISO_AND_METAS_HTML__
       escalaSheetId: "1VOIcgEBtHdtMvd2nS-RzVjNE1BBCgiZGqlSohCk4eIY",
       driveFolderId: "1WoK1c2PqHGPTl-HFXn0AapMJVmBfQoo4",
       siteTitle: "| Suporte Captação",
-      ownerEmails: "cleber.goncalves@ibope.com, cassio.esteves@ibope.com, vinicius.dantas@ibope.com, luiz.lemos@ibope.com",
+      ownerEmails: "cleber.goncalves@ibope.com, cassio.esteves@ibope.com, cassio.oliveira@ibope.com, vinicius.dantas@ibope.com, luiz.lemos@ibope.com, joao.merino@ibope.com, marcelo.silva@ibope.com, marcelo.pereira@ibope.com",
       defaultEscalaMonth: "Novembro",
       autoSyncRbacOnLoad: true,
       lockRoleSwitcherForNonAdmins: true,
@@ -5324,6 +5324,10 @@ __SOBREAVISO_AND_METAS_HTML__
       const savedCfg = JSON.parse(localStorage.getItem('sp_site_config') || 'null');
       if (savedCfg && typeof savedCfg === 'object') {
         SITE_CONFIG = { ...DEFAULT_SITE_CONFIG, ...savedCfg };
+        // Migrar automaticamente qualquer gasApiUrl obsoleta salva em cache para a URL oficial atual
+        if (!SITE_CONFIG.gasApiUrl || !String(SITE_CONFIG.gasApiUrl).includes('AKfycbwrnpbwpaD7vE9diI18AEHjSxgbruP7jJKV4sh2D88ooFsKMUN35h1WORrAf_pOZflw')) {
+          SITE_CONFIG.gasApiUrl = PORTAL_GAS_API_URL;
+        }
       }
     } catch (e) {}
 
@@ -5517,14 +5521,26 @@ __SOBREAVISO_AND_METAS_HTML__
         if (permResp && permResp.ok) {
           const pData = await permResp.json().catch(() => null);
           if (pData && pData.status === 'success' && Array.isArray(pData.items) && pData.items.length > 0) {
+            let localEdits = {};
+            try { localEdits = JSON.parse(localStorage.getItem('sp_custom_perms_edits') || '{}'); } catch (e) {}
             pData.items.forEach(cp => {
-              const existing = findPermByIdOrEmail(cp.id || cp.email || cp.name);
+              if (cp && typeof cp.scope_map === 'string') {
+                try { cp.scope_map = JSON.parse(cp.scope_map); } catch (e) {}
+              }
+              const existing = (cp.email && cp.email !== '-' && findPermByIdOrEmail(cp.email))
+                || (cp.id && findPermByIdOrEmail(cp.id))
+                || (cp.name && findPermByIdOrEmail(cp.name));
               if (existing) {
+                const keepId = existing.id || cp.id;
                 Object.assign(existing, cp);
+                existing.id = keepId;
+                localEdits[keepId] = { ...existing };
               } else {
                 allPermissions.unshift(cp);
+                if (cp.id) localEdits[cp.id] = { ...cp };
               }
             });
+            try { localStorage.setItem('sp_custom_perms_edits', JSON.stringify(localEdits)); } catch (e) {}
             changed = true;
           }
         }
@@ -14345,7 +14361,7 @@ __SOBREAVISO_AND_METAS_JS__
       }, 600);
       setInterval(() => {
         try {
-          if (typeof isCurrentUserOwner === 'function' && isCurrentUserOwner() && document.visibilityState === 'visible') {
+          if (document.visibilityState === 'visible') {
             syncRbacFromCloud(false);
           }
         } catch (e) {}
@@ -15504,9 +15520,9 @@ def generate_portal():
         {"type": "user", "displayName": "RODRIGO DE ALMEIDA MEIRELLES", "email": "rodrigo.meirelles@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE JR (N1)", "google_role": "Operador"},
         {"type": "user", "displayName": "Rômulo Silva", "email": "romulo.silva@ibope.com", "roles": ["write"], "cargo": "Tecnico De Suporte Jr (N1)", "google_role": "Operador"},
         {"type": "user", "displayName": "Marcelo Fialho", "email": "Marcelo.Fialho@ibope.com", "roles": ["write"], "cargo": "Tecnico De Suporte Jr (N1)", "google_role": "Operador"},
-        {"type": "user", "displayName": "Joao Diego Silva Merino", "email": "joao.merino@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE PL (N2)", "google_role": "Operador"},
+        {"type": "user", "displayName": "Joao Diego Silva Merino", "email": "joao.merino@ibope.com", "roles": ["owner"], "cargo": "TEC. SUPORTE PL (N2) / ADMINISTRADOR", "google_role": "Administrador"},
         {"type": "user", "displayName": "Lucieudes Vicente Ferreira", "email": "lucieudes.ferreira@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE PL (N2)", "google_role": "Operador"},
-        {"type": "user", "displayName": "Marcelo Pereira Silva", "email": "marcelo.pereira@ibope.com", "roles": ["write"], "cargo": "LIDER TECNICO LATAM (N2)", "google_role": "Operador"},
+        {"type": "user", "displayName": "Marcelo Pereira Silva", "email": "marcelo.pereira@ibope.com", "roles": ["owner"], "cargo": "LIDER TECNICO LATAM (N2) / ADMINISTRADOR", "google_role": "Administrador"},
         {"type": "user", "displayName": "Marcos Antonio Bezerra Da Silva", "email": "marcos.bezerra@ibope.com", "roles": ["write"], "cargo": "TEC. SUPORTE SR (N2)", "google_role": "Operador"},
         {"type": "user", "displayName": "Vinicius Dantas Ferreira Da Silva", "email": "vinicius.dantas@ibope.com", "roles": ["owner"], "cargo": "ADMINISTRADOR DO PORTAL / SUPORTE CAPTAÇÃO", "google_role": "Administrador"}
     ]
