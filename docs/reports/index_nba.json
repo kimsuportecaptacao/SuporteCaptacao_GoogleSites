@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T13:25:22Z",
+  "updated_at": "2026-12-23T13:29:36Z",
   "items_count": 387,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2660430,
-      "lastModifiedDateTime": "2026-12-23T13:24:10Z",
+      "size": 11446,
+      "lastModifiedDateTime": "2026-12-23T13:29:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_WAS_20261222.pdf",
       "childCount": null,
@@ -1414,8 +1414,8 @@
         "Partida": "Toronto Raptors @ Washington Wizards",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Toronto Raptors 102 x 109 Washington Wizards",
         "Criado_Por": "svc.captacao",
@@ -1423,7 +1423,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "22/12/2026 21:00",
@@ -1432,8 +1432,8 @@
         "Partida": "Toronto Raptors @ Washington Wizards",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Toronto Raptors 102 x 109 Washington Wizards",
         "Criado_Por": "svc.captacao",
@@ -1441,7 +1441,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
