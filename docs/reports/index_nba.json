@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:17:30Z",
+  "updated_at": "2026-12-23T14:17:53Z",
   "items_count": 390,
   "items": [
     {
@@ -2986,8 +2986,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1324547,
-      "lastModifiedDateTime": "2026-12-23T13:58:34Z",
+      "size": 11436,
+      "lastModifiedDateTime": "2026-12-23T14:17:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAC_at_MIA_20261218.pdf",
       "childCount": null,
@@ -2998,8 +2998,8 @@
         "Partida": "LA Clippers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "LA Clippers 106 x 117 Miami Heat",
         "Criado_Por": "svc.captacao",
@@ -3007,7 +3007,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 22:00",
@@ -3016,8 +3016,8 @@
         "Partida": "LA Clippers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "LA Clippers 106 x 117 Miami Heat",
         "Criado_Por": "svc.captacao",
@@ -3025,7 +3025,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
