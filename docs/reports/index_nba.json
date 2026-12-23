@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:31:25Z",
+  "updated_at": "2026-12-23T14:34:25Z",
   "items_count": 390,
   "items": [
     {
@@ -1978,8 +1978,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2125817,
-      "lastModifiedDateTime": "2026-12-23T13:31:46Z",
+      "size": 11459,
+      "lastModifiedDateTime": "2026-12-23T14:34:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_CLE_20261221.pdf",
       "childCount": null,
@@ -1990,8 +1990,8 @@
         "Partida": "New York Knicks @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "New York Knicks 100 x 107 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
@@ -1999,7 +1999,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "21/12/2026 21:00",
@@ -2008,8 +2008,8 @@
         "Partida": "New York Knicks @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "New York Knicks 100 x 107 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
@@ -2017,7 +2017,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
