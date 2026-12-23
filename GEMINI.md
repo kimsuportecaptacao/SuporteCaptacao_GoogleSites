@@ -59,3 +59,31 @@
 2. **Proibido usar `window.confirm()`, `window.alert()` ou `window.prompt()`**: O Google Sites bloqueia caixas nativas dentro de iframes; usar sempre modais in-DOM (`showCustomDeleteModal`, `showToast`).
 3. **Padrão da Lista Redmine (`Qualidade -> Redmine`):** Manter todas as **47 colunas** do `catalogo_lista_redmine.txt` em **PascalCase**, com coluna `Logo` renderizando `docs/assets/logos/*.png`, bolinha de status antes do `#ID`, abas rápidas `Andamento | Pendente | Resolvido | Todos os Itens` e ordenação padrão decrescente (mais recente no topo).
 4. **Sincronização do inspetor:** Sempre preservar `drives` (árvore profunda de subpastas) e `columns` em `sharepoint_portal_master_data.json`.
+
+---
+
+## 5. Atualização Obrigatória e Autônoma do Google Apps Script (NUNCA delegar cópia manual ao usuário)
+
+> [!CAUTION]
+> **REGRA OBRIGATÓRIA PARA O AGENTE:** Sempre que houver qualquer alteração em `scripts/google_apps_script_automation.js`, **o próprio agente DEVE atualizar o projeto no Google Apps Script, publicar uma Nova Versão na implantação existente (sem mudar a URL) e validar ao vivo os endpoints HTTP.** É expressamente proibido pedir ao usuário para copiar e colar o código manualmente.
+
+- **ID do Projeto Apps Script (`cleber.goncalves@ibope.com`):** `1RomrkwAgzuf0QSNr2aRXMyasmvKaWvXySaKcCv52neSVsiDRbN_Uo2Rr`
+- **Deployment ID fixo (NUNCA criar nova URL):** `AKfycbwrnpbwpaD7vE9diI18AEHjSxgbruP7jJKV4sh2D88ooFsKMUN35h1WORrAf_pOZflw`
+- **Web App URL Oficial:** `https://script.google.com/macros/s/AKfycbwrnpbwpaD7vE9diI18AEHjSxgbruP7jJKV4sh2D88ooFsKMUN35h1WORrAf_pOZflw/exec`
+- **Pasta de Deploy `clasp`:** `apps_script_clasp/` (`.clasp.json`, `appsscript.json`, `Code.gs`)
+
+### Fluxo Oficial em 1 Comando (`scripts/deploy_apps_script.py`):
+1. **Deploy rápido via CLI (`clasp`, ~3 segundos):**
+   ```powershell
+   python scripts/deploy_apps_script.py --desc "Resumo objetivo da alteração"
+   ```
+   *(Valida sintaxe com `node -c`, sincroniza `apps_script_clasp/Code.gs`, envia com `clasp push --force`, publica nova versão no mesmo Deployment ID e executa smoke test HTTP ao vivo em `?format=json`, `?resource=permissions` e `?resource=redmine`.)*
+2. **Autenticação única do `clasp` (caso `~/.clasprc.json` ainda não exista na máquina):**
+   ```powershell
+   python scripts/deploy_apps_script.py --login
+   ```
+   *(Se o script retornar código `2` indicando que o `clasp` ainda não foi autenticado na máquina, o agente deve assumir automaticamente o deploy via subagente de navegador `browser` na conta `cleber.goncalves@ibope.com`, e ao final rodar `python scripts/deploy_apps_script.py --verify` para comprovar HTTP 200 ao vivo.)*
+3. **Validação rápida a qualquer momento (sem redeploy):**
+   ```powershell
+   python scripts/deploy_apps_script.py --verify
+   ```

@@ -16,6 +16,8 @@ scratch/
 # Segredos, tokens e credenciais locais (NUNCA commitar)
 .env
 .env.*
+.clasprc.json
+**/.clasprc.json
 config/sp_token_cache.json
 config/google_ai.json
 config/secret.key
