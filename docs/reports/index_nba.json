@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:16:43Z",
+  "updated_at": "2026-12-23T14:17:07Z",
   "items_count": 390,
   "items": [
     {
@@ -3082,8 +3082,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1919139,
-      "lastModifiedDateTime": "2026-12-23T13:55:50Z",
+      "size": 11444,
+      "lastModifiedDateTime": "2026-12-23T14:17:01Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ORL_at_BKN_20261218.pdf",
       "childCount": null,
@@ -3094,8 +3094,8 @@
         "Partida": "Orlando Magic @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Orlando Magic 101 x 97 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
@@ -3103,7 +3103,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:30",
@@ -3112,8 +3112,8 @@
         "Partida": "Orlando Magic @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Orlando Magic 101 x 97 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
@@ -3121,7 +3121,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
