@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:24:10Z",
+  "updated_at": "2026-12-23T14:24:31Z",
   "items_count": 390,
   "items": [
     {
@@ -2506,8 +2506,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2256604,
-      "lastModifiedDateTime": "2026-12-23T13:38:54Z",
+      "size": 11447,
+      "lastModifiedDateTime": "2026-12-23T14:24:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_BKN_20261220.pdf",
       "childCount": null,
@@ -2518,8 +2518,8 @@
         "Partida": "Washington Wizards @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Washington Wizards 102 x 105 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
@@ -2527,7 +2527,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "20/12/2026 17:00",
@@ -2536,8 +2536,8 @@
         "Partida": "Washington Wizards @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Washington Wizards 102 x 105 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
@@ -2545,7 +2545,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
