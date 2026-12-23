@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:28:12Z",
+  "updated_at": "2026-12-23T14:28:36Z",
   "items_count": 390,
   "items": [
     {
@@ -2362,8 +2362,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1801888,
-      "lastModifiedDateTime": "2026-12-23T13:38:55Z",
+      "size": 11435,
+      "lastModifiedDateTime": "2026-12-23T14:28:31Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_CLE_20261220.pdf",
       "childCount": null,
@@ -2374,8 +2374,8 @@
         "Partida": "Utah Jazz @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Utah Jazz 115 x 119 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
@@ -2383,7 +2383,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "20/12/2026 20:00",
@@ -2392,8 +2392,8 @@
         "Partida": "Utah Jazz @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Utah Jazz 115 x 119 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
@@ -2401,7 +2401,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
