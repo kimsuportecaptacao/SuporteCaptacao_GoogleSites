@@ -424,8 +424,17 @@ function handleUploadDriveFile_(data, ss) {
   const blob = Utilities.newBlob(rawBytes, mimeType, fileName);
   const createdFile = targetFolder.createFile(blob);
   const fileId = createdFile.getId();
-  const fileUrl = createdFile.getUrl();
   const ext = fileName.includes(".") ? fileName.split(".").pop().toLowerCase() : "";
+  let fileUrl = createdFile.getUrl();
+  if (["xlsx", "xls", "xlsm", "ods", "csv"].indexOf(ext) >= 0) {
+    fileUrl = "https://docs.google.com/spreadsheets/d/" + fileId + "/edit";
+  } else if (["docx", "doc", "odt", "rtf"].indexOf(ext) >= 0) {
+    fileUrl = "https://docs.google.com/document/d/" + fileId + "/edit";
+  } else if (["pptx", "ppt", "odp"].indexOf(ext) >= 0) {
+    fileUrl = "https://docs.google.com/presentation/d/" + fileId + "/edit";
+  } else if (ext === "pdf") {
+    fileUrl = "https://drive.google.com/file/d/" + fileId + "/view";
+  }
   const nowIso = new Date().toISOString();
 
   const sheetUp = getOrCreateDriveUploadsSheet(ss);

@@ -3557,7 +3557,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
 
     <!-- SUBMENU 1: VISUALIZADOR UNIFICADO DE BIBLIOTECAS DE DOCUMENTOS (SHAREPOINT DRIVES 1:1) -->
-    <div id="pane-drive-viewer" class="pane-container" ondragover="handleDriveDragOver(event)" ondragleave="handleDriveDragLeave(event)" ondrop="handleDriveDrop(event)">
+    <div id="pane-drive-viewer" class="pane-container" ondragenter="handleDriveDragOver(event)" ondragover="handleDriveDragOver(event)" ondragleave="handleDriveDragLeave(event)" ondrop="handleDriveDrop(event)">
       <div class="sp-command-bar">
         <div class="sp-command-left">
           <button class="sp-btn-new" onclick="openNewDriveFileModal()"><span>+</span> Novo</button>
@@ -7313,10 +7313,11 @@ __SOBREAVISO_AND_METAS_HTML__
             if (isSheet) {
               const gSheetDirectUrl = resolveGoogleDriveLink(it.name) || resolveGoogleDriveLink(sheetFile) || ((it.webUrl && String(it.webUrl).includes('google.com')) ? it.webUrl : '');
               if (gSheetDirectUrl) {
-                nameHtml = `<span style="cursor:pointer; color:#059669; font-weight:700;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir e editar diretamente no Google Sheets (servidor)">${icon} ${it.name}</span>`;
+                const safeSheetUrl = gSheetDirectUrl.replace(/'/g, '');
+                nameHtml = `<span style="cursor:pointer; color:#059669; font-weight:700;" onclick="window.open('${safeSheetUrl}', '_blank', 'noopener')" title="Abrir e editar diretamente no Google Sheets (servidor)">${icon} ${it.name}</span>`;
                 actionHtml = `
                   <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
-                    <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;font-weight:700;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir e editar diretamente no Google Sheets (salva no servidor)">📈 Abrir no Sheets</button>
+                    <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;font-weight:700;" onclick="window.open('${safeSheetUrl}', '_blank', 'noopener')" title="Abrir e editar diretamente no Google Sheets (salva no servidor)">📈 Abrir no Sheets</button>
                     <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar cópia local">📥</a>
                     <button type="button" class="btn-doc-rename" onclick="openRenameDriveItemModal('${it.id}', '${encodeURIComponent(it.name || '')}', event)" title="Renomear arquivo" style="display:${canWriteDrive ? 'inline-block' : 'none'};background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">✏️</button>
                     <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="display:${canDelDrive ? 'inline-block' : 'none'};background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
@@ -8325,13 +8326,13 @@ __SOBREAVISO_AND_METAS_HTML__
         saveLocalDriveUploadRecord(newRec, replaceExisting);
         uploadedCount++;
 
-        // Envio real ao Google Drive via Apps Script (quando no portal publicado HTTPS)
+        // Envio real ao Google Drive via Apps Script (lendo fileId/URL real para abrir direto no Google Sheets/Docs/Slides!)
         if (typeof fetch === 'function' && window.location.protocol !== 'file:' && file.size <= 15 * 1024 * 1024) {
           try {
+            showToast(`⏳ Enviando "${finalName}" para o Google Drive...`, 'info');
             const b64 = await readFileAsBase64(file);
-            fetch(getGasApiUrl(), {
+            const respUp = await fetch(getGasApiUrl(), {
               method: 'POST',
-              mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({
                 action: 'upload_drive_file',
@@ -8343,17 +8344,64 @@ __SOBREAVISO_AND_METAS_HTML__
                 replaceExisting: replaceExisting,
                 uploadedBy: ident.name || 'Equipe Captação'
               })
-            }).catch(() => {});
-          } catch (eUp) {}
+            });
+            if (respUp && respUp.ok) {
+              const upJson = await respUp.json().catch(() => null);
+              if (upJson && upJson.status === 'success' && upJson.fileId) {
+                const fid = upJson.fileId;
+                let directUrl = upJson.url || ('https://drive.google.com/file/d/' + fid + '/view');
+                if (['xlsx', 'xls', 'xlsm', 'ods', 'csv'].includes(ext)) {
+                  directUrl = 'https://docs.google.com/spreadsheets/d/' + fid + '/edit';
+                } else if (['docx', 'doc', 'odt', 'rtf'].includes(ext)) {
+                  directUrl = 'https://docs.google.com/document/d/' + fid + '/edit';
+                } else if (['pptx', 'ppt', 'odp'].includes(ext)) {
+                  directUrl = 'https://docs.google.com/presentation/d/' + fid + '/edit';
+                }
+                newRec.webUrl = directUrl;
+                newRec.drive_edit_url = directUrl;
+                newRec.id = fid;
+                const targetIdx = curItems.findIndex(it => it.type !== 'folder' && String(it.name || '').toLowerCase() === finalName.toLowerCase());
+                if (targetIdx >= 0) curItems[targetIdx] = { ...curItems[targetIdx], ...newRec };
+                saveLocalDriveUploadRecord(newRec, true);
+                if (typeof GOOGLE_DRIVE_LINKS === 'object' && GOOGLE_DRIVE_LINKS) {
+                  GOOGLE_DRIVE_LINKS[finalName] = { id: fid, url: directUrl, name: finalName };
+                }
+                try {
+                  const cLinks = JSON.parse(localStorage.getItem('sp_custom_gdrive_links_v1') || '{}');
+                  cLinks[finalName] = { id: fid, url: directUrl, name: finalName };
+                  localStorage.setItem('sp_custom_gdrive_links_v1', JSON.stringify(cLinks));
+                } catch (eLs) {}
+              }
+            }
+          } catch (eUp) {
+            console.warn('Erro ao enviar arquivo para o Drive:', eUp);
+          }
         }
       }
 
       if (uploadedCount > 0) {
         filterDriveTable();
-        showToast(`📤 ${uploadedCount} arquivo(s) carregado(s) com sucesso em "${curLevel.name}"!`, 'success');
+        showToast(`📤 ${uploadedCount} arquivo(s) carregado(s) e vinculado(s) ao Google Drive/Sheets em "${curLevel.name}"!`, 'success');
       }
     }
     window.processDriveUploadedFiles = processDriveUploadedFiles;
+
+    // Garantir Drag-and-Drop global na janela inteira quando qualquer biblioteca de documentos estiver aberta
+    if (!window.__driveGlobalDndBound) {
+      window.__driveGlobalDndBound = true;
+      document.addEventListener('dragover', function(ev) {
+        const pv = document.getElementById('pane-drive-viewer');
+        if (pv && pv.classList.contains('active')) {
+          handleDriveDragOver(ev);
+        }
+      });
+      document.addEventListener('drop', function(ev) {
+        const pv = document.getElementById('pane-drive-viewer');
+        if (pv && pv.classList.contains('active') && !pv.contains(ev.target)) {
+          handleDriveDrop(ev);
+        }
+      });
+    }
 
     // RESOLUÇÃO DE RELATÓRIOS OFICIAIS: In-DOM Modal + Nova Aba com URL Segura
     function openReportDocument(docId, docNameEsc) {
@@ -14171,10 +14219,21 @@ __SOBREAVISO_AND_METAS_HTML__
 
         if (upRes && upRes.status === 'success' && Array.isArray(upRes.items)) {
           upRes.items.forEach(u => {
+            const uExt = String(u.extension || (u.name || '').split('.').pop() || '').toLowerCase();
+            let uUrl = u.webUrl || '';
+            const mId = String(uUrl).match(/\/d\/([A-Za-z0-9_-]{10,})/) || (u.id && /^[A-Za-z0-9_-]{15,}$/.test(String(u.id)) ? [null, String(u.id)] : null);
+            if (mId && mId[1]) {
+              if (['xlsx', 'xls', 'xlsm', 'ods', 'csv'].includes(uExt)) uUrl = 'https://docs.google.com/spreadsheets/d/' + mId[1] + '/edit';
+              else if (['docx', 'doc', 'odt', 'rtf'].includes(uExt)) uUrl = 'https://docs.google.com/document/d/' + mId[1] + '/edit';
+              else if (['pptx', 'ppt', 'odp'].includes(uExt)) uUrl = 'https://docs.google.com/presentation/d/' + mId[1] + '/edit';
+            }
+            if (u.name && uUrl && typeof GOOGLE_DRIVE_LINKS === 'object' && GOOGLE_DRIVE_LINKS) {
+              GOOGLE_DRIVE_LINKS[u.name] = { id: (mId && mId[1]) || u.id || '', url: uUrl, name: u.name };
+            }
             saveLocalDriveUploadRecord({
               id: u.id, type: u.extension === 'folder' ? 'folder' : 'file',
               name: u.name, extension: u.extension, size: u.size,
-              webUrl: u.webUrl, driveName: u.driveName, folderPath: u.folderPath || '',
+              webUrl: uUrl, drive_edit_url: uUrl, driveName: u.driveName, folderPath: u.folderPath || '',
               lastModifiedBy: u.lastModifiedBy, lastModifiedDateTime: u.lastModifiedDateTime,
               children: u.extension === 'folder' ? [] : undefined
             }, true);
