@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:24:31Z",
+  "updated_at": "2026-12-23T14:24:55Z",
   "items_count": 390,
   "items": [
     {
@@ -2458,8 +2458,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2525594,
-      "lastModifiedDateTime": "2026-12-23T13:43:51Z",
+      "size": 11476,
+      "lastModifiedDateTime": "2026-12-23T14:24:49Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_HOU_at_TOR_20261220.pdf",
       "childCount": null,
@@ -2470,8 +2470,8 @@
         "Partida": "Houston Rockets @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Houston Rockets 106 x 108 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -2479,7 +2479,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "20/12/2026 17:30",
@@ -2488,8 +2488,8 @@
         "Partida": "Houston Rockets @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Houston Rockets 106 x 108 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -2497,7 +2497,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
