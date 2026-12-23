@@ -63188,7 +63188,7 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-23T02:56:54Z",
+      "lastModifiedDateTime": "2026-12-23T02:57:27Z",
       "items_count": 4867,
       "items": [
         {
@@ -205729,14 +205729,14 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-23T02:24:19Z",
+          "Ultima_atualizacao": "2026-12-23T02:57:26Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "441 MB",
-          "Modified": "2026-12-23T02:24:20Z",
+          "Ram_Uso": "455 MB",
+          "Modified": "2026-12-23T02:57:27Z",
           "id": "191922",
           "ContentType": "Item",
           "Created": "2026-10-31T01:45:22Z",
@@ -205748,7 +205748,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-23T02:24:20Z",
+          "Modificado": "2026-12-23T02:57:27Z",
           "Criado": "2026-10-31T01:45:22Z"
         },
         {
@@ -205921,14 +205921,14 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-23T02:24:19Z",
+          "Ultima_atualizacao": "2026-12-23T02:57:26Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "136 MB",
-          "Modified": "2026-12-23T02:24:20Z",
+          "Ram_Uso": "139 MB",
+          "Modified": "2026-12-23T02:57:26Z",
           "id": "193946",
           "ContentType": "Item",
           "Created": "2026-10-31T02:57:00Z",
@@ -205940,7 +205940,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-23T02:24:20Z",
+          "Modificado": "2026-12-23T02:57:26Z",
           "Criado": "2026-10-31T02:57:00Z"
         },
         {
@@ -207447,17 +207447,17 @@
           "Versao_Desejada": "1.0.21.5",
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
-          "Status_Atualizacao": "Erro na Atualização",
-          "Ultima_atualizacao": "2026-12-23T02:30:35Z",
+          "Status_Atualizacao": "Desatualizado",
+          "Ultima_atualizacao": "2026-12-23T02:57:04Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "56%",
-          "Ram_Uso": "79% (416 MB)",
+          "Ram_Uso": "75% (398 MB)",
           "Disco_D_Livre_GB": "274,4 GB",
-          "Uptime_Dias": "0,1 dias",
-          "Modified": "2026-12-23T02:30:36Z",
+          "Uptime_Dias": "0,2 dias",
+          "Modified": "2026-12-23T02:57:06Z",
           "id": "160591",
           "ContentType": "Item",
           "Created": "2026-10-30T06:42:37Z",
@@ -207469,7 +207469,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-23T02:30:36Z",
+          "Modificado": "2026-12-23T02:57:06Z",
           "Criado": "2026-10-30T06:42:37Z"
         },
         {
@@ -208043,14 +208043,14 @@
           "Status_Servico": "Inexistente",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-23T02:24:28Z",
+          "Ultima_atualizacao": "2026-12-23T02:57:04Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
           "Ram_Uso": "17 MB",
-          "Modified": "2026-12-23T02:24:30Z",
+          "Modified": "2026-12-23T02:57:06Z",
           "id": "202532",
           "ContentType": "Item",
           "Created": "2026-10-31T07:57:09Z",
@@ -208062,7 +208062,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-23T02:24:30Z",
+          "Modificado": "2026-12-23T02:57:06Z",
           "Criado": "2026-10-31T07:57:09Z"
         },
         {
@@ -208737,7 +208737,7 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Erro na Atualização",
-          "Ultima_atualizacao": "2026-12-23T02:44:26Z",
+          "Ultima_atualizacao": "2026-12-23T02:57:09Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
@@ -208746,7 +208746,7 @@
           "Ram_Uso": "8% (43 MB)",
           "Disco_D_Livre_GB": "261,3 GB",
           "Uptime_Dias": "17,8 dias",
-          "Modified": "2026-12-23T02:44:28Z",
+          "Modified": "2026-12-23T02:57:11Z",
           "id": "194631",
           "ContentType": "Item",
           "Created": "2026-10-31T03:21:05Z",
@@ -208758,7 +208758,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-23T02:44:28Z",
+          "Modificado": "2026-12-23T02:57:11Z",
           "Criado": "2026-10-31T03:21:05Z"
         },
         {
@@ -229203,7 +229203,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-23T02:57:06.559205+00:00",
+      "last_sync_utc": "2026-12-23T03:03:53.799553+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -320569,9 +320569,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#01)",
-          "Atualizacao": "2026-12-23T02:22:21Z",
+          "Atualizacao": "2026-12-23T03:00:35Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#01)",
-          "Modified": "2026-12-23T02:22:22Z",
+          "Modified": "2026-12-23T03:00:37Z",
           "id": "150482",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:03Z",
@@ -320583,7 +320583,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Globo",
-          "Modificado": "2026-12-23T02:22:22Z",
+          "Modificado": "2026-12-23T03:00:37Z",
           "Criado": "2026-11-05T02:45:03Z"
         },
         {
@@ -320641,9 +320641,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#03)",
-          "Atualizacao": "2026-12-23T02:22:21Z",
+          "Atualizacao": "2026-12-23T03:00:35Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#03)",
-          "Modified": "2026-12-23T02:22:24Z",
+          "Modified": "2026-12-23T03:00:38Z",
           "id": "150489",
           "ContentType": "Item",
           "Created": "2026-11-05T02:45:04Z",
@@ -320655,7 +320655,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rede Bandeirantes",
-          "Modificado": "2026-12-23T02:22:24Z",
+          "Modificado": "2026-12-23T03:00:38Z",
           "Criado": "2026-11-05T02:45:04Z"
         },
         {
@@ -339847,8 +339847,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-23T02:56:59Z",
-      "last_sync_utc": "2026-12-23T02:57:12.114265+00:00"
+      "lastModifiedDateTime": "2026-12-23T03:00:39Z",
+      "last_sync_utc": "2026-12-23T03:03:50.982345+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
