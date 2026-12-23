@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:36:21Z",
+  "updated_at": "2026-12-23T14:36:46Z",
   "items_count": 390,
   "items": [
     {
@@ -1690,8 +1690,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1749241,
-      "lastModifiedDateTime": "2026-12-23T13:31:56Z",
+      "size": 11450,
+      "lastModifiedDateTime": "2026-12-23T14:36:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIL_at_SAS_20261221.pdf",
       "childCount": null,
@@ -1702,8 +1702,8 @@
         "Partida": "Milwaukee Bucks @ San Antonio Spurs",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Milwaukee Bucks 103 x 118 San Antonio Spurs",
         "Criado_Por": "svc.captacao",
@@ -1711,7 +1711,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "21/12/2026 22:00",
@@ -1720,8 +1720,8 @@
         "Partida": "Milwaukee Bucks @ San Antonio Spurs",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Milwaukee Bucks 103 x 118 San Antonio Spurs",
         "Criado_Por": "svc.captacao",
@@ -1729,7 +1729,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
