@@ -1,9 +1,153 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:04:26Z",
-  "items_count": 387,
+  "updated_at": "2026-12-23T14:20:53Z",
+  "items_count": 390,
   "items": [
+    {
+      "id": "PORTAL_50723AE13C09",
+      "name": "Relatorio_NBA_WAS_at_CLE_20261227.pdf",
+      "type": "file",
+      "extension": "pdf",
+      "mime_type": "application/pdf",
+      "size": 3525,
+      "lastModifiedDateTime": "2026-12-23T14:14:40Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
+      "webUrl": "reports/nba/Relatorio_NBA_WAS_at_CLE_20261227.pdf",
+      "childCount": null,
+      "fields": {
+        "Data_Hora": "27/12/2026 20:00",
+        "Data_Jogo": "27/12/2026 20:00",
+        "Campeonato": "NBA",
+        "Partida": "Washington Wizards @ Cleveland Cavaliers",
+        "Plataforma": "NBA",
+        "Canal": "NBA",
+        "Confiança": "Agendado",
+        "Confianca": "Agendado",
+        "Auditado": false,
+        "Placar": "Agendado (20:00 BRT)",
+        "Criado_Por": "svc.captacao",
+        "partida": "Washington Wizards @ Cleveland Cavaliers",
+        "campeonato": "NBA",
+        "plataforma": "NBA",
+        "canal": "NBA",
+        "confianca": "Agendado"
+      },
+      "meta": {
+        "Data_Hora": "27/12/2026 20:00",
+        "Data_Jogo": "27/12/2026 20:00",
+        "Campeonato": "NBA",
+        "Partida": "Washington Wizards @ Cleveland Cavaliers",
+        "Plataforma": "NBA",
+        "Canal": "NBA",
+        "Confiança": "Agendado",
+        "Confianca": "Agendado",
+        "Auditado": false,
+        "Placar": "Agendado (20:00 BRT)",
+        "Criado_Por": "svc.captacao",
+        "partida": "Washington Wizards @ Cleveland Cavaliers",
+        "campeonato": "NBA",
+        "plataforma": "NBA",
+        "canal": "NBA",
+        "confianca": "Agendado"
+      }
+    },
+    {
+      "id": "PORTAL_D2E5032FA56F",
+      "name": "Relatorio_NBA_OKC_at_HOU_20261227.pdf",
+      "type": "file",
+      "extension": "pdf",
+      "mime_type": "application/pdf",
+      "size": 3523,
+      "lastModifiedDateTime": "2026-12-23T14:14:37Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
+      "webUrl": "reports/nba/Relatorio_NBA_OKC_at_HOU_20261227.pdf",
+      "childCount": null,
+      "fields": {
+        "Data_Hora": "27/12/2026 17:30",
+        "Data_Jogo": "27/12/2026 17:30",
+        "Campeonato": "NBA",
+        "Partida": "Oklahoma City Thunder @ Houston Rockets",
+        "Plataforma": "NBA",
+        "Canal": "NBA",
+        "Confiança": "Agendado",
+        "Confianca": "Agendado",
+        "Auditado": false,
+        "Placar": "Agendado (17:30 BRT)",
+        "Criado_Por": "svc.captacao",
+        "partida": "Oklahoma City Thunder @ Houston Rockets",
+        "campeonato": "NBA",
+        "plataforma": "NBA",
+        "canal": "NBA",
+        "confianca": "Agendado"
+      },
+      "meta": {
+        "Data_Hora": "27/12/2026 17:30",
+        "Data_Jogo": "27/12/2026 17:30",
+        "Campeonato": "NBA",
+        "Partida": "Oklahoma City Thunder @ Houston Rockets",
+        "Plataforma": "NBA",
+        "Canal": "NBA",
+        "Confiança": "Agendado",
+        "Confianca": "Agendado",
+        "Auditado": false,
+        "Placar": "Agendado (17:30 BRT)",
+        "Criado_Por": "svc.captacao",
+        "partida": "Oklahoma City Thunder @ Houston Rockets",
+        "campeonato": "NBA",
+        "plataforma": "NBA",
+        "canal": "NBA",
+        "confianca": "Agendado"
+      }
+    },
+    {
+      "id": "PORTAL_4BFE7F50A259",
+      "name": "Relatorio_NBA_MEM_at_LAC_20261226.pdf",
+      "type": "file",
+      "extension": "pdf",
+      "mime_type": "application/pdf",
+      "size": 3515,
+      "lastModifiedDateTime": "2026-12-23T14:14:34Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
+      "webUrl": "reports/nba/Relatorio_NBA_MEM_at_LAC_20261226.pdf",
+      "childCount": null,
+      "fields": {
+        "Data_Hora": "27/12/2026 00:30",
+        "Data_Jogo": "27/12/2026 00:30",
+        "Campeonato": "NBA",
+        "Partida": "Memphis Grizzlies @ LA Clippers",
+        "Plataforma": "NBA",
+        "Canal": "NBA",
+        "Confiança": "Agendado",
+        "Confianca": "Agendado",
+        "Auditado": false,
+        "Placar": "Agendado (00:30 BRT)",
+        "Criado_Por": "svc.captacao",
+        "partida": "Memphis Grizzlies @ LA Clippers",
+        "campeonato": "NBA",
+        "plataforma": "NBA",
+        "canal": "NBA",
+        "confianca": "Agendado"
+      },
+      "meta": {
+        "Data_Hora": "27/12/2026 00:30",
+        "Data_Jogo": "27/12/2026 00:30",
+        "Campeonato": "NBA",
+        "Partida": "Memphis Grizzlies @ LA Clippers",
+        "Plataforma": "NBA",
+        "Canal": "NBA",
+        "Confiança": "Agendado",
+        "Confianca": "Agendado",
+        "Auditado": false,
+        "Placar": "Agendado (00:30 BRT)",
+        "Criado_Por": "svc.captacao",
+        "partida": "Memphis Grizzlies @ LA Clippers",
+        "campeonato": "NBA",
+        "plataforma": "NBA",
+        "canal": "NBA",
+        "confianca": "Agendado"
+      }
+    },
     {
       "id": "PORTAL_67267619A3B2",
       "name": "Relatorio_NBA_PHX_at_DAL_20261226.pdf",
@@ -11,7 +155,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3521,
-      "lastModifiedDateTime": "2026-12-23T02:32:08Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:34Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_PHX_at_DAL_20261226.pdf",
       "childCount": null,
@@ -59,7 +203,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3513,
-      "lastModifiedDateTime": "2026-12-23T02:32:05Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:30Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_CHI_20261226.pdf",
       "childCount": null,
@@ -107,7 +251,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3510,
-      "lastModifiedDateTime": "2026-12-23T02:32:02Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:23Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_ORL_20261226.pdf",
       "childCount": null,
@@ -155,7 +299,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3518,
-      "lastModifiedDateTime": "2026-12-23T02:31:59Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NOP_at_BKN_20261226.pdf",
       "childCount": null,
@@ -203,7 +347,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3511,
-      "lastModifiedDateTime": "2026-12-23T02:31:56Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:12Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_IND_at_UTA_20261226.pdf",
       "childCount": null,
@@ -251,7 +395,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3513,
-      "lastModifiedDateTime": "2026-12-23T02:31:53Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:08Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_ATL_20261226.pdf",
       "childCount": null,
@@ -299,7 +443,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3525,
-      "lastModifiedDateTime": "2026-12-23T02:31:50Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:04Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_POR_at_WAS_20261226.pdf",
       "childCount": null,
@@ -347,7 +491,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3533,
-      "lastModifiedDateTime": "2026-12-23T02:31:47Z",
+      "lastModifiedDateTime": "2026-12-23T14:11:00Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_GSW_20261225.pdf",
       "childCount": null,
@@ -395,7 +539,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3548,
-      "lastModifiedDateTime": "2026-12-23T02:31:44Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:57Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_MIN_20261225.pdf",
       "childCount": null,
@@ -443,7 +587,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3537,
-      "lastModifiedDateTime": "2026-12-23T02:31:42Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:52Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_PHI_at_LAL_20261225.pdf",
       "childCount": null,
@@ -491,7 +635,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3526,
-      "lastModifiedDateTime": "2026-12-23T02:31:40Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIA_at_BOS_20261225.pdf",
       "childCount": null,
@@ -539,7 +683,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3540,
-      "lastModifiedDateTime": "2026-12-23T02:31:37Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:36Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_NYK_20261225.pdf",
       "childCount": null,
@@ -587,7 +731,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3518,
-      "lastModifiedDateTime": "2026-12-23T02:31:34Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:31Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_GSW_at_LAC_20261223.pdf",
       "childCount": null,
@@ -635,7 +779,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3520,
-      "lastModifiedDateTime": "2026-12-23T02:31:30Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:18Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DAL_at_SAC_20261223.pdf",
       "childCount": null,
@@ -683,7 +827,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3532,
-      "lastModifiedDateTime": "2026-12-23T02:31:28Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:10Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_LAL_20261223.pdf",
       "childCount": null,
@@ -731,7 +875,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3515,
-      "lastModifiedDateTime": "2026-12-23T02:31:25Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:06Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_IND_at_PHX_20261223.pdf",
       "childCount": null,
@@ -779,7 +923,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3531,
-      "lastModifiedDateTime": "2026-12-23T02:31:22Z",
+      "lastModifiedDateTime": "2026-12-23T14:10:00Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_NOP_20261223.pdf",
       "childCount": null,
@@ -827,7 +971,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3523,
-      "lastModifiedDateTime": "2026-12-23T02:31:20Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:56Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIN_at_MIL_20261223.pdf",
       "childCount": null,
@@ -875,7 +1019,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3516,
-      "lastModifiedDateTime": "2026-12-23T02:31:16Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:51Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_MEM_20261223.pdf",
       "childCount": null,
@@ -923,7 +1067,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3532,
-      "lastModifiedDateTime": "2026-12-23T02:31:13Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_HOU_at_PHI_20261223.pdf",
       "childCount": null,
@@ -971,7 +1115,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3518,
-      "lastModifiedDateTime": "2026-12-23T02:31:09Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:45Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_NYK_20261223.pdf",
       "childCount": null,
@@ -1019,7 +1163,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3510,
-      "lastModifiedDateTime": "2026-12-23T02:31:06Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:38Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHI_at_MIA_20261223.pdf",
       "childCount": null,
@@ -1067,7 +1211,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3516,
-      "lastModifiedDateTime": "2026-12-23T02:31:03Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:34Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_BKN_20261223.pdf",
       "childCount": null,
@@ -1115,7 +1259,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3518,
-      "lastModifiedDateTime": "2026-12-23T02:31:00Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:30Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_POR_at_BOS_20261223.pdf",
       "childCount": null,
@@ -1163,7 +1307,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3526,
-      "lastModifiedDateTime": "2026-12-23T02:30:56Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_WAS_20261223.pdf",
       "childCount": null,
@@ -1211,7 +1355,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3513,
-      "lastModifiedDateTime": "2026-12-23T02:30:52Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:22Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_ORL_20261223.pdf",
       "childCount": null,
@@ -1259,7 +1403,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3512,
-      "lastModifiedDateTime": "2026-12-23T02:30:09Z",
+      "lastModifiedDateTime": "2026-12-23T14:09:13Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_ATL_20261223.pdf",
       "childCount": null,
@@ -1307,7 +1451,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11456,
-      "lastModifiedDateTime": "2026-12-23T14:02:13Z",
+      "lastModifiedDateTime": "2026-12-23T14:06:25Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DAL_at_GSW_20261222.pdf",
       "childCount": null,
@@ -1355,7 +1499,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11459,
-      "lastModifiedDateTime": "2026-12-23T14:01:52Z",
+      "lastModifiedDateTime": "2026-12-23T14:06:08Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_OKC_20261222.pdf",
       "childCount": null,
@@ -1403,7 +1547,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11446,
-      "lastModifiedDateTime": "2026-12-23T14:01:32Z",
+      "lastModifiedDateTime": "2026-12-23T14:05:44Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_WAS_20261222.pdf",
       "childCount": null,
@@ -2794,8 +2938,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1877439,
-      "lastModifiedDateTime": "2026-12-23T14:02:19Z",
+      "size": 11452,
+      "lastModifiedDateTime": "2026-12-23T14:20:47Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_HOU_at_MEM_20261218.pdf",
       "childCount": null,
@@ -2806,8 +2950,8 @@
         "Partida": "Houston Rockets @ Memphis Grizzlies",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Houston Rockets 131 x 104 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
@@ -2815,7 +2959,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 22:00",
@@ -2824,8 +2968,8 @@
         "Partida": "Houston Rockets @ Memphis Grizzlies",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Houston Rockets 131 x 104 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
@@ -2833,7 +2977,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -2842,8 +2986,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1324547,
-      "lastModifiedDateTime": "2026-12-23T13:58:34Z",
+      "size": 11436,
+      "lastModifiedDateTime": "2026-12-23T14:17:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAC_at_MIA_20261218.pdf",
       "childCount": null,
@@ -2854,8 +2998,8 @@
         "Partida": "LA Clippers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "LA Clippers 106 x 117 Miami Heat",
         "Criado_Por": "svc.captacao",
@@ -2863,7 +3007,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 22:00",
@@ -2872,8 +3016,8 @@
         "Partida": "LA Clippers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "LA Clippers 106 x 117 Miami Heat",
         "Criado_Por": "svc.captacao",
@@ -2881,7 +3025,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -2890,8 +3034,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2814573,
-      "lastModifiedDateTime": "2026-12-23T14:00:38Z",
+      "size": 11459,
+      "lastModifiedDateTime": "2026-12-23T14:17:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_DET_20261218.pdf",
       "childCount": null,
@@ -2902,8 +3046,8 @@
         "Partida": "Cleveland Cavaliers @ Detroit Pistons",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Cleveland Cavaliers 109 x 118 Detroit Pistons",
         "Criado_Por": "svc.captacao",
@@ -2911,7 +3055,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:30",
@@ -2920,8 +3064,8 @@
         "Partida": "Cleveland Cavaliers @ Detroit Pistons",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Cleveland Cavaliers 109 x 118 Detroit Pistons",
         "Criado_Por": "svc.captacao",
@@ -2929,7 +3073,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -2938,8 +3082,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1919139,
-      "lastModifiedDateTime": "2026-12-23T13:55:50Z",
+      "size": 11444,
+      "lastModifiedDateTime": "2026-12-23T14:17:01Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ORL_at_BKN_20261218.pdf",
       "childCount": null,
@@ -2950,8 +3094,8 @@
         "Partida": "Orlando Magic @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Orlando Magic 101 x 97 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
@@ -2959,7 +3103,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:30",
@@ -2968,8 +3112,8 @@
         "Partida": "Orlando Magic @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Orlando Magic 101 x 97 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
@@ -2977,7 +3121,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -2986,8 +3130,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2254212,
-      "lastModifiedDateTime": "2026-12-23T13:50:30Z",
+      "size": 11433,
+      "lastModifiedDateTime": "2026-12-23T14:16:36Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_BOS_20261218.pdf",
       "childCount": null,
@@ -2998,8 +3142,8 @@
         "Partida": "Utah Jazz @ Boston Celtics",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Utah Jazz 129 x 144 Boston Celtics",
         "Criado_Por": "svc.captacao",
@@ -3007,7 +3151,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:30",
@@ -3016,8 +3160,8 @@
         "Partida": "Utah Jazz @ Boston Celtics",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Utah Jazz 129 x 144 Boston Celtics",
         "Criado_Por": "svc.captacao",
@@ -3025,7 +3169,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -3034,8 +3178,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2669785,
-      "lastModifiedDateTime": "2026-12-23T14:02:02Z",
+      "size": 11604,
+      "lastModifiedDateTime": "2026-12-23T14:16:14Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_GSW_at_TOR_20261218.pdf",
       "childCount": null,
@@ -3046,8 +3190,8 @@
         "Partida": "Golden State Warriors @ Toronto Raptors",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Golden State Warriors 112 x 115 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -3055,7 +3199,7 @@
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:00",
@@ -3064,8 +3208,8 @@
         "Partida": "Golden State Warriors @ Toronto Raptors",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Golden State Warriors 112 x 115 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -3073,7 +3217,7 @@
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -3082,8 +3226,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2080142,
-      "lastModifiedDateTime": "2026-12-23T13:58:37Z",
+      "size": 11478,
+      "lastModifiedDateTime": "2026-12-23T14:15:53Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_WAS_20261218.pdf",
       "childCount": null,
@@ -3094,8 +3238,8 @@
         "Partida": "New York Knicks @ Washington Wizards",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "New York Knicks 105 x 108 Washington Wizards",
         "Criado_Por": "svc.captacao",
@@ -3103,7 +3247,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:00",
@@ -3112,8 +3256,8 @@
         "Partida": "New York Knicks @ Washington Wizards",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "New York Knicks 105 x 108 Washington Wizards",
         "Criado_Por": "svc.captacao",
@@ -3121,7 +3265,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -3130,8 +3274,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2725048,
-      "lastModifiedDateTime": "2026-12-23T13:52:34Z",
+      "size": 11467,
+      "lastModifiedDateTime": "2026-12-23T14:15:29Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_CHA_20261218.pdf",
       "childCount": null,
@@ -3142,8 +3286,8 @@
         "Partida": "Oklahoma City Thunder @ Charlotte Hornets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Oklahoma City Thunder 109 x 121 Charlotte Hornets",
         "Criado_Por": "svc.captacao",
@@ -3151,7 +3295,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "18/12/2026 21:00",
@@ -3160,8 +3304,8 @@
         "Partida": "Oklahoma City Thunder @ Charlotte Hornets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
         "Auditado": true,
         "Placar": "Oklahoma City Thunder 109 x 121 Charlotte Hornets",
         "Criado_Por": "svc.captacao",
@@ -3169,7 +3313,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "99.0%"
+        "confianca": "Game Book Homologado"
       }
     },
     {
@@ -3322,8 +3466,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 12509,
-      "lastModifiedDateTime": "2026-12-18T03:04:33Z",
+      "size": 1843066,
+      "lastModifiedDateTime": "2026-12-23T14:12:02Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAL_at_MIN_20261216.pdf",
       "childCount": null,
@@ -3334,8 +3478,8 @@
         "Partida": "Los Angeles Lakers @ Minnesota Timberwolves",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Los Angeles Lakers 121 x 118 Minnesota Timberwolves",
         "Criado_Por": "svc.captacao",
@@ -3343,7 +3487,7 @@
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 23:47",
@@ -3352,8 +3496,8 @@
         "Partida": "Los Angeles Lakers @ Minnesota Timberwolves",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Los Angeles Lakers 121 x 118 Minnesota Timberwolves",
         "Criado_Por": "svc.captacao",
@@ -3361,7 +3505,7 @@
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3370,8 +3514,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11458,
-      "lastModifiedDateTime": "2026-12-18T03:01:27Z",
+      "size": 1902463,
+      "lastModifiedDateTime": "2026-12-23T14:10:24Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIL_at_HOU_20261216.pdf",
       "childCount": null,
@@ -3382,8 +3526,8 @@
         "Partida": "Milwaukee Bucks @ Houston Rockets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Milwaukee Bucks 111 x 122 Houston Rockets",
         "Criado_Por": "svc.captacao",
@@ -3391,7 +3535,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 22:30",
@@ -3400,8 +3544,8 @@
         "Partida": "Milwaukee Bucks @ Houston Rockets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Milwaukee Bucks 111 x 122 Houston Rockets",
         "Criado_Por": "svc.captacao",
@@ -3409,7 +3553,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3418,8 +3562,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11468,
-      "lastModifiedDateTime": "2026-12-18T03:00:20Z",
+      "size": 2344156,
+      "lastModifiedDateTime": "2026-12-23T14:08:33Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAC_at_OKC_20261216.pdf",
       "childCount": null,
@@ -3430,8 +3574,8 @@
         "Partida": "Sacramento Kings @ Oklahoma City Thunder",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Sacramento Kings 102 x 113 Oklahoma City Thunder",
         "Criado_Por": "svc.captacao",
@@ -3439,7 +3583,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 22:00",
@@ -3448,8 +3592,8 @@
         "Partida": "Sacramento Kings @ Oklahoma City Thunder",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Sacramento Kings 102 x 113 Oklahoma City Thunder",
         "Criado_Por": "svc.captacao",
@@ -3457,7 +3601,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3466,8 +3610,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11457,
-      "lastModifiedDateTime": "2026-12-18T03:00:03Z",
+      "size": 2217701,
+      "lastModifiedDateTime": "2026-12-23T14:10:14Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_NOP_20261216.pdf",
       "childCount": null,
@@ -3478,8 +3622,8 @@
         "Partida": "New York Knicks @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "New York Knicks 114 x 113 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -3487,7 +3631,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 22:00",
@@ -3496,8 +3640,8 @@
         "Partida": "New York Knicks @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "New York Knicks 114 x 113 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -3505,7 +3649,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3514,8 +3658,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11437,
-      "lastModifiedDateTime": "2026-12-18T02:59:48Z",
+      "size": 2622742,
+      "lastModifiedDateTime": "2026-12-23T14:11:14Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIA_at_MEM_20261216.pdf",
       "childCount": null,
@@ -3526,8 +3670,8 @@
         "Partida": "Miami Heat @ Memphis Grizzlies",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Miami Heat 106 x 113 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
@@ -3535,7 +3679,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 22:00",
@@ -3544,8 +3688,8 @@
         "Partida": "Miami Heat @ Memphis Grizzlies",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Miami Heat 106 x 113 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
@@ -3553,7 +3697,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3562,8 +3706,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11449,
-      "lastModifiedDateTime": "2026-12-18T02:59:34Z",
+      "size": 1899082,
+      "lastModifiedDateTime": "2026-12-23T14:05:57Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_CHI_20261216.pdf",
       "childCount": null,
@@ -3574,8 +3718,8 @@
         "Partida": "Utah Jazz @ Chicago Bulls",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Utah Jazz 96 x 131 Chicago Bulls",
         "Criado_Por": "svc.captacao",
@@ -3583,7 +3727,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 22:00",
@@ -3592,8 +3736,8 @@
         "Partida": "Utah Jazz @ Chicago Bulls",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Utah Jazz 96 x 131 Chicago Bulls",
         "Criado_Por": "svc.captacao",
@@ -3601,7 +3745,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3610,8 +3754,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11443,
-      "lastModifiedDateTime": "2026-12-18T02:59:19Z",
+      "size": 2243291,
+      "lastModifiedDateTime": "2026-12-23T14:08:52Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_TOR_20261216.pdf",
       "childCount": null,
@@ -3622,8 +3766,8 @@
         "Partida": "San Antonio Spurs @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "San Antonio Spurs 106 x 93 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -3631,7 +3775,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 21:30",
@@ -3640,8 +3784,8 @@
         "Partida": "San Antonio Spurs @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "San Antonio Spurs 106 x 93 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -3649,7 +3793,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3802,8 +3946,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11445,
-      "lastModifiedDateTime": "2026-12-18T02:58:06Z",
+      "size": 2439175,
+      "lastModifiedDateTime": "2026-12-23T14:09:22Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_PHX_at_DET_20261216.pdf",
       "childCount": null,
@@ -3814,8 +3958,8 @@
         "Partida": "Phoenix Suns @ Detroit Pistons",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Phoenix Suns 120 x 108 Detroit Pistons",
         "Criado_Por": "svc.captacao",
@@ -3823,7 +3967,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 21:00",
@@ -3832,8 +3976,8 @@
         "Partida": "Phoenix Suns @ Detroit Pistons",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Phoenix Suns 120 x 108 Detroit Pistons",
         "Criado_Por": "svc.captacao",
@@ -3841,7 +3985,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3850,8 +3994,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11431,
-      "lastModifiedDateTime": "2026-12-18T02:57:47Z",
+      "size": 2640196,
+      "lastModifiedDateTime": "2026-12-23T14:12:04Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAC_at_CHA_20261216.pdf",
       "childCount": null,
@@ -3862,8 +4006,8 @@
         "Partida": "LA Clippers @ Charlotte Hornets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "LA Clippers 86 x 109 Charlotte Hornets",
         "Criado_Por": "svc.captacao",
@@ -3871,7 +4015,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 21:00",
@@ -3880,8 +4024,8 @@
         "Partida": "LA Clippers @ Charlotte Hornets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "LA Clippers 86 x 109 Charlotte Hornets",
         "Criado_Por": "svc.captacao",
@@ -3889,7 +4033,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -3898,8 +4042,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 12515,
-      "lastModifiedDateTime": "2026-12-18T02:57:34Z",
+      "size": 2243602,
+      "lastModifiedDateTime": "2026-12-23T14:08:15Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_BOS_20261216.pdf",
       "childCount": null,
@@ -3910,8 +4054,8 @@
         "Partida": "Washington Wizards @ Boston Celtics",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Washington Wizards 114 x 119 Boston Celtics",
         "Criado_Por": "svc.captacao",
@@ -3919,7 +4063,7 @@
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "16/12/2026 21:00",
@@ -3928,8 +4072,8 @@
         "Partida": "Washington Wizards @ Boston Celtics",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Washington Wizards 114 x 119 Boston Celtics",
         "Criado_Por": "svc.captacao",
@@ -3937,7 +4081,7 @@
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
