@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-23T14:57:26Z",
+  "updated_at": "2026-12-23T14:58:43Z",
   "items_count": 390,
   "items": [
     {
@@ -5626,8 +5626,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11460,
-      "lastModifiedDateTime": "2026-12-12T03:00:27Z",
+      "size": 2517797,
+      "lastModifiedDateTime": "2026-12-23T14:54:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_GSW_20261210.pdf",
       "childCount": null,
@@ -5638,8 +5638,8 @@
         "Partida": "Denver Nuggets @ Golden State Warriors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Denver Nuggets 117 x 142 Golden State Warriors",
         "Criado_Por": "svc.captacao",
@@ -5647,7 +5647,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "11/12/2026 00:00",
@@ -5656,8 +5656,8 @@
         "Partida": "Denver Nuggets @ Golden State Warriors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Denver Nuggets 117 x 142 Golden State Warriors",
         "Criado_Por": "svc.captacao",
@@ -5665,7 +5665,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -5818,8 +5818,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11444,
-      "lastModifiedDateTime": "2026-12-12T02:59:30Z",
+      "size": 2438874,
+      "lastModifiedDateTime": "2026-12-23T14:54:08Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_MIA_20261210.pdf",
       "childCount": null,
@@ -5830,8 +5830,8 @@
         "Partida": "Cleveland Cavaliers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Cleveland Cavaliers 89 x 139 Miami Heat",
         "Criado_Por": "svc.captacao",
@@ -5839,7 +5839,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "10/12/2026 21:30",
@@ -5848,8 +5848,8 @@
         "Partida": "Cleveland Cavaliers @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Cleveland Cavaliers 89 x 139 Miami Heat",
         "Criado_Por": "svc.captacao",
@@ -5857,7 +5857,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -5914,8 +5914,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11502,
-      "lastModifiedDateTime": "2026-12-12T02:59:04Z",
+      "size": 2045334,
+      "lastModifiedDateTime": "2026-12-23T14:51:13Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_PHI_20261210.pdf",
       "childCount": null,
@@ -5926,8 +5926,8 @@
         "Partida": "Detroit Pistons @ Philadelphia 76ers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Detroit Pistons 110 x 93 Philadelphia 76ers",
         "Criado_Por": "svc.captacao",
@@ -5935,7 +5935,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "10/12/2026 21:00",
@@ -5944,8 +5944,8 @@
         "Partida": "Detroit Pistons @ Philadelphia 76ers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Detroit Pistons 110 x 93 Philadelphia 76ers",
         "Criado_Por": "svc.captacao",
@@ -5953,7 +5953,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6010,8 +6010,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11435,
-      "lastModifiedDateTime": "2026-12-12T02:58:32Z",
+      "size": 2690941,
+      "lastModifiedDateTime": "2026-12-23T14:52:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHI_at_ORL_20261210.pdf",
       "childCount": null,
@@ -6022,8 +6022,8 @@
         "Partida": "Chicago Bulls @ Orlando Magic",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Chicago Bulls 106 x 101 Orlando Magic",
         "Criado_Por": "svc.captacao",
@@ -6031,7 +6031,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "10/12/2026 21:00",
@@ -6040,8 +6040,8 @@
         "Partida": "Chicago Bulls @ Orlando Magic",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Chicago Bulls 106 x 101 Orlando Magic",
         "Criado_Por": "svc.captacao",
@@ -6049,7 +6049,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6106,8 +6106,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11612,
-      "lastModifiedDateTime": "2026-12-10T02:58:08Z",
+      "size": 2582639,
+      "lastModifiedDateTime": "2026-12-23T14:53:24Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_MEM_20261208.pdf",
       "childCount": null,
@@ -6118,8 +6118,8 @@
         "Partida": "San Antonio Spurs @ Memphis Grizzlies",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "San Antonio Spurs 109 x 91 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
@@ -6127,7 +6127,7 @@
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "08/12/2026 23:30",
@@ -6136,8 +6136,8 @@
         "Partida": "San Antonio Spurs @ Memphis Grizzlies",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "San Antonio Spurs 109 x 91 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
@@ -6145,7 +6145,7 @@
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6154,8 +6154,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11586,
-      "lastModifiedDateTime": "2026-12-10T02:55:25Z",
+      "size": 1734423,
+      "lastModifiedDateTime": "2026-12-23T14:54:01Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BOS_at_ATL_20261208.pdf",
       "childCount": null,
@@ -6166,8 +6166,8 @@
         "Partida": "Boston Celtics @ Atlanta Hawks",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Boston Celtics 111 x 97 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
@@ -6175,7 +6175,7 @@
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "08/12/2026 21:00",
@@ -6184,8 +6184,8 @@
         "Partida": "Boston Celtics @ Atlanta Hawks",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Boston Celtics 111 x 97 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
@@ -6193,7 +6193,7 @@
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6250,8 +6250,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11467,
-      "lastModifiedDateTime": "2026-12-09T02:58:04Z",
+      "size": 2518530,
+      "lastModifiedDateTime": "2026-12-23T14:55:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_GSW_at_NOP_20261207.pdf",
       "childCount": null,
@@ -6262,8 +6262,8 @@
         "Partida": "Golden State Warriors @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Golden State Warriors 120 x 119 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -6271,7 +6271,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "07/12/2026 22:00",
@@ -6280,8 +6280,8 @@
         "Partida": "Golden State Warriors @ New Orleans Pelicans",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Golden State Warriors 120 x 119 New Orleans Pelicans",
         "Criado_Por": "svc.captacao",
@@ -6289,7 +6289,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6298,8 +6298,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11443,
-      "lastModifiedDateTime": "2026-12-09T02:57:38Z",
+      "size": 2338737,
+      "lastModifiedDateTime": "2026-12-23T14:56:57Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BKN_at_CHI_20261207.pdf",
       "childCount": null,
@@ -6310,8 +6310,8 @@
         "Partida": "Brooklyn Nets @ Chicago Bulls",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Brooklyn Nets 118 x 91 Chicago Bulls",
         "Criado_Por": "svc.captacao",
@@ -6319,7 +6319,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "07/12/2026 22:00",
@@ -6328,8 +6328,8 @@
         "Partida": "Brooklyn Nets @ Chicago Bulls",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Brooklyn Nets 118 x 91 Chicago Bulls",
         "Criado_Por": "svc.captacao",
@@ -6337,7 +6337,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6346,8 +6346,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11438,
-      "lastModifiedDateTime": "2026-12-09T02:57:22Z",
+      "size": 1817257,
+      "lastModifiedDateTime": "2026-12-23T14:55:49Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_TOR_20261207.pdf",
       "childCount": null,
@@ -6358,8 +6358,8 @@
         "Partida": "Charlotte Hornets @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Charlotte Hornets 111 x 117 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -6367,7 +6367,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "07/12/2026 21:30",
@@ -6376,8 +6376,8 @@
         "Partida": "Charlotte Hornets @ Toronto Raptors",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Charlotte Hornets 111 x 117 Toronto Raptors",
         "Criado_Por": "svc.captacao",
@@ -6385,7 +6385,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
@@ -6394,8 +6394,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 11435,
-      "lastModifiedDateTime": "2026-12-09T02:56:55Z",
+      "size": 2400761,
+      "lastModifiedDateTime": "2026-12-23T14:55:33Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIA_at_IND_20261207.pdf",
       "childCount": null,
@@ -6406,8 +6406,8 @@
         "Partida": "Miami Heat @ Indiana Pacers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Miami Heat 110 x 138 Indiana Pacers",
         "Criado_Por": "svc.captacao",
@@ -6415,7 +6415,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "07/12/2026 21:00",
@@ -6424,8 +6424,8 @@
         "Partida": "Miami Heat @ Indiana Pacers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Game Book Homologado",
-        "Confianca": "Game Book Homologado",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "Miami Heat 110 x 138 Indiana Pacers",
         "Criado_Por": "svc.captacao",
@@ -6433,7 +6433,7 @@
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Game Book Homologado"
+        "confianca": "99.0%"
       }
     },
     {
