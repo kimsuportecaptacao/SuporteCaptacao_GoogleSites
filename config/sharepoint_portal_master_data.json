@@ -63364,9 +63364,40 @@
       "displayName": "Painel de gestão de serviços dos CS",
       "name": "Painel de gesto de servios dos CS",
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-12-24T21:54:04Z",
-      "items_count": 3954,
+      "lastModifiedDateTime": "2026-12-24T21:54:27Z",
+      "items_count": 3955,
       "items": [
+        {
+          "Title": "Brasil",
+          "Hostname": "CS-BRSP-REPUCOM",
+          "Pra_x00e7_a": "Nacional",
+          "CS": 1.0,
+          "Nome_Servico": "Tanium Client",
+          "Versao_Instalada": "7.8.4.1394",
+          "Versao_Desejada": "7.8.4.1394",
+          "Status_Servico": "Em Execução",
+          "Acao_Solicitada": "Nenhuma",
+          "Status_Atualizacao": "Atualizado",
+          "Ultima_atualizacao": "2026-12-24T21:52:45Z",
+          "Url_Comunicacao": "Nenhuma",
+          "Url_Comunicacao_Desejavel": "Nenhuma",
+          "Acao_Solicitada_Url": "Nenhuma",
+          "AutoRestart": "Não",
+          "Modified": "2026-12-24T21:54:27Z",
+          "id": "415590",
+          "ContentType": "Item",
+          "Created": "2026-12-24T21:54:27Z",
+          "AuthorLookupId": "1073741822",
+          "EditorLookupId": "1073741822",
+          "Attachments": false,
+          "AppAuthorLookupId": "60",
+          "AppEditorLookupId": "60",
+          "CriadoPor": "SharePoint App",
+          "ModificadoPor": "SharePoint App",
+          "IndicadoresDePrazosEEtapa": "Brasil",
+          "Modificado": "2026-12-24T21:54:27Z",
+          "Criado": "2026-12-24T21:54:27Z"
+        },
         {
           "Title": "Brasil",
           "Hostname": "CS-BRSP-REPUCOM",
@@ -174318,14 +174349,14 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-24T21:21:14Z",
+          "Ultima_atualizacao": "2026-12-24T21:54:22Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "142 MB",
-          "Modified": "2026-12-24T21:21:16Z",
+          "Ram_Uso": "144 MB",
+          "Modified": "2026-12-24T21:54:23Z",
           "id": "192395",
           "ContentType": "Item",
           "Created": "2026-10-31T02:03:12Z",
@@ -174337,7 +174368,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-24T21:21:16Z",
+          "Modificado": "2026-12-24T21:54:23Z",
           "Criado": "2026-10-31T02:03:12Z"
         },
         {
@@ -174417,14 +174448,14 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Nenhuma",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-24T21:21:18Z",
+          "Ultima_atualizacao": "2026-12-24T21:54:10Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "<1%",
-          "Ram_Uso": "145 MB",
-          "Modified": "2026-12-24T21:21:19Z",
+          "Ram_Uso": "156 MB",
+          "Modified": "2026-12-24T21:54:11Z",
           "id": "199031",
           "ContentType": "Item",
           "Created": "2026-10-31T05:51:37Z",
@@ -174436,7 +174467,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-24T21:21:19Z",
+          "Modificado": "2026-12-24T21:54:11Z",
           "Criado": "2026-10-31T05:51:37Z"
         },
         {
@@ -175006,16 +175037,16 @@
           "Status_Servico": "Em Execução",
           "Acao_Solicitada": "Atualizar",
           "Status_Atualizacao": "Atualizado",
-          "Ultima_atualizacao": "2026-12-24T21:21:14Z",
+          "Ultima_atualizacao": "2026-12-24T21:54:22Z",
           "Url_Comunicacao": "Nenhuma",
           "Url_Comunicacao_Desejavel": "Nenhuma",
           "Acao_Solicitada_Url": "Nenhuma",
           "AutoRestart": "Não",
           "Cpu_Uso": "21%",
-          "Ram_Uso": "27% (135 MB)",
+          "Ram_Uso": "12% (64 MB)",
           "Disco_D_Livre_GB": "47,4 GB",
           "Uptime_Dias": "2,4 dias",
-          "Modified": "2026-12-24T21:21:16Z",
+          "Modified": "2026-12-24T21:54:23Z",
           "id": "192902",
           "ContentType": "Item",
           "Created": "2026-10-31T02:21:06Z",
@@ -175027,7 +175058,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Brasil [🟢 Saudável]",
-          "Modificado": "2026-12-24T21:21:16Z",
+          "Modificado": "2026-12-24T21:54:23Z",
           "Criado": "2026-10-31T02:21:06Z"
         },
         {
@@ -198370,7 +198401,7 @@
           "Criado": "2026-10-23T19:19:35Z"
         }
       ],
-      "last_sync_utc": "2026-12-24T21:54:10.969327+00:00",
+      "last_sync_utc": "2026-12-24T21:57:06.779311+00:00",
       "columns": [
         {
           "name": "Hostname",
@@ -225295,7 +225326,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-24T21:44:55Z",
+      "lastModifiedDateTime": "2026-12-24T21:57:02Z",
       "items_count": 413,
       "items": [
         {
@@ -228474,7 +228505,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:46Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:23:28Z",
+          "Modified": "2026-12-24T21:49:49Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11442",
@@ -228488,7 +228519,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DET_at_ATL_20261223.pdf",
-          "Modificado": "2026-12-24T21:23:28Z",
+          "Modificado": "2026-12-24T21:49:49Z",
           "Criado": "2026-12-19T13:49:46Z"
         },
         {
@@ -228505,7 +228536,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:48Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:23:47Z",
+          "Modified": "2026-12-24T21:50:09Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11442",
@@ -228519,7 +228550,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_CHA_at_ORL_20261223.pdf",
-          "Modificado": "2026-12-24T21:23:47Z",
+          "Modificado": "2026-12-24T21:50:09Z",
           "Criado": "2026-12-19T13:49:48Z"
         },
         {
@@ -228567,7 +228598,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:51Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:24:06Z",
+          "Modified": "2026-12-24T21:50:29Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11463",
@@ -228581,7 +228612,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_CLE_at_WAS_20261223.pdf",
-          "Modificado": "2026-12-24T21:24:06Z",
+          "Modificado": "2026-12-24T21:50:29Z",
           "Criado": "2026-12-19T13:49:51Z"
         },
         {
@@ -228598,7 +228629,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-20T01:52:21Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:24:29Z",
+          "Modified": "2026-12-24T21:50:51Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "12674",
@@ -228612,7 +228643,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_POR_at_BOS_20261223.pdf",
-          "Modificado": "2026-12-24T21:24:29Z",
+          "Modificado": "2026-12-24T21:50:51Z",
           "Criado": "2026-12-20T01:52:21Z"
         },
         {
@@ -228629,7 +228660,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-20T13:59:45Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:24:49Z",
+          "Modified": "2026-12-24T21:54:56Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11454",
@@ -228643,7 +228674,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_SAS_at_BKN_20261223.pdf",
-          "Modificado": "2026-12-24T21:24:49Z",
+          "Modificado": "2026-12-24T21:54:56Z",
           "Criado": "2026-12-20T13:59:45Z"
         },
         {
@@ -228660,7 +228691,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-20T13:59:49Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:27:39Z",
+          "Modified": "2026-12-24T21:55:16Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11448",
@@ -228674,7 +228705,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_CHI_at_MIA_20261223.pdf",
-          "Modificado": "2026-12-24T21:27:39Z",
+          "Modificado": "2026-12-24T21:55:16Z",
           "Criado": "2026-12-20T13:59:49Z"
         },
         {
@@ -228691,7 +228722,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-20T13:59:52Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:28:00Z",
+          "Modified": "2026-12-24T21:55:36Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11445",
@@ -228705,7 +228736,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_UTA_at_NYK_20261223.pdf",
-          "Modificado": "2026-12-24T21:28:00Z",
+          "Modificado": "2026-12-24T21:55:36Z",
           "Criado": "2026-12-20T13:59:52Z"
         },
         {
@@ -228722,7 +228753,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T02:08:42Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:28:19Z",
+          "Modified": "2026-12-24T21:56:00Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11612",
@@ -228736,7 +228767,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_HOU_at_PHI_20261223.pdf",
-          "Modificado": "2026-12-24T21:28:19Z",
+          "Modificado": "2026-12-24T21:56:00Z",
           "Criado": "2026-12-21T02:08:42Z"
         },
         {
@@ -228753,7 +228784,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T02:08:46Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:28:38Z",
+          "Modified": "2026-12-24T21:56:23Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11447",
@@ -228767,7 +228798,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_TOR_at_MEM_20261223.pdf",
-          "Modificado": "2026-12-24T21:28:38Z",
+          "Modificado": "2026-12-24T21:56:23Z",
           "Criado": "2026-12-21T02:08:46Z"
         },
         {
@@ -228784,7 +228815,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T02:08:49Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:28:58Z",
+          "Modified": "2026-12-24T21:56:43Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11303",
@@ -228798,7 +228829,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_MIN_at_MIL_20261223.pdf",
-          "Modificado": "2026-12-24T21:28:58Z",
+          "Modificado": "2026-12-24T21:56:43Z",
           "Criado": "2026-12-21T02:08:49Z"
         },
         {
@@ -228815,7 +228846,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T02:08:53Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:29:18Z",
+          "Modified": "2026-12-24T21:57:02Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11473",
@@ -228829,7 +228860,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_OKC_at_NOP_20261223.pdf",
-          "Modificado": "2026-12-24T21:29:18Z",
+          "Modificado": "2026-12-24T21:57:02Z",
           "Criado": "2026-12-21T02:08:53Z"
         },
         {
@@ -231791,7 +231822,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:32Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:21:27Z",
+          "Modified": "2026-12-24T21:47:51Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11445",
@@ -231805,7 +231836,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_IND_at_LAL_20261221.pdf",
-          "Modificado": "2026-12-24T21:21:27Z",
+          "Modificado": "2026-12-24T21:47:51Z",
           "Criado": "2026-12-19T13:49:32Z"
         },
         {
@@ -231822,7 +231853,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:35Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:21:50Z",
+          "Modified": "2026-12-24T21:48:20Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11441",
@@ -231836,7 +231867,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DEN_at_LAC_20261221.pdf",
-          "Modificado": "2026-12-24T21:21:50Z",
+          "Modificado": "2026-12-24T21:48:20Z",
           "Criado": "2026-12-19T13:49:35Z"
         },
         {
@@ -231853,7 +231884,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:37Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:22:13Z",
+          "Modified": "2026-12-24T21:48:40Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11446",
@@ -231867,7 +231898,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_TOR_at_WAS_20261222.pdf",
-          "Modificado": "2026-12-24T21:22:13Z",
+          "Modificado": "2026-12-24T21:48:40Z",
           "Criado": "2026-12-19T13:49:37Z"
         },
         {
@@ -231884,7 +231915,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:40Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:22:35Z",
+          "Modified": "2026-12-24T21:49:04Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11459",
@@ -231898,7 +231929,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DET_at_OKC_20261222.pdf",
-          "Modificado": "2026-12-24T21:22:35Z",
+          "Modificado": "2026-12-24T21:49:04Z",
           "Criado": "2026-12-19T13:49:40Z"
         },
         {
@@ -231915,7 +231946,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-19T13:49:43Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T21:23:08Z",
+          "Modified": "2026-12-24T21:49:28Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11456",
@@ -231929,7 +231960,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DAL_at_GSW_20261222.pdf",
-          "Modificado": "2026-12-24T21:23:08Z",
+          "Modificado": "2026-12-24T21:49:28Z",
           "Criado": "2026-12-19T13:49:43Z"
         },
         {
@@ -238102,7 +238133,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-24T21:47:31.430153+00:00",
+      "last_sync_utc": "2026-12-24T21:57:09.403904+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -267827,9 +267858,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.1:5001",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T21:34:58Z",
+          "Atualizacao": "2026-12-24T21:54:30Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T21:35:01Z",
+          "Modified": "2026-12-24T21:54:32Z",
           "id": "182678",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -267841,7 +267872,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video (Copa do Brasil)",
-          "Modificado": "2026-12-24T21:35:01Z",
+          "Modificado": "2026-12-24T21:54:32Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -267863,9 +267894,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://225.0.0.2:5002",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T21:34:58Z",
+          "Atualizacao": "2026-12-24T21:54:30Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T21:35:01Z",
+          "Modified": "2026-12-24T21:54:33Z",
           "id": "182679",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:42Z",
@@ -267877,7 +267908,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Prime Video BKP (Copa do Brasil)",
-          "Modificado": "2026-12-24T21:35:01Z",
+          "Modificado": "2026-12-24T21:54:33Z",
           "Criado": "2026-11-27T23:38:42Z"
         },
         {
@@ -267935,9 +267966,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "udp://127.0.0.1:1236",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T21:34:58Z",
+          "Atualizacao": "2026-12-24T21:54:30Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T21:35:02Z",
+          "Modified": "2026-12-24T21:54:33Z",
           "id": "182681",
           "ContentType": "Item",
           "Created": "2026-11-27T23:38:44Z",
@@ -267949,7 +267980,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Globo Play",
-          "Modificado": "2026-12-24T21:35:02Z",
+          "Modificado": "2026-12-24T21:54:33Z",
           "Criado": "2026-11-27T23:38:44Z"
         },
         {
@@ -268151,9 +268182,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://cast.radiu.live:9300/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T21:35:29Z",
+          "Atualizacao": "2026-12-24T21:54:23Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T21:35:31Z",
+          "Modified": "2026-12-24T21:54:26Z",
           "id": "47774",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:14Z",
@@ -268165,7 +268196,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Itapoan FM",
-          "Modificado": "2026-12-24T21:35:31Z",
+          "Modificado": "2026-12-24T21:54:26Z",
           "Criado": "2026-10-31T09:09:14Z"
         },
         {
@@ -268187,9 +268218,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "https://ice.fabricahost.com.br/radiotropicalvix",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T21:35:29Z",
+          "Atualizacao": "2026-12-24T21:54:23Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T21:35:32Z",
+          "Modified": "2026-12-24T21:54:27Z",
           "id": "45237",
           "ContentType": "Item",
           "Created": "2026-10-31T06:28:01Z",
@@ -268201,7 +268232,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Rádio Tropical FM",
-          "Modificado": "2026-12-24T21:35:32Z",
+          "Modificado": "2026-12-24T21:54:27Z",
           "Criado": "2026-10-31T06:28:01Z"
         },
         {
@@ -268259,9 +268290,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://8577.brasilstream.com.br/stream",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T21:35:29Z",
+          "Atualizacao": "2026-12-24T21:54:23Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T21:35:33Z",
+          "Modified": "2026-12-24T21:54:27Z",
           "id": "47070",
           "ContentType": "Item",
           "Created": "2026-10-31T08:27:27Z",
@@ -268273,7 +268304,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Laser FM",
-          "Modificado": "2026-12-24T21:35:33Z",
+          "Modificado": "2026-12-24T21:54:27Z",
           "Criado": "2026-10-31T08:27:27Z"
         },
         {
@@ -286277,8 +286308,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-24T21:48:13Z",
-      "last_sync_utc": "2026-12-24T21:54:08.326028+00:00"
+      "lastModifiedDateTime": "2026-12-24T21:54:33Z",
+      "last_sync_utc": "2026-12-24T21:57:11.706892+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
