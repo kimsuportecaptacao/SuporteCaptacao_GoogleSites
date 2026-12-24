@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-24T11:55:13Z",
+  "updated_at": "2026-12-24T11:58:24Z",
   "items_count": 393,
   "items": [
     {
@@ -1403,7 +1403,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 12674,
-      "lastModifiedDateTime": "2026-12-24T11:26:41Z",
+      "lastModifiedDateTime": "2026-12-24T11:58:18Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_POR_at_BOS_20261223.pdf",
       "childCount": null,
