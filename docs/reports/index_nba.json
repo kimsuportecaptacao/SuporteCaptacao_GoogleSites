@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-24T01:09:13Z",
+  "updated_at": "2026-12-24T01:09:35Z",
   "items_count": 390,
   "items": [
     {
@@ -2171,7 +2171,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11437,
-      "lastModifiedDateTime": "2026-12-24T00:47:08Z",
+      "lastModifiedDateTime": "2026-12-24T01:09:30Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_BOS_20261220.pdf",
       "childCount": null,
