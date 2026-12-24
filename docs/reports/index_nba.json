@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-24T03:52:40Z",
+  "updated_at": "2026-12-24T03:55:18Z",
   "items_count": 393,
   "items": [
     {
@@ -1162,8 +1162,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3516,
-      "lastModifiedDateTime": "2026-12-24T02:42:53Z",
+      "size": 11447,
+      "lastModifiedDateTime": "2026-12-24T03:55:13Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_MEM_20261223.pdf",
       "childCount": null,
@@ -1174,16 +1174,16 @@
         "Partida": "Toronto Raptors @ Memphis Grizzlies",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Toronto Raptors 104 x 141 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
         "partida": "Toronto Raptors @ Memphis Grizzlies",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "23/12/2026 22:00",
@@ -1192,16 +1192,16 @@
         "Partida": "Toronto Raptors @ Memphis Grizzlies",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Toronto Raptors 104 x 141 Memphis Grizzlies",
         "Criado_Por": "svc.captacao",
         "partida": "Toronto Raptors @ Memphis Grizzlies",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
