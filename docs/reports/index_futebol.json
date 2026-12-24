@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-24T11:43:45Z",
+  "updated_at": "2026-12-24T11:48:28Z",
   "items_count": 46,
   "items": [
     {
@@ -298,8 +298,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1750324,
-      "lastModifiedDateTime": "2026-12-23T11:59:56Z",
+      "size": 1697265,
+      "lastModifiedDateTime": "2026-12-24T11:48:15Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_fluminense_x_mirassol_20261122.pdf",
       "childCount": null,
