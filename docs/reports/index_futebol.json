@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-24T12:57:16Z",
+  "updated_at": "2026-12-24T13:02:23Z",
   "items_count": 47,
   "items": [
     {
@@ -922,8 +922,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3333278,
-      "lastModifiedDateTime": "2026-12-23T13:11:10Z",
+      "size": 3267230,
+      "lastModifiedDateTime": "2026-12-24T13:02:17Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_fluminense_20261024.pdf",
       "childCount": null,
