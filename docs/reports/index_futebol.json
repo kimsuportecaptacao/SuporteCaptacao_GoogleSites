@@ -1,8 +1,8 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-24T12:24:48Z",
-  "items_count": 46,
+  "updated_at": "2026-12-24T12:29:23Z",
+  "items_count": 47,
   "items": [
     {
       "id": "PORTAL_C48453352DEB",
@@ -578,6 +578,54 @@
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
         "confianca": "99.0%"
+      }
+    },
+    {
+      "id": "PORTAL_2893A6585B22",
+      "name": "expert_athletico_paranaense_x_vasco_da_gama_20261104.pdf",
+      "type": "file",
+      "extension": "pdf",
+      "mime_type": "application/pdf",
+      "size": 3248717,
+      "lastModifiedDateTime": "2026-12-24T12:29:15Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
+      "webUrl": "reports/futebol/expert_athletico_paranaense_x_vasco_da_gama_20261104.pdf",
+      "childCount": null,
+      "fields": {
+        "Data_Hora": "04/11/2026 19:30",
+        "Data_Jogo": "04/11/2026 19:30",
+        "Campeonato": "Brasileiro Serie A",
+        "Partida": "Athletico Paranaense x Vasco da Gama",
+        "Plataforma": "Caze TV",
+        "Canal": "Caze TV",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
+        "Auditado": true,
+        "Placar": "",
+        "Criado_Por": "svc.captacao",
+        "partida": "Athletico Paranaense x Vasco da Gama",
+        "campeonato": "Brasileiro Serie A",
+        "plataforma": "Caze TV",
+        "canal": "Caze TV",
+        "confianca": "100.0%"
+      },
+      "meta": {
+        "Data_Hora": "04/11/2026 19:30",
+        "Data_Jogo": "04/11/2026 19:30",
+        "Campeonato": "Brasileiro Serie A",
+        "Partida": "Athletico Paranaense x Vasco da Gama",
+        "Plataforma": "Caze TV",
+        "Canal": "Caze TV",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
+        "Auditado": true,
+        "Placar": "",
+        "Criado_Por": "svc.captacao",
+        "partida": "Athletico Paranaense x Vasco da Gama",
+        "campeonato": "Brasileiro Serie A",
+        "plataforma": "Caze TV",
+        "canal": "Caze TV",
+        "confianca": "100.0%"
       }
     },
     {
