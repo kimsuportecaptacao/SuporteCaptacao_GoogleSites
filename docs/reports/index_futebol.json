@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-24T13:51:51Z",
+  "updated_at": "2026-12-24T13:56:28Z",
   "items_count": 47,
   "items": [
     {
@@ -1546,8 +1546,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3448882,
-      "lastModifiedDateTime": "2026-12-21T13:36:42Z",
+      "size": 3258415,
+      "lastModifiedDateTime": "2026-12-24T13:56:21Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_internacional_20260912.pdf",
       "childCount": null,
