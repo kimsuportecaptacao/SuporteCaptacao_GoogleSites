@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-24T23:08:47Z",
+  "updated_at": "2026-12-24T23:09:10Z",
   "items_count": 405,
   "items": [
     {
@@ -2459,7 +2459,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11462,
-      "lastModifiedDateTime": "2026-12-24T22:42:58Z",
+      "lastModifiedDateTime": "2026-12-24T23:09:04Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MEM_at_NOP_20261221.pdf",
       "childCount": null,
