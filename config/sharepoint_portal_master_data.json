@@ -225232,7 +225232,7 @@
       "displayName": "Relatorios_de_Jogos_NBA",
       "name": "Relatorios_de_Jogos_NBA",
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-12-24T21:01:58Z",
+      "lastModifiedDateTime": "2026-12-24T21:04:01Z",
       "items_count": 413,
       "items": [
         {
@@ -228814,7 +228814,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T14:16:32Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T20:31:40Z",
+          "Modified": "2026-12-24T21:02:58Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11599",
@@ -228828,7 +228828,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DEN_at_LAL_20261223.pdf",
-          "Modificado": "2026-12-24T20:31:40Z",
+          "Modificado": "2026-12-24T21:02:58Z",
           "Criado": "2026-12-21T14:16:32Z"
         },
         {
@@ -228876,7 +228876,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T14:16:35Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T20:32:01Z",
+          "Modified": "2026-12-24T21:03:21Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11431",
@@ -228890,7 +228890,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_DAL_at_SAC_20261223.pdf",
-          "Modificado": "2026-12-24T20:32:01Z",
+          "Modificado": "2026-12-24T21:03:21Z",
           "Criado": "2026-12-21T14:16:35Z"
         },
         {
@@ -228938,7 +228938,7 @@
           "ContentType": "Documento",
           "Created": "2026-12-21T14:16:37Z",
           "AuthorLookupId": "1073741822",
-          "Modified": "2026-12-24T20:32:27Z",
+          "Modified": "2026-12-24T21:03:58Z",
           "EditorLookupId": "1073741822",
           "_CheckinComment": "",
           "FileSizeDisplay": "11455",
@@ -228952,7 +228952,7 @@
           "CriadoPor": "SharePoint App",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Relatorio_NBA_GSW_at_LAC_20261223.pdf",
-          "Modificado": "2026-12-24T20:32:27Z",
+          "Modificado": "2026-12-24T21:03:58Z",
           "Criado": "2026-12-21T14:16:37Z"
         },
         {
@@ -238039,7 +238039,7 @@
           "Criado": "2026-10-29T00:33:30Z"
         }
       ],
-      "last_sync_utc": "2026-12-24T21:02:43.702046+00:00",
+      "last_sync_utc": "2026-12-24T21:07:40.078951+00:00",
       "columns": [
         {
           "name": "FileLeafRef",
@@ -266864,9 +266864,9 @@
           "GravandoMP3": "Não",
           "UrlStreaming": "N/A",
           "SourceAnalogico": "TW6802 PCI, Analog Capture (#02)",
-          "Atualizacao": "2026-12-24T20:08:47Z",
+          "Atualizacao": "2026-12-24T21:06:41Z",
           "AnalogAudioDevice": "TW6802 PCI, Analog WaveIn (#02)",
-          "Modified": "2026-12-24T20:08:50Z",
+          "Modified": "2026-12-24T21:06:49Z",
           "id": "149688",
           "ContentType": "Item",
           "Created": "2026-11-05T02:09:04Z",
@@ -266878,7 +266878,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Record TV",
-          "Modificado": "2026-12-24T20:08:50Z",
+          "Modificado": "2026-12-24T21:06:49Z",
           "Criado": "2026-11-05T02:09:04Z"
         },
         {
@@ -267620,9 +267620,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radios.poolwebwork.com.br/8024/stream?1768247574169",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T20:42:45Z",
+          "Atualizacao": "2026-12-24T21:02:36Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T20:42:55Z",
+          "Modified": "2026-12-24T21:02:46Z",
           "id": "47815",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:22Z",
@@ -267634,7 +267634,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Tri 105(santos)",
-          "Modificado": "2026-12-24T20:42:55Z",
+          "Modificado": "2026-12-24T21:02:46Z",
           "Criado": "2026-10-31T09:09:22Z"
         },
         {
@@ -267656,9 +267656,9 @@
           "GravandoMP3": "Sim",
           "UrlStreaming": "https://radio901.webnimbus.cloud/radioalpha/icecast.audio",
           "SourceAnalogico": "N/A",
-          "Atualizacao": "2026-12-24T20:42:45Z",
+          "Atualizacao": "2026-12-24T21:02:36Z",
           "AnalogAudioDevice": "N/A",
-          "Modified": "2026-12-24T20:42:55Z",
+          "Modified": "2026-12-24T21:02:46Z",
           "id": "47822",
           "ContentType": "Item",
           "Created": "2026-10-31T09:09:23Z",
@@ -267670,7 +267670,7 @@
           "CriadoPor": "svc.captacao",
           "ModificadoPor": "SharePoint App",
           "IndicadoresDePrazosEEtapa": "Radio Alpha FM",
-          "Modificado": "2026-12-24T20:42:55Z",
+          "Modificado": "2026-12-24T21:02:46Z",
           "Criado": "2026-10-31T09:09:23Z"
         },
         {
@@ -286214,8 +286214,8 @@
           "Criado": "2026-10-22T14:20:37Z"
         }
       ],
-      "lastModifiedDateTime": "2026-12-24T21:02:03Z",
-      "last_sync_utc": "2026-12-24T21:02:46.757831+00:00"
+      "lastModifiedDateTime": "2026-12-24T21:06:49Z",
+      "last_sync_utc": "2026-12-24T21:07:45.705267+00:00"
     },
     "Documentos": {
       "displayName": "Documentos",
