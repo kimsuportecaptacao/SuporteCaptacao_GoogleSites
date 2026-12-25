@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-25T10:12:13Z",
+  "updated_at": "2026-12-25T10:12:47Z",
   "items_count": 405,
   "items": [
     {
@@ -1835,7 +1835,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11445,
-      "lastModifiedDateTime": "2026-12-25T09:42:00Z",
+      "lastModifiedDateTime": "2026-12-25T10:12:30Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_UTA_at_NYK_20261223.pdf",
       "childCount": null,
