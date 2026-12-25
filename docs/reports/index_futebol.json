@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-25T13:23:50Z",
+  "updated_at": "2026-12-25T13:24:02Z",
   "items_count": 47,
   "items": [
     {
@@ -923,7 +923,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3319809,
-      "lastModifiedDateTime": "2026-12-25T13:23:44Z",
+      "lastModifiedDateTime": "2026-12-25T13:23:59Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_fluminense_20261024.pdf",
       "childCount": null,
@@ -934,8 +934,8 @@
         "Partida": "Chapecoense x Fluminense",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -943,7 +943,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "24/10/2026 19:32",
@@ -952,8 +952,8 @@
         "Partida": "Chapecoense x Fluminense",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -961,7 +961,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
