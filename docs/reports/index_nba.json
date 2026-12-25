@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-25T05:08:28Z",
+  "updated_at": "2026-12-25T05:08:54Z",
   "items_count": 405,
   "items": [
     {
@@ -2219,7 +2219,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11459,
-      "lastModifiedDateTime": "2026-12-25T04:39:40Z",
+      "lastModifiedDateTime": "2026-12-25T05:08:45Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_OKC_20261222.pdf",
       "childCount": null,
