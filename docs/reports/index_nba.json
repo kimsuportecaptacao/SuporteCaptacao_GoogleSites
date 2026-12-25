@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-25T09:16:29Z",
+  "updated_at": "2026-12-25T09:19:52Z",
   "items_count": 405,
   "items": [
     {
@@ -1643,7 +1643,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11473,
-      "lastModifiedDateTime": "2026-12-25T08:48:45Z",
+      "lastModifiedDateTime": "2026-12-25T09:19:36Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_OKC_at_NOP_20261223.pdf",
       "childCount": null,
