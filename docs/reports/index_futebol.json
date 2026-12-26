@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-26T13:54:23Z",
+  "updated_at": "2026-12-26T13:54:44Z",
   "items_count": 48,
   "items": [
     {
@@ -1259,7 +1259,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 1405271,
-      "lastModifiedDateTime": "2026-12-26T13:54:17Z",
+      "lastModifiedDateTime": "2026-12-26T13:54:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_coritiba_x_botafogo_20261011.pdf",
       "childCount": null,
@@ -1270,8 +1270,8 @@
         "Partida": "Coritiba x Botafogo",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "60.0%",
-        "Confianca": "60.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1279,7 +1279,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "60.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "11/10/2026 16:03",
@@ -1288,8 +1288,8 @@
         "Partida": "Coritiba x Botafogo",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "60.0%",
-        "Confianca": "60.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1297,7 +1297,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "60.0%"
+        "confianca": "99.0%"
       }
     },
     {
