@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-26T23:38:02Z",
+  "updated_at": "2026-12-26T23:38:24Z",
   "items_count": 410,
   "items": [
     {
@@ -1354,8 +1354,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3513,
-      "lastModifiedDateTime": "2026-12-26T15:50:53Z",
+      "size": 11440,
+      "lastModifiedDateTime": "2026-12-26T23:38:21Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_ATL_20261226.pdf",
       "childCount": null,
@@ -1366,16 +1366,16 @@
         "Partida": "Charlotte Hornets @ Atlanta Hawks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (17:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Charlotte Hornets 111 x 107 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
         "partida": "Charlotte Hornets @ Atlanta Hawks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "26/12/2026 17:30",
@@ -1384,16 +1384,16 @@
         "Partida": "Charlotte Hornets @ Atlanta Hawks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (17:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Charlotte Hornets 111 x 107 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
         "partida": "Charlotte Hornets @ Atlanta Hawks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
