@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-26T13:19:11Z",
+  "updated_at": "2026-12-26T13:23:36Z",
   "items_count": 48,
   "items": [
     {
@@ -922,8 +922,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1449830,
-      "lastModifiedDateTime": "2026-12-23T13:05:12Z",
+      "size": 1403039,
+      "lastModifiedDateTime": "2026-12-26T13:23:27Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_grêmio_x_internacional_20261025.pdf",
       "childCount": null,
@@ -934,8 +934,8 @@
         "Partida": "Grêmio x Internacional",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "60.0%",
+        "Confianca": "60.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -943,7 +943,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "60.0%"
       },
       "meta": {
         "Data_Hora": "25/10/2026 19:30",
@@ -952,8 +952,8 @@
         "Partida": "Grêmio x Internacional",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "60.0%",
+        "Confianca": "60.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -961,7 +961,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "60.0%"
       }
     },
     {
