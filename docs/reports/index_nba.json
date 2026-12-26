@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-26T06:29:30Z",
+  "updated_at": "2026-12-26T06:29:54Z",
   "items_count": 409,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3533,
-      "lastModifiedDateTime": "2026-12-26T03:45:23Z",
+      "size": 12538,
+      "lastModifiedDateTime": "2026-12-26T06:29:49Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_GSW_20261225.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Denver Nuggets @ Golden State Warriors",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 116 x 108 Golden State Warriors",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Golden State Warriors",
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "26/12/2026 00:30",
@@ -1432,16 +1432,16 @@
         "Partida": "Denver Nuggets @ Golden State Warriors",
         "Plataforma": "Disney",
         "Canal": "Disney",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 116 x 108 Golden State Warriors",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Golden State Warriors",
         "campeonato": "NBA",
         "plataforma": "Disney",
         "canal": "Disney",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
