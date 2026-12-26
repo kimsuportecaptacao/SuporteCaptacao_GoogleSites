@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-26T11:30:04Z",
+  "updated_at": "2026-12-26T11:44:12Z",
   "items_count": 48,
   "items": [
     {
@@ -202,8 +202,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3582113,
-      "lastModifiedDateTime": "2026-12-25T11:45:52Z",
+      "size": 3561400,
+      "lastModifiedDateTime": "2026-12-26T11:44:05Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_corinthians_x_grêmio_20261129.pdf",
       "childCount": null,
@@ -214,8 +214,8 @@
         "Partida": "Corinthians x Grêmio",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -223,7 +223,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "29/11/2026 18:32",
@@ -232,8 +232,8 @@
         "Partida": "Corinthians x Grêmio",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -241,7 +241,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
