@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-26T13:40:24Z",
+  "updated_at": "2026-12-26T13:44:55Z",
   "items_count": 48,
   "items": [
     {
@@ -1114,8 +1114,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1404562,
-      "lastModifiedDateTime": "2026-12-25T13:37:47Z",
+      "size": 1437168,
+      "lastModifiedDateTime": "2026-12-26T13:44:41Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_athleticopr_x_palmeiras_20261018.pdf",
       "childCount": null,
@@ -1126,8 +1126,8 @@
         "Partida": "Athletico-PR x Palmeiras",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "90.0%",
+        "Confianca": "90.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1135,7 +1135,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "90.0%"
       },
       "meta": {
         "Data_Hora": "18/10/2026 19:30",
@@ -1144,8 +1144,8 @@
         "Partida": "Athletico-PR x Palmeiras",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "90.0%",
+        "Confianca": "90.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1153,7 +1153,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "90.0%"
       }
     },
     {
