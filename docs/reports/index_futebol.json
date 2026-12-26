@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-26T14:54:20Z",
+  "updated_at": "2026-12-26T14:58:38Z",
   "items_count": 48,
   "items": [
     {
@@ -1978,8 +1978,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2579843,
-      "lastModifiedDateTime": "2026-12-25T14:47:19Z",
+      "size": 2583749,
+      "lastModifiedDateTime": "2026-12-26T14:58:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_internacional_x_grêmio_20260827.pdf",
       "childCount": null,
@@ -1990,8 +1990,8 @@
         "Partida": "Internacional x Grêmio",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1999,7 +1999,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "27/08/2026 20:02",
@@ -2008,8 +2008,8 @@
         "Partida": "Internacional x Grêmio",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -2017,7 +2017,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
