@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-27T02:12:59Z",
+  "updated_at": "2026-12-27T02:13:21Z",
   "items_count": 410,
   "items": [
     {
@@ -1258,8 +1258,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3518,
-      "lastModifiedDateTime": "2026-12-26T15:51:06Z",
+      "size": 11439,
+      "lastModifiedDateTime": "2026-12-27T02:13:17Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NOP_at_BKN_20261226.pdf",
       "childCount": null,
@@ -1270,16 +1270,16 @@
         "Partida": "New Orleans Pelicans @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "New Orleans Pelicans 110 x 113 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
         "partida": "New Orleans Pelicans @ Brooklyn Nets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "26/12/2026 20:00",
@@ -1288,16 +1288,16 @@
         "Partida": "New Orleans Pelicans @ Brooklyn Nets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "New Orleans Pelicans 110 x 113 Brooklyn Nets",
         "Criado_Por": "svc.captacao",
         "partida": "New Orleans Pelicans @ Brooklyn Nets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
