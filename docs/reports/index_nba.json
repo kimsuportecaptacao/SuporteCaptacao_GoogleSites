@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-27T04:43:47Z",
+  "updated_at": "2026-12-27T04:46:16Z",
   "items_count": 417,
   "items": [
     {
@@ -1691,7 +1691,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11440,
-      "lastModifiedDateTime": "2026-12-27T04:26:49Z",
+      "lastModifiedDateTime": "2026-12-27T04:46:13Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_ATL_20261226.pdf",
       "childCount": null,
