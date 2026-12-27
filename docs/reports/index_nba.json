@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-27T17:43:10Z",
+  "updated_at": "2026-12-27T17:43:32Z",
   "items_count": 418,
   "items": [
     {
@@ -2747,7 +2747,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-27T17:22:38Z",
+      "lastModifiedDateTime": "2026-12-27T17:43:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_ATL_20261223.pdf",
       "childCount": null,
