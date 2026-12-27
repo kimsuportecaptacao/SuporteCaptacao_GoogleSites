@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-27T04:43:04Z",
+  "updated_at": "2026-12-27T04:43:23Z",
   "items_count": 417,
   "items": [
     {
@@ -1787,7 +1787,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 12538,
-      "lastModifiedDateTime": "2026-12-27T04:26:03Z",
+      "lastModifiedDateTime": "2026-12-27T04:43:19Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_GSW_20261225.pdf",
       "childCount": null,
