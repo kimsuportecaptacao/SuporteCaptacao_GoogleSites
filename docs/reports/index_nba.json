@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-28T03:14:33Z",
+  "updated_at": "2026-12-28T03:14:54Z",
   "items_count": 418,
   "items": [
     {
@@ -1067,7 +1067,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11454,
-      "lastModifiedDateTime": "2026-12-28T02:47:41Z",
+      "lastModifiedDateTime": "2026-12-28T03:14:48Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ATL_at_SAS_20261227.pdf",
       "childCount": null,
