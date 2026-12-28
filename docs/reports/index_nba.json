@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-28T02:01:08Z",
+  "updated_at": "2026-12-28T02:01:29Z",
   "items_count": 418,
   "items": [
     {
@@ -1354,8 +1354,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3525,
-      "lastModifiedDateTime": "2026-12-27T16:12:02Z",
+      "size": 11468,
+      "lastModifiedDateTime": "2026-12-28T02:01:25Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_CLE_20261227.pdf",
       "childCount": null,
@@ -1366,16 +1366,16 @@
         "Partida": "Washington Wizards @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Washington Wizards 104 x 123 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
         "partida": "Washington Wizards @ Cleveland Cavaliers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "27/12/2026 20:00",
@@ -1384,16 +1384,16 @@
         "Partida": "Washington Wizards @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Washington Wizards 104 x 123 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
         "partida": "Washington Wizards @ Cleveland Cavaliers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
