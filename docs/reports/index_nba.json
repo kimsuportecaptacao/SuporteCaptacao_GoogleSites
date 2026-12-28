@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-28T03:22:27Z",
+  "updated_at": "2026-12-28T03:25:14Z",
   "items_count": 418,
   "items": [
     {
@@ -2171,7 +2171,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11599,
-      "lastModifiedDateTime": "2026-12-28T03:01:17Z",
+      "lastModifiedDateTime": "2026-12-28T03:25:10Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_LAL_20261223.pdf",
       "childCount": null,
