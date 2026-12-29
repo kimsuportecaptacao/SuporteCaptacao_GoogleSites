@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-29T04:09:32Z",
+  "updated_at": "2026-12-29T04:09:56Z",
   "items_count": 430,
   "items": [
     {
@@ -1354,8 +1354,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3520,
-      "lastModifiedDateTime": "2026-12-28T16:53:36Z",
+      "size": 11439,
+      "lastModifiedDateTime": "2026-12-29T04:09:51Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_BOS_20261228.pdf",
       "childCount": null,
@@ -1366,16 +1366,16 @@
         "Partida": "Cleveland Cavaliers @ Boston Celtics",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Cleveland Cavaliers 120 x 134 Boston Celtics",
         "Criado_Por": "svc.captacao",
         "partida": "Cleveland Cavaliers @ Boston Celtics",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "28/12/2026 22:00",
@@ -1384,16 +1384,16 @@
         "Partida": "Cleveland Cavaliers @ Boston Celtics",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Cleveland Cavaliers 120 x 134 Boston Celtics",
         "Criado_Por": "svc.captacao",
         "partida": "Cleveland Cavaliers @ Boston Celtics",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
