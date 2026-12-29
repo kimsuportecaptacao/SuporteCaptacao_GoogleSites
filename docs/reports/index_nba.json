@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-29T17:39:52Z",
+  "updated_at": "2026-12-29T17:40:18Z",
   "items_count": 434,
   "items": [
     {
@@ -2075,7 +2075,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11428,
-      "lastModifiedDateTime": "2026-12-29T17:12:54Z",
+      "lastModifiedDateTime": "2026-12-29T17:40:14Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_MIA_20261227.pdf",
       "childCount": null,
