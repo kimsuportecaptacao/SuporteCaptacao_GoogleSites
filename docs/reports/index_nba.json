@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-29T06:25:52Z",
+  "updated_at": "2026-12-29T06:26:12Z",
   "items_count": 433,
   "items": [
     {
@@ -2075,7 +2075,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11468,
-      "lastModifiedDateTime": "2026-12-29T06:06:23Z",
+      "lastModifiedDateTime": "2026-12-29T06:26:07Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_CLE_20261227.pdf",
       "childCount": null,
