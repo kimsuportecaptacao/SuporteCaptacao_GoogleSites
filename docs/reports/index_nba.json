@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-29T06:33:37Z",
+  "updated_at": "2026-12-29T06:33:57Z",
   "items_count": 433,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3521,
-      "lastModifiedDateTime": "2026-12-29T05:12:14Z",
+      "size": 11462,
+      "lastModifiedDateTime": "2026-12-29T06:33:53Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIN_at_DEN_20261228.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Minnesota Timberwolves @ Denver Nuggets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Minnesota Timberwolves 113 x 101 Denver Nuggets",
         "Criado_Por": "svc.captacao",
         "partida": "Minnesota Timberwolves @ Denver Nuggets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "29/12/2026 00:30",
@@ -1432,16 +1432,16 @@
         "Partida": "Minnesota Timberwolves @ Denver Nuggets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Minnesota Timberwolves 113 x 101 Denver Nuggets",
         "Criado_Por": "svc.captacao",
         "partida": "Minnesota Timberwolves @ Denver Nuggets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
