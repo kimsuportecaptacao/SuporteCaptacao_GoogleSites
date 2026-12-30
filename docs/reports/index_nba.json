@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-30T05:07:10Z",
+  "updated_at": "2026-12-30T05:07:30Z",
   "items_count": 434,
   "items": [
     {
@@ -1595,7 +1595,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11457,
-      "lastModifiedDateTime": "2026-12-30T04:41:17Z",
+      "lastModifiedDateTime": "2026-12-30T05:07:26Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NOP_at_TOR_20261228.pdf",
       "childCount": null,
