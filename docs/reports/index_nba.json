@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-30T06:04:17Z",
+  "updated_at": "2026-12-30T06:04:38Z",
   "items_count": 442,
   "items": [
     {
@@ -1498,8 +1498,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3521,
-      "lastModifiedDateTime": "2026-12-29T17:26:45Z",
+      "size": 11452,
+      "lastModifiedDateTime": "2026-12-30T06:04:34Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BKN_at_POR_20261229.pdf",
       "childCount": null,
@@ -1510,16 +1510,16 @@
         "Partida": "Brooklyn Nets @ Portland Trail Blazers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Brooklyn Nets 118 x 132 Portland Trail Blazers",
         "Criado_Por": "svc.captacao",
         "partida": "Brooklyn Nets @ Portland Trail Blazers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "30/12/2026 00:00",
@@ -1528,16 +1528,16 @@
         "Partida": "Brooklyn Nets @ Portland Trail Blazers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Brooklyn Nets 118 x 132 Portland Trail Blazers",
         "Criado_Por": "svc.captacao",
         "partida": "Brooklyn Nets @ Portland Trail Blazers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
