@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-30T03:03:41Z",
+  "updated_at": "2026-12-30T03:04:07Z",
   "items_count": 434,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3511,
-      "lastModifiedDateTime": "2026-12-29T17:26:26Z",
+      "size": 11440,
+      "lastModifiedDateTime": "2026-12-30T03:04:01Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHI_at_ATL_20261229.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Chicago Bulls @ Atlanta Hawks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Chicago Bulls 111 x 112 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
         "partida": "Chicago Bulls @ Atlanta Hawks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "29/12/2026 21:00",
@@ -1432,16 +1432,16 @@
         "Partida": "Chicago Bulls @ Atlanta Hawks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Chicago Bulls 111 x 112 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
         "partida": "Chicago Bulls @ Atlanta Hawks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
