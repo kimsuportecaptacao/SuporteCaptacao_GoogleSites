@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-30T08:58:12Z",
+  "updated_at": "2026-12-30T08:58:33Z",
   "items_count": 442,
   "items": [
     {
@@ -1787,7 +1787,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11440,
-      "lastModifiedDateTime": "2026-12-30T08:37:45Z",
+      "lastModifiedDateTime": "2026-12-30T08:58:29Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHI_at_ATL_20261229.pdf",
       "childCount": null,
