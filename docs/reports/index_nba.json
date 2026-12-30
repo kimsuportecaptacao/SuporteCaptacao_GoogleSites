@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-30T12:44:23Z",
+  "updated_at": "2026-12-30T12:44:46Z",
   "items_count": 442,
   "items": [
     {
@@ -2699,7 +2699,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11448,
-      "lastModifiedDateTime": "2026-12-30T12:16:42Z",
+      "lastModifiedDateTime": "2026-12-30T12:44:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DET_at_CHI_20261226.pdf",
       "childCount": null,
