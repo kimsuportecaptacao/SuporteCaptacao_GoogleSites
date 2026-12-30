@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-30T07:03:50Z",
+  "updated_at": "2026-12-30T07:07:14Z",
   "items_count": 442,
   "items": [
     {
@@ -2843,7 +2843,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11435,
-      "lastModifiedDateTime": "2026-12-30T06:36:27Z",
+      "lastModifiedDateTime": "2026-12-30T07:07:10Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_IND_at_UTA_20261226.pdf",
       "childCount": null,
