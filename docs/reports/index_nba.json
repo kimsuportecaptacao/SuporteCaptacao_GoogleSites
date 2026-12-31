@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-31T12:59:50Z",
+  "updated_at": "2026-12-31T13:00:10Z",
   "items_count": 449,
   "items": [
     {
@@ -1883,7 +1883,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11467,
-      "lastModifiedDateTime": "2026-12-31T12:31:25Z",
+      "lastModifiedDateTime": "2026-12-31T13:00:07Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIL_at_OKC_20261229.pdf",
       "childCount": null,
