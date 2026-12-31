@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-31T05:31:35Z",
+  "updated_at": "2026-12-31T05:31:54Z",
   "items_count": 443,
   "items": [
     {
@@ -2123,7 +2123,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11445,
-      "lastModifiedDateTime": "2026-12-31T05:03:12Z",
+      "lastModifiedDateTime": "2026-12-31T05:31:50Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_PHI_at_LAC_20261227.pdf",
       "childCount": null,
