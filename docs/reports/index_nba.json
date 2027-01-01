@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2027-01-01T00:15:07Z",
+  "updated_at": "2027-01-01T00:15:29Z",
   "items_count": 449,
   "items": [
     {
@@ -1210,8 +1210,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3533,
-      "lastModifiedDateTime": "2026-12-31T18:21:12Z",
+      "size": 11608,
+      "lastModifiedDateTime": "2027-01-01T00:15:25Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_MIN_20261231.pdf",
       "childCount": null,
@@ -1222,16 +1222,16 @@
         "Partida": "Denver Nuggets @ Minnesota Timberwolves",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (18:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 123 x 114 Minnesota Timberwolves",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Minnesota Timberwolves",
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "31/12/2026 18:00",
@@ -1240,16 +1240,16 @@
         "Partida": "Denver Nuggets @ Minnesota Timberwolves",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (18:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 123 x 114 Minnesota Timberwolves",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Minnesota Timberwolves",
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
