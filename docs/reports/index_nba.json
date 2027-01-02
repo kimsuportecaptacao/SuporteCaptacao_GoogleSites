@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2027-01-02T17:38:48Z",
+  "updated_at": "2027-01-02T17:39:07Z",
   "items_count": 464,
   "items": [
     {
@@ -1643,7 +1643,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11447,
-      "lastModifiedDateTime": "2027-01-02T17:14:11Z",
+      "lastModifiedDateTime": "2027-01-02T17:39:03Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ORL_at_DET_20270101.pdf",
       "childCount": null,
