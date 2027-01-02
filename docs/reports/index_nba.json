@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2027-01-02T07:00:38Z",
+  "updated_at": "2027-01-02T07:00:58Z",
   "items_count": 464,
   "items": [
     {
@@ -2987,7 +2987,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11439,
-      "lastModifiedDateTime": "2027-01-02T06:39:12Z",
+      "lastModifiedDateTime": "2027-01-02T07:00:54Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_BOS_20261228.pdf",
       "childCount": null,
